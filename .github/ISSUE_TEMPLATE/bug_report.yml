@@ -19,7 +19,7 @@ body:
     id: versions
     attributes:
       label: Versions
-      placeholder: AvoraRoads 0.1.0, NeoForge 26.3.0.119
+      placeholder: AvoraRoads 1.0.0, NeoForge 26.3.0.119
     validations:
       required: true
   - type: textarea

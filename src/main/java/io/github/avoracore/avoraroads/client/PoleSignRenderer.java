@@ -60,7 +60,7 @@ public class PoleSignRenderer implements BlockEntityRenderer<PoleSignBlockEntity
     public void submit(State state, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
         pose.pushPose();
         pose.translate(0.5F, 0F, 0.5F);
-        pose.rotateDegrees(Axis.YP, -90F * state.turns); // same turn as the blockstate model
+        pose.mulPose(Axis.YP.rotationDegrees(-90F * state.turns)); // same turn as the blockstate model
         pose.translate(0F, state.textY, -0.41F - (state.onPole ? PoleMountedBlock.POLE_GAP / 16F : 0F)); // just in front of the 1.4 px thick panel
         pose.scale(SCALE, -SCALE, SCALE);
         out.submitText(pose, -font.width(state.text) / 2F, -font.lineHeight / 2F, state.text, false,

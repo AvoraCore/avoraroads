@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:guard_rail"
+        "recipe": "avoraroads:guard_rail"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:patched_asphalt"
+        "recipe": "avoraroads:patched_asphalt"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

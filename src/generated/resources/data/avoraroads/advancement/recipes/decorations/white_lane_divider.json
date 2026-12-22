@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:white_lane_divider"
+        "recipe": "avoraroads:white_lane_divider"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

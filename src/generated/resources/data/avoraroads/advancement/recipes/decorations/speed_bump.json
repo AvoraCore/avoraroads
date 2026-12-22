@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:speed_bump"
+        "recipe": "avoraroads:speed_bump"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

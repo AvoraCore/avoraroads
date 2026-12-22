@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:walkway_grating"
+        "recipe": "avoraroads:walkway_grating"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

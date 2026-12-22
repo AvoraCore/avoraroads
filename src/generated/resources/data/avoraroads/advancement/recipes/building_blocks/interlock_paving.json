@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:interlock_paving"
+        "recipe": "avoraroads:interlock_paving"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

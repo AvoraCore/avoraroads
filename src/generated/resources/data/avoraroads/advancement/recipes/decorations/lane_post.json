@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:lane_post"
+        "recipe": "avoraroads:lane_post"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

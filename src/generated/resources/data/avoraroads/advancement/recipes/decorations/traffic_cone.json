@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:traffic_cone"
+        "recipe": "avoraroads:traffic_cone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

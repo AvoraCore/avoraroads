@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:white_water_barrier"
+        "recipe": "avoraroads:white_water_barrier"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

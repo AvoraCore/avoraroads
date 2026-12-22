@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:paint_roller"
+        "recipe": "avoraroads:paint_roller"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

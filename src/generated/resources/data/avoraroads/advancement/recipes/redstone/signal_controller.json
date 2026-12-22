@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:signal_controller"
+        "recipe": "avoraroads:signal_controller"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

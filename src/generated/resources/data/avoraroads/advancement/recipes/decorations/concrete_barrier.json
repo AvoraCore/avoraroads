@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:concrete_barrier"
+        "recipe": "avoraroads:concrete_barrier"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

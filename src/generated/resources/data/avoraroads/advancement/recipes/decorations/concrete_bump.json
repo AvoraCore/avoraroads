@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:concrete_bump"
+        "recipe": "avoraroads:concrete_bump"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -148,7 +148,7 @@ public final class ModRegistry {
     public static final DeferredBlock<MastLampBlock> DOUBLE_MAST_LAMP = BLOCKS.registerBlock("double_mast_lamp",
             p -> new MastLampBlock(p, true), p -> metal().apply(p).lightLevel(s -> 12).randomTicks());
     public static final DeferredBlock<MastLampBlock.Pool> LIGHT_POOL = BLOCKS.registerBlock("light_pool", MastLampBlock.Pool::new,
-            p -> p.replaceable().noCollision().noOcclusion().noLootTable().instabreak().lightLevel(s -> 15).randomTicks().pushReaction(PushReaction.POPPED));
+            p -> p.replaceable().noCollision().noOcclusion().noLootTable().instabreak().lightLevel(s -> 15).randomTicks().pushReaction(PushReaction.DESTROY));
 
     public static final Map<RoadPart, DeferredBlock<? extends Block>> PARTS = new EnumMap<>(RoadPart.class);
 
@@ -183,7 +183,7 @@ public final class ModRegistry {
     public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> TAR = FLUIDS.register("tar", () -> new BaseFlowingFluid.Source(tarProperties()));
     public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> FLOWING_TAR = FLUIDS.register("flowing_tar", () -> new BaseFlowingFluid.Flowing(tarProperties()));
     public static final DeferredBlock<LiquidBlock> TAR_BLOCK = BLOCKS.registerBlock("tar", p -> new LiquidBlock(TAR.get(), p),
-            p -> p.mapColor(MapColor.COLOR_BLACK).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).noLootTable().liquid().sound(SoundType.EMPTY));
+            p -> p.mapColor(MapColor.COLOR_BLACK).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(SoundType.EMPTY));
     public static final DeferredItem<BucketItem> TAR_BUCKET = ITEMS.registerItem("tar_bucket", p -> new BucketItem(TAR.get(), p),
             p -> p.craftRemainder(Items.BUCKET).stacksTo(1));
 

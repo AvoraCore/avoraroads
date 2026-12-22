@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:weathered_barrier"
+        "recipe": "avoraroads:weathered_barrier"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

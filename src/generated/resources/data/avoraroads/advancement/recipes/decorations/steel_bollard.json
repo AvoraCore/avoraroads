@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:steel_bollard"
+        "recipe": "avoraroads:steel_bollard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

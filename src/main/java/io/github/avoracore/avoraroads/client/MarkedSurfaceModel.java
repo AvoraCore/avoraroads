@@ -101,7 +101,7 @@ public class MarkedSurfaceModel implements DynamicBlockStateModel {
         return new BakedQuad(
                 new Vector3f(0, y, 0), new Vector3f(0, y, 1), new Vector3f(1, y, 1), new Vector3f(1, y, 0),
                 uv[0], uv[1], uv[2], uv[3], Direction.UP,
-                BakedQuad.MaterialInfo.of(material, Transparency.TRANSPARENT, -1, null, 0, true),
+                BakedQuad.MaterialInfo.of(material, Transparency.TRANSPARENT, -1, true, 0, true),
                 BakedNormals.UNSPECIFIED, BakedColors.of(argb));
     }
 

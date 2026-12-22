@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:storm_drain"
+        "recipe": "avoraroads:storm_drain"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

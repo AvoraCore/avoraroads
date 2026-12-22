@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:green_road_stud"
+        "recipe": "avoraroads:green_road_stud"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:barricade"
+        "recipe": "avoraroads:barricade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

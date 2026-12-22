@@ -1,0 +1,247 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "avoraroads:block/steel_dark",
+  "clear_glass": "avoraroads:block/clear_glass",
+  "rough_concrete": "avoraroads:block/rough_concrete",
+  "steel_dark": "avoraroads:block/steel_dark"
+ },
+ "elements": [
+  {
+   "from": [
+    7.8,
+    2.6,
+    0
+   ],
+   "to": [
+    8.2,
+    15.2,
+    8
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      8,
+      0.8,
+      16,
+      13.4
+     ],
+     "texture": "#clear_glass"
+    },
+    "west": {
+     "uv": [
+      0,
+      0.8,
+      8,
+      13.4
+     ],
+     "texture": "#clear_glass"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    0,
+    0
+   ],
+   "to": [
+    9,
+    2,
+    8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7,
+      14,
+      9,
+      16
+     ],
+     "texture": "#rough_concrete"
+    },
+    "south": {
+     "uv": [
+      7,
+      14,
+      9,
+      16
+     ],
+     "texture": "#rough_concrete"
+    },
+    "east": {
+     "uv": [
+      8,
+      14,
+      16,
+      16
+     ],
+     "texture": "#rough_concrete"
+    },
+    "west": {
+     "uv": [
+      0,
+      14,
+      8,
+      16
+     ],
+     "texture": "#rough_concrete"
+    },
+    "up": {
+     "uv": [
+      7,
+      0,
+      9,
+      8
+     ],
+     "texture": "#rough_concrete"
+    },
+    "down": {
+     "uv": [
+      7,
+      8,
+      9,
+      16
+     ],
+     "texture": "#rough_concrete"
+    }
+   }
+  },
+  {
+   "from": [
+    7.4,
+    2,
+    0
+   ],
+   "to": [
+    8.6,
+    2.6,
+    8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.4,
+      13.4,
+      8.6,
+      14
+     ],
+     "texture": "#steel_dark"
+    },
+    "south": {
+     "uv": [
+      7.4,
+      13.4,
+      8.6,
+      14
+     ],
+     "texture": "#steel_dark"
+    },
+    "east": {
+     "uv": [
+      8,
+      13.4,
+      16,
+      14
+     ],
+     "texture": "#steel_dark"
+    },
+    "west": {
+     "uv": [
+      0,
+      13.4,
+      8,
+      14
+     ],
+     "texture": "#steel_dark"
+    },
+    "up": {
+     "uv": [
+      7.4,
+      0,
+      8.6,
+      8
+     ],
+     "texture": "#steel_dark"
+    },
+    "down": {
+     "uv": [
+      7.4,
+      8,
+      8.6,
+      16
+     ],
+     "texture": "#steel_dark"
+    }
+   }
+  },
+  {
+   "from": [
+    7.4,
+    15.2,
+    0
+   ],
+   "to": [
+    8.6,
+    16,
+    8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.4,
+      0,
+      8.6,
+      0.8
+     ],
+     "texture": "#steel_dark"
+    },
+    "south": {
+     "uv": [
+      7.4,
+      0,
+      8.6,
+      0.8
+     ],
+     "texture": "#steel_dark"
+    },
+    "east": {
+     "uv": [
+      8,
+      0,
+      16,
+      0.8
+     ],
+     "texture": "#steel_dark"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      8,
+      0.8
+     ],
+     "texture": "#steel_dark"
+    },
+    "up": {
+     "uv": [
+      7.4,
+      0,
+      8.6,
+      8
+     ],
+     "texture": "#steel_dark"
+    },
+    "down": {
+     "uv": [
+      7.4,
+      8,
+      8.6,
+      16
+     ],
+     "texture": "#steel_dark"
+    }
+   }
+  }
+ ]
+}

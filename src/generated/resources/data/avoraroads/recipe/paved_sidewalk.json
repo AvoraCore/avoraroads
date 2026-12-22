@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "X": "avoraroads:interlock_paving"
+  },
+  "pattern": [
+    "XX"
+  ],
+  "result": {
+    "count": 2,
+    "id": "avoraroads:paved_sidewalk"
+  }
+}

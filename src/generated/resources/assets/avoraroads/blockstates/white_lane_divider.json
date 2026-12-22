@@ -1,0 +1,35 @@
+{
+  "variants": {
+    "facing=east": {
+      "type": "avoraroads:grounded",
+      "base": {
+        "model": "avoraroads:block/custom/white_lane_divider",
+        "y": 90
+      },
+      "collar": false
+    },
+    "facing=north": {
+      "type": "avoraroads:grounded",
+      "base": {
+        "model": "avoraroads:block/custom/white_lane_divider"
+      },
+      "collar": false
+    },
+    "facing=south": {
+      "type": "avoraroads:grounded",
+      "base": {
+        "model": "avoraroads:block/custom/white_lane_divider",
+        "y": 180
+      },
+      "collar": false
+    },
+    "facing=west": {
+      "type": "avoraroads:grounded",
+      "base": {
+        "model": "avoraroads:block/custom/white_lane_divider",
+        "y": 270
+      },
+      "collar": false
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "D": "minecraft:white_dye",
+    "I": "minecraft:iron_ingot",
+    "N": "minecraft:iron_nugget"
+  },
+  "pattern": [
+    "D",
+    "I",
+    "N"
+  ],
+  "result": {
+    "count": 2,
+    "id": "avoraroads:sign_speedlimit"
+  }
+}

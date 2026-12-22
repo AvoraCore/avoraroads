@@ -1,0 +1,73 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#bottom"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#side",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            11.0
+          ]
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#side",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            11.0
+          ]
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#side",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#top",
+          "tintindex": 0
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#side",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            11.0
+          ]
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        11,
+        16
+      ]
+    }
+  ],
+  "textures": {
+    "bottom": "avoraroads:block/dark_asphalt",
+    "particle": "avoraroads:block/dark_asphalt",
+    "side": "avoraroads:block/dark_asphalt",
+    "top": "avoraroads:block/dark_asphalt"
+  }
+}

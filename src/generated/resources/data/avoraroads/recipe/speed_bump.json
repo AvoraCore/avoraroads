@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:coal",
+    "minecraft:coal",
+    "minecraft:yellow_dye"
+  ],
+  "result": {
+    "count": 4,
+    "id": "avoraroads:speed_bump"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "avoraroads:block/custom/compactor",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "avoraroads:block/custom/compactor"
+    },
+    "facing=south": {
+      "model": "avoraroads:block/custom/compactor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "avoraroads:block/custom/compactor",
+      "y": 270
+    }
+  }
+}

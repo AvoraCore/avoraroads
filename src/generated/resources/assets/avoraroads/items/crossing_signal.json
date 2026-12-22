@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "avoraroads:block/custom/crossing_signal_unlinked"
+  }
+}

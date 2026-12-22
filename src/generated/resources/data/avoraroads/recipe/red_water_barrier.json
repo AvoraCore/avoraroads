@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:clay_ball",
+    "minecraft:clay_ball",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "count": 4,
+    "id": "avoraroads:red_water_barrier"
+  }
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "avoraroads:block/custom/road_sign_panel",
+ "textures": {
+  "sign_z101": "avoraroads:block/sign/z220_10"
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "M": "minecraft:sand",
+    "X": "minecraft:cobblestone"
+  },
+  "pattern": [
+    "XXX",
+    "XMX",
+    "XXX"
+  ],
+  "result": {
+    "count": 8,
+    "id": "avoraroads:rough_concrete"
+  }
+}

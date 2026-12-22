@@ -1,0 +1,227 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "avoraroads:block/galvanized_metal",
+  "galvanized_metal": "avoraroads:block/galvanized_metal"
+ },
+ "elements": [
+  {
+   "from": [
+    7.0,
+    7.59,
+    7.586
+   ],
+   "to": [
+    9.0,
+    16.0,
+    8.414
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      7.586,
+      0.0,
+      8.414,
+      8.41
+     ],
+     "texture": "#galvanized_metal"
+    },
+    "east": {
+     "uv": [
+      7.586,
+      0.0,
+      8.414,
+      8.41
+     ],
+     "texture": "#galvanized_metal"
+    },
+    "down": {
+     "uv": [
+      7.0,
+      7.586,
+      9.0,
+      8.414
+     ],
+     "texture": "#galvanized_metal"
+    },
+    "up": {
+     "uv": [
+      7.0,
+      7.586,
+      9.0,
+      8.414
+     ],
+     "texture": "#galvanized_metal"
+    }
+   }
+  },
+  {
+   "from": [
+    7.586,
+    7.6,
+    7.0
+   ],
+   "to": [
+    8.414,
+    15.99,
+    9.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.586,
+      0.01,
+      8.414,
+      8.4
+     ],
+     "texture": "#galvanized_metal"
+    },
+    "south": {
+     "uv": [
+      7.586,
+      0.01,
+      8.414,
+      8.4
+     ],
+     "texture": "#galvanized_metal"
+    },
+    "down": {
+     "uv": [
+      7.586,
+      7.0,
+      8.414,
+      9.0
+     ],
+     "texture": "#galvanized_metal"
+    },
+    "up": {
+     "uv": [
+      7.586,
+      7.0,
+      8.414,
+      9.0
+     ],
+     "texture": "#galvanized_metal"
+    }
+   }
+  },
+  {
+   "from": [
+    7.0,
+    7.61,
+    7.586
+   ],
+   "to": [
+    9.0,
+    15.98,
+    8.414
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      7.586,
+      0.02,
+      8.414,
+      8.39
+     ],
+     "texture": "#galvanized_metal"
+    },
+    "east": {
+     "uv": [
+      7.586,
+      0.02,
+      8.414,
+      8.39
+     ],
+     "texture": "#galvanized_metal"
+    },
+    "down": {
+     "uv": [
+      7.0,
+      7.586,
+      9.0,
+      8.414
+     ],
+     "texture": "#galvanized_metal"
+    },
+    "up": {
+     "uv": [
+      7.0,
+      7.586,
+      9.0,
+      8.414
+     ],
+     "texture": "#galvanized_metal"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.586,
+    7.62,
+    7.0
+   ],
+   "to": [
+    8.414,
+    15.97,
+    9.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.586,
+      0.03,
+      8.414,
+      8.38
+     ],
+     "texture": "#galvanized_metal"
+    },
+    "south": {
+     "uv": [
+      7.586,
+      0.03,
+      8.414,
+      8.38
+     ],
+     "texture": "#galvanized_metal"
+    },
+    "down": {
+     "uv": [
+      7.586,
+      7.0,
+      8.414,
+      9.0
+     ],
+     "texture": "#galvanized_metal"
+    },
+    "up": {
+     "uv": [
+      7.586,
+      7.0,
+      8.414,
+      9.0
+     ],
+     "texture": "#galvanized_metal"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  }
+ ]
+}

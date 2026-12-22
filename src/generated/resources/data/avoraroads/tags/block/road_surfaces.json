@@ -1,0 +1,21 @@
+{
+  "values": [
+    "avoraroads:asphalt",
+    "avoraroads:worn_asphalt",
+    "avoraroads:dark_asphalt",
+    "avoraroads:red_asphalt",
+    "avoraroads:patched_asphalt",
+    "avoraroads:concrete_slab",
+    "avoraroads:rough_concrete",
+    "avoraroads:cobble_paving",
+    "avoraroads:clinker_paving",
+    "avoraroads:interlock_paving",
+    "avoraroads:chippings",
+    "avoraroads:resin_surface",
+    "avoraroads:stone_surface",
+    "avoraroads:gravel_surface",
+    "avoraroads:dirt_surface",
+    "avoraroads:sand_surface",
+    "avoraroads:grass_surface"
+  ]
+}

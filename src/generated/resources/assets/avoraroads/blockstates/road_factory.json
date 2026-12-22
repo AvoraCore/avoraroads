@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "avoraroads:block/custom/road_factory",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "avoraroads:block/custom/road_factory"
+    },
+    "facing=south": {
+      "model": "avoraroads:block/custom/road_factory",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "avoraroads:block/custom/road_factory",
+      "y": 270
+    }
+  }
+}

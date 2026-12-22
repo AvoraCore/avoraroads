@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:stick",
+    "minecraft:stick",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "count": 4,
+    "id": "avoraroads:barricade"
+  }
+}

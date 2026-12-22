@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "avoraroads:block/custom/mast_lamp",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "avoraroads:block/custom/mast_lamp"
+    },
+    "facing=south": {
+      "model": "avoraroads:block/custom/mast_lamp",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "avoraroads:block/custom/mast_lamp",
+      "y": 270
+    }
+  }
+}

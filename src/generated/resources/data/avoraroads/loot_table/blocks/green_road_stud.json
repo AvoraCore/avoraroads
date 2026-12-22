@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "avoraroads:green_road_stud"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "avoraroads:blocks/green_road_stud"
+}

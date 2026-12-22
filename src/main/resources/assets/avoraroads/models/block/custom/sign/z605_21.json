@@ -1,0 +1,6 @@
+{
+ "parent": "avoraroads:block/custom/road_sign_strip",
+ "textures": {
+  "sign_z101": "avoraroads:block/sign/z605_21"
+ }
+}

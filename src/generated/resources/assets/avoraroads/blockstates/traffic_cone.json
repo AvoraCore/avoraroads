@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "": {
+      "type": "avoraroads:grounded",
+      "base": {
+        "model": "avoraroads:block/custom/traffic_cone"
+      },
+      "collar": false
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:clay_ball",
+    "minecraft:clay_ball",
+    "minecraft:orange_dye"
+  ],
+  "result": {
+    "count": 4,
+    "id": "avoraroads:traffic_cone"
+  }
+}

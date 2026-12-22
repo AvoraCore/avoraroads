@@ -1,0 +1,463 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "avoraroads:block/delineator",
+  "delineator": "avoraroads:block/delineator",
+  "steel_dark": "avoraroads:block/steel_dark",
+  "delineator_cap": "avoraroads:block/delineator_cap",
+  "reflector": "avoraroads:block/reflector",
+  "reflector_white": "avoraroads:block/reflector_white"
+ },
+ "elements": [
+  {
+   "from": [
+    6.2,
+    0,
+    6.8
+   ],
+   "to": [
+    9.8,
+    15,
+    9.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.2,
+      1,
+      9.8,
+      16
+     ],
+     "texture": "#delineator"
+    },
+    "south": {
+     "uv": [
+      6.2,
+      1,
+      9.8,
+      16
+     ],
+     "texture": "#delineator"
+    },
+    "east": {
+     "uv": [
+      6.8,
+      1,
+      9.2,
+      16
+     ],
+     "texture": "#delineator"
+    },
+    "west": {
+     "uv": [
+      6.8,
+      1,
+      9.2,
+      16
+     ],
+     "texture": "#delineator"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    0,
+    6.6
+   ],
+   "to": [
+    10,
+    0.6,
+    9.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6,
+      15.4,
+      10,
+      16
+     ],
+     "texture": "#steel_dark"
+    },
+    "south": {
+     "uv": [
+      6,
+      15.4,
+      10,
+      16
+     ],
+     "texture": "#steel_dark"
+    },
+    "east": {
+     "uv": [
+      6.6,
+      15.4,
+      9.4,
+      16
+     ],
+     "texture": "#steel_dark"
+    },
+    "west": {
+     "uv": [
+      6.6,
+      15.4,
+      9.4,
+      16
+     ],
+     "texture": "#steel_dark"
+    },
+    "up": {
+     "uv": [
+      6,
+      6.6,
+      10,
+      9.4
+     ],
+     "texture": "#steel_dark"
+    },
+    "down": {
+     "uv": [
+      6,
+      6.6,
+      10,
+      9.4
+     ],
+     "texture": "#steel_dark"
+    }
+   }
+  },
+  {
+   "from": [
+    6.2,
+    15,
+    6.8
+   ],
+   "to": [
+    9.8,
+    15.4,
+    9.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.2,
+      0.6,
+      9.8,
+      1
+     ],
+     "texture": "#delineator_cap"
+    },
+    "south": {
+     "uv": [
+      6.2,
+      0.6,
+      9.8,
+      1
+     ],
+     "texture": "#delineator_cap"
+    },
+    "east": {
+     "uv": [
+      6.8,
+      0.6,
+      9.2,
+      1
+     ],
+     "texture": "#delineator_cap"
+    },
+    "west": {
+     "uv": [
+      6.8,
+      0.6,
+      9.2,
+      1
+     ],
+     "texture": "#delineator_cap"
+    },
+    "up": {
+     "uv": [
+      6.2,
+      6.8,
+      9.8,
+      9.2
+     ],
+     "texture": "#delineator_cap"
+    },
+    "down": {
+     "uv": [
+      6.2,
+      6.8,
+      9.8,
+      9.2
+     ],
+     "texture": "#delineator_cap"
+    }
+   }
+  },
+  {
+   "from": [
+    6.7,
+    15.4,
+    7.2
+   ],
+   "to": [
+    9.3,
+    16,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.7,
+      0,
+      9.3,
+      0.6
+     ],
+     "texture": "#delineator_cap"
+    },
+    "south": {
+     "uv": [
+      6.7,
+      0,
+      9.3,
+      0.6
+     ],
+     "texture": "#delineator_cap"
+    },
+    "east": {
+     "uv": [
+      7.2,
+      0,
+      8.8,
+      0.6
+     ],
+     "texture": "#delineator_cap"
+    },
+    "west": {
+     "uv": [
+      7.2,
+      0,
+      8.8,
+      0.6
+     ],
+     "texture": "#delineator_cap"
+    },
+    "up": {
+     "uv": [
+      6.7,
+      7.2,
+      9.3,
+      8.8
+     ],
+     "texture": "#delineator_cap"
+    },
+    "down": {
+     "uv": [
+      6.7,
+      7.2,
+      9.3,
+      8.8
+     ],
+     "texture": "#delineator_cap"
+    }
+   }
+  },
+  {
+   "from": [
+    7.2,
+    11.4,
+    6.6
+   ],
+   "to": [
+    8.8,
+    13.8,
+    6.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.2,
+      2.2,
+      8.8,
+      4.6
+     ],
+     "texture": "#reflector"
+    },
+    "east": {
+     "uv": [
+      9.2,
+      2.2,
+      9.4,
+      4.6
+     ],
+     "texture": "#reflector"
+    },
+    "west": {
+     "uv": [
+      6.6,
+      2.2,
+      6.8,
+      4.6
+     ],
+     "texture": "#reflector"
+    },
+    "up": {
+     "uv": [
+      7.2,
+      6.6,
+      8.8,
+      6.8
+     ],
+     "texture": "#reflector"
+    },
+    "down": {
+     "uv": [
+      7.2,
+      9.2,
+      8.8,
+      9.4
+     ],
+     "texture": "#reflector"
+    }
+   },
+   "light_emission": 4
+  },
+  {
+   "from": [
+    7.4,
+    12.9,
+    9.2
+   ],
+   "to": [
+    8.6,
+    14.1,
+    9.35
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.4,
+      1.9,
+      8.6,
+      3.1
+     ],
+     "texture": "#reflector_white"
+    },
+    "south": {
+     "uv": [
+      7.4,
+      1.9,
+      8.6,
+      3.1
+     ],
+     "texture": "#reflector_white"
+    },
+    "east": {
+     "uv": [
+      6.65,
+      1.9,
+      6.8,
+      3.1
+     ],
+     "texture": "#reflector_white"
+    },
+    "west": {
+     "uv": [
+      9.2,
+      1.9,
+      9.35,
+      3.1
+     ],
+     "texture": "#reflector_white"
+    },
+    "up": {
+     "uv": [
+      7.4,
+      9.2,
+      8.6,
+      9.35
+     ],
+     "texture": "#reflector_white"
+    },
+    "down": {
+     "uv": [
+      7.4,
+      6.65,
+      8.6,
+      6.8
+     ],
+     "texture": "#reflector_white"
+    }
+   }
+  },
+  {
+   "from": [
+    7.4,
+    11.2,
+    9.2
+   ],
+   "to": [
+    8.6,
+    12.4,
+    9.35
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.4,
+      3.6,
+      8.6,
+      4.8
+     ],
+     "texture": "#reflector_white"
+    },
+    "south": {
+     "uv": [
+      7.4,
+      3.6,
+      8.6,
+      4.8
+     ],
+     "texture": "#reflector_white"
+    },
+    "east": {
+     "uv": [
+      6.65,
+      3.6,
+      6.8,
+      4.8
+     ],
+     "texture": "#reflector_white"
+    },
+    "west": {
+     "uv": [
+      9.2,
+      3.6,
+      9.35,
+      4.8
+     ],
+     "texture": "#reflector_white"
+    },
+    "up": {
+     "uv": [
+      7.4,
+      9.2,
+      8.6,
+      9.35
+     ],
+     "texture": "#reflector_white"
+    },
+    "down": {
+     "uv": [
+      7.4,
+      6.65,
+      8.6,
+      6.8
+     ],
+     "texture": "#reflector_white"
+    }
+   }
+  }
+ ]
+}

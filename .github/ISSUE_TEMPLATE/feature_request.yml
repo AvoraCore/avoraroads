@@ -1,0 +1,11 @@
+name: Idea
+description: Suggest a road part, sign, marking or change
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should be added or changed?
+      description: Please do not attach files from other mods. We only use our own models and textures.
+    validations:
+      required: true

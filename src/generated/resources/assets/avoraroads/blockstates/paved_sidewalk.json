@@ -1,0 +1,3460 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_core_h1"
+      },
+      "when": {
+        "height": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h1",
+        "uvlock": true
+      },
+      "when": {
+        "height": "1",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h1",
+        "uvlock": true
+      },
+      "when": {
+        "height": "1",
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h1",
+        "uvlock": true
+      },
+      "when": {
+        "height": "1",
+        "north": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h1",
+        "uvlock": true
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "1",
+            "north": "false"
+          },
+          {
+            "height": "1",
+            "west": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h1",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h1",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "height": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h1",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "1",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h1",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "false",
+            "height": "1"
+          },
+          {
+            "height": "1",
+            "north": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h1",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "1",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h1",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "1",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h1",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "true",
+        "height": "1",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h1",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "1",
+            "south": "false"
+          },
+          {
+            "east": "false",
+            "height": "1"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h1",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "1",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h1",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "1",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h1",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "1",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h1",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "1",
+            "west": "false"
+          },
+          {
+            "height": "1",
+            "south": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_core_h2"
+      },
+      "when": {
+        "height": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h2",
+        "uvlock": true
+      },
+      "when": {
+        "height": "2",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h2",
+        "uvlock": true
+      },
+      "when": {
+        "height": "2",
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h2",
+        "uvlock": true
+      },
+      "when": {
+        "height": "2",
+        "north": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h2",
+        "uvlock": true
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "2",
+            "north": "false"
+          },
+          {
+            "height": "2",
+            "west": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h2",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h2",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "height": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h2",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "2",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h2",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "false",
+            "height": "2"
+          },
+          {
+            "height": "2",
+            "north": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h2",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "2",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h2",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "2",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h2",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "true",
+        "height": "2",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h2",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "2",
+            "south": "false"
+          },
+          {
+            "east": "false",
+            "height": "2"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h2",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "2",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h2",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "2",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h2",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "2",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h2",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "2",
+            "west": "false"
+          },
+          {
+            "height": "2",
+            "south": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_core_h3"
+      },
+      "when": {
+        "height": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h3",
+        "uvlock": true
+      },
+      "when": {
+        "height": "3",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h3",
+        "uvlock": true
+      },
+      "when": {
+        "height": "3",
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h3",
+        "uvlock": true
+      },
+      "when": {
+        "height": "3",
+        "north": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h3",
+        "uvlock": true
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "3",
+            "north": "false"
+          },
+          {
+            "height": "3",
+            "west": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h3",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h3",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "height": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h3",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "3",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h3",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "false",
+            "height": "3"
+          },
+          {
+            "height": "3",
+            "north": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h3",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "3",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h3",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "3",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h3",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "true",
+        "height": "3",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h3",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "3",
+            "south": "false"
+          },
+          {
+            "east": "false",
+            "height": "3"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h3",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "3",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h3",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "3",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h3",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "3",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h3",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "3",
+            "west": "false"
+          },
+          {
+            "height": "3",
+            "south": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_core_h4"
+      },
+      "when": {
+        "height": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h4",
+        "uvlock": true
+      },
+      "when": {
+        "height": "4",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h4",
+        "uvlock": true
+      },
+      "when": {
+        "height": "4",
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h4",
+        "uvlock": true
+      },
+      "when": {
+        "height": "4",
+        "north": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h4",
+        "uvlock": true
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "4",
+            "north": "false"
+          },
+          {
+            "height": "4",
+            "west": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h4",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h4",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "height": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h4",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "4",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h4",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "false",
+            "height": "4"
+          },
+          {
+            "height": "4",
+            "north": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h4",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "4",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h4",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "4",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h4",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "true",
+        "height": "4",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h4",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "4",
+            "south": "false"
+          },
+          {
+            "east": "false",
+            "height": "4"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h4",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "4",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h4",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "4",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h4",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "4",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h4",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "4",
+            "west": "false"
+          },
+          {
+            "height": "4",
+            "south": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_core_h5"
+      },
+      "when": {
+        "height": "5"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h5",
+        "uvlock": true
+      },
+      "when": {
+        "height": "5",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h5",
+        "uvlock": true
+      },
+      "when": {
+        "height": "5",
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h5",
+        "uvlock": true
+      },
+      "when": {
+        "height": "5",
+        "north": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h5",
+        "uvlock": true
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "5",
+            "north": "false"
+          },
+          {
+            "height": "5",
+            "west": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h5",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "5"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h5",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "height": "5"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h5",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "5",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h5",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "false",
+            "height": "5"
+          },
+          {
+            "height": "5",
+            "north": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h5",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "5",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h5",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "5",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h5",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "true",
+        "height": "5",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h5",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "5",
+            "south": "false"
+          },
+          {
+            "east": "false",
+            "height": "5"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h5",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "5",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h5",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "5",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h5",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "5",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h5",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "5",
+            "west": "false"
+          },
+          {
+            "height": "5",
+            "south": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_core_h6"
+      },
+      "when": {
+        "height": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h6",
+        "uvlock": true
+      },
+      "when": {
+        "height": "6",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h6",
+        "uvlock": true
+      },
+      "when": {
+        "height": "6",
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h6",
+        "uvlock": true
+      },
+      "when": {
+        "height": "6",
+        "north": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h6",
+        "uvlock": true
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "6",
+            "north": "false"
+          },
+          {
+            "height": "6",
+            "west": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h6",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h6",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "height": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h6",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "6",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h6",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "false",
+            "height": "6"
+          },
+          {
+            "height": "6",
+            "north": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h6",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "6",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h6",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "6",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h6",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "true",
+        "height": "6",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h6",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "6",
+            "south": "false"
+          },
+          {
+            "east": "false",
+            "height": "6"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h6",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "6",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h6",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "6",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h6",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "6",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h6",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "6",
+            "west": "false"
+          },
+          {
+            "height": "6",
+            "south": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_core_h7"
+      },
+      "when": {
+        "height": "7"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h7",
+        "uvlock": true
+      },
+      "when": {
+        "height": "7",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h7",
+        "uvlock": true
+      },
+      "when": {
+        "height": "7",
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h7",
+        "uvlock": true
+      },
+      "when": {
+        "height": "7",
+        "north": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h7",
+        "uvlock": true
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "7",
+            "north": "false"
+          },
+          {
+            "height": "7",
+            "west": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h7",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "7"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h7",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "height": "7"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h7",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "7",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h7",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "false",
+            "height": "7"
+          },
+          {
+            "height": "7",
+            "north": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h7",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "7",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h7",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "7",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h7",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "true",
+        "height": "7",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h7",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "7",
+            "south": "false"
+          },
+          {
+            "east": "false",
+            "height": "7"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h7",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "7",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h7",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "7",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h7",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "7",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h7",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "7",
+            "west": "false"
+          },
+          {
+            "height": "7",
+            "south": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_core_h8"
+      },
+      "when": {
+        "height": "8"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h8",
+        "uvlock": true
+      },
+      "when": {
+        "height": "8",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h8",
+        "uvlock": true
+      },
+      "when": {
+        "height": "8",
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h8",
+        "uvlock": true
+      },
+      "when": {
+        "height": "8",
+        "north": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h8",
+        "uvlock": true
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "8",
+            "north": "false"
+          },
+          {
+            "height": "8",
+            "west": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h8",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "8"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h8",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "height": "8"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h8",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "8",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h8",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "false",
+            "height": "8"
+          },
+          {
+            "height": "8",
+            "north": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h8",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "8",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h8",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "8",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h8",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "true",
+        "height": "8",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h8",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "8",
+            "south": "false"
+          },
+          {
+            "east": "false",
+            "height": "8"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h8",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "8",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h8",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "8",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h8",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "8",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h8",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "8",
+            "west": "false"
+          },
+          {
+            "height": "8",
+            "south": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_core_h9"
+      },
+      "when": {
+        "height": "9"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h9",
+        "uvlock": true
+      },
+      "when": {
+        "height": "9",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h9",
+        "uvlock": true
+      },
+      "when": {
+        "height": "9",
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h9",
+        "uvlock": true
+      },
+      "when": {
+        "height": "9",
+        "north": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h9",
+        "uvlock": true
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "9",
+            "north": "false"
+          },
+          {
+            "height": "9",
+            "west": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h9",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "9"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h9",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "height": "9"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h9",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "9",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h9",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "false",
+            "height": "9"
+          },
+          {
+            "height": "9",
+            "north": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h9",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "9",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h9",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "9",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h9",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "true",
+        "height": "9",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h9",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "9",
+            "south": "false"
+          },
+          {
+            "east": "false",
+            "height": "9"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h9",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "9",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h9",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "9",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h9",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "9",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h9",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "9",
+            "west": "false"
+          },
+          {
+            "height": "9",
+            "south": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_core_h10"
+      },
+      "when": {
+        "height": "10"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h10",
+        "uvlock": true
+      },
+      "when": {
+        "height": "10",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h10",
+        "uvlock": true
+      },
+      "when": {
+        "height": "10",
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h10",
+        "uvlock": true
+      },
+      "when": {
+        "height": "10",
+        "north": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h10",
+        "uvlock": true
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "10",
+            "north": "false"
+          },
+          {
+            "height": "10",
+            "west": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h10",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "10"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h10",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "height": "10"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h10",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "10",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h10",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "false",
+            "height": "10"
+          },
+          {
+            "height": "10",
+            "north": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h10",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "10",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h10",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "10",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h10",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "true",
+        "height": "10",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h10",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "10",
+            "south": "false"
+          },
+          {
+            "east": "false",
+            "height": "10"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h10",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "10",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h10",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "10",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h10",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "10",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h10",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "10",
+            "west": "false"
+          },
+          {
+            "height": "10",
+            "south": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_core_h11"
+      },
+      "when": {
+        "height": "11"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h11",
+        "uvlock": true
+      },
+      "when": {
+        "height": "11",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h11",
+        "uvlock": true
+      },
+      "when": {
+        "height": "11",
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h11",
+        "uvlock": true
+      },
+      "when": {
+        "height": "11",
+        "north": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h11",
+        "uvlock": true
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "11",
+            "north": "false"
+          },
+          {
+            "height": "11",
+            "west": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h11",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "11"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h11",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "height": "11"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h11",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "11",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h11",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "false",
+            "height": "11"
+          },
+          {
+            "height": "11",
+            "north": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h11",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "11",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h11",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "11",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h11",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "true",
+        "height": "11",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h11",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "11",
+            "south": "false"
+          },
+          {
+            "east": "false",
+            "height": "11"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h11",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "11",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h11",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "11",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h11",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "11",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h11",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "11",
+            "west": "false"
+          },
+          {
+            "height": "11",
+            "south": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_core_h12"
+      },
+      "when": {
+        "height": "12"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h12",
+        "uvlock": true
+      },
+      "when": {
+        "height": "12",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h12",
+        "uvlock": true
+      },
+      "when": {
+        "height": "12",
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h12",
+        "uvlock": true
+      },
+      "when": {
+        "height": "12",
+        "north": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h12",
+        "uvlock": true
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "12",
+            "north": "false"
+          },
+          {
+            "height": "12",
+            "west": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h12",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "12"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h12",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "height": "12"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h12",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "12",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h12",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "false",
+            "height": "12"
+          },
+          {
+            "height": "12",
+            "north": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h12",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "12",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h12",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "12",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h12",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "true",
+        "height": "12",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h12",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "12",
+            "south": "false"
+          },
+          {
+            "east": "false",
+            "height": "12"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h12",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "12",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h12",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "12",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h12",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "12",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h12",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "12",
+            "west": "false"
+          },
+          {
+            "height": "12",
+            "south": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_core_h13"
+      },
+      "when": {
+        "height": "13"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h13",
+        "uvlock": true
+      },
+      "when": {
+        "height": "13",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h13",
+        "uvlock": true
+      },
+      "when": {
+        "height": "13",
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h13",
+        "uvlock": true
+      },
+      "when": {
+        "height": "13",
+        "north": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h13",
+        "uvlock": true
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "13",
+            "north": "false"
+          },
+          {
+            "height": "13",
+            "west": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h13",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "13"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h13",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "height": "13"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h13",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "13",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h13",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "false",
+            "height": "13"
+          },
+          {
+            "height": "13",
+            "north": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h13",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "13",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h13",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "13",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h13",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "true",
+        "height": "13",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h13",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "13",
+            "south": "false"
+          },
+          {
+            "east": "false",
+            "height": "13"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h13",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "13",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h13",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "13",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h13",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "13",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h13",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "13",
+            "west": "false"
+          },
+          {
+            "height": "13",
+            "south": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_core_h14"
+      },
+      "when": {
+        "height": "14"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h14",
+        "uvlock": true
+      },
+      "when": {
+        "height": "14",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h14",
+        "uvlock": true
+      },
+      "when": {
+        "height": "14",
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h14",
+        "uvlock": true
+      },
+      "when": {
+        "height": "14",
+        "north": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h14",
+        "uvlock": true
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "14",
+            "north": "false"
+          },
+          {
+            "height": "14",
+            "west": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h14",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "14"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h14",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "height": "14"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h14",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "14",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h14",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "false",
+            "height": "14"
+          },
+          {
+            "height": "14",
+            "north": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h14",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "14",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h14",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "14",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h14",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "true",
+        "height": "14",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h14",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "14",
+            "south": "false"
+          },
+          {
+            "east": "false",
+            "height": "14"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h14",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "14",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h14",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "14",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h14",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "14",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h14",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "14",
+            "west": "false"
+          },
+          {
+            "height": "14",
+            "south": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_core_h15"
+      },
+      "when": {
+        "height": "15"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h15",
+        "uvlock": true
+      },
+      "when": {
+        "height": "15",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h15",
+        "uvlock": true
+      },
+      "when": {
+        "height": "15",
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h15",
+        "uvlock": true
+      },
+      "when": {
+        "height": "15",
+        "north": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h15",
+        "uvlock": true
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "15",
+            "north": "false"
+          },
+          {
+            "height": "15",
+            "west": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h15",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "15"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h15",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "height": "15"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h15",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "15",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h15",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "false",
+            "height": "15"
+          },
+          {
+            "height": "15",
+            "north": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h15",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "15",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h15",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "15",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h15",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "true",
+        "height": "15",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h15",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "15",
+            "south": "false"
+          },
+          {
+            "east": "false",
+            "height": "15"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h15",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "15",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h15",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "15",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h15",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "15",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h15",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "15",
+            "west": "false"
+          },
+          {
+            "height": "15",
+            "south": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_core_h16"
+      },
+      "when": {
+        "height": "16"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h16",
+        "uvlock": true
+      },
+      "when": {
+        "height": "16",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h16",
+        "uvlock": true
+      },
+      "when": {
+        "height": "16",
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h16",
+        "uvlock": true
+      },
+      "when": {
+        "height": "16",
+        "north": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h16",
+        "uvlock": true
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "16",
+            "north": "false"
+          },
+          {
+            "height": "16",
+            "west": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h16",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "16"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h16",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "false",
+        "height": "16"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h16",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "height": "16",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h16",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "false",
+            "height": "16"
+          },
+          {
+            "height": "16",
+            "north": "false"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h16",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "16",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h16",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "height": "16",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h16",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "east": "true",
+        "height": "16",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h16",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "16",
+            "south": "false"
+          },
+          {
+            "east": "false",
+            "height": "16"
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_side_h16",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "16",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_rim_h16",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "16",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_h16",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "height": "16",
+        "south": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/paved_sidewalk_corner_rim_h16",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "OR": [
+          {
+            "height": "16",
+            "west": "false"
+          },
+          {
+            "height": "16",
+            "south": "false"
+          }
+        ]
+      }
+    }
+  ]
+}

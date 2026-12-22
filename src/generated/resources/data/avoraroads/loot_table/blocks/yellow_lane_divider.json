@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "avoraroads:yellow_lane_divider"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "avoraroads:blocks/yellow_lane_divider"
+}

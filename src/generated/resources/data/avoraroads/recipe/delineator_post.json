@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "O": "minecraft:orange_dye",
+    "W": "minecraft:white_dye"
+  },
+  "pattern": [
+    "O",
+    "W",
+    "N"
+  ],
+  "result": {
+    "count": 4,
+    "id": "avoraroads:delineator_post"
+  }
+}

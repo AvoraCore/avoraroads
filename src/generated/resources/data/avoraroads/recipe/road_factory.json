@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "minecraft:cauldron",
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:piston"
+  },
+  "pattern": [
+    "III",
+    "PCP",
+    "III"
+  ],
+  "result": {
+    "id": "avoraroads:road_factory"
+  }
+}

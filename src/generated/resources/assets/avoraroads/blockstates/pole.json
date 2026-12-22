@@ -1,0 +1,105 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "avoraroads:block/custom/pole_none"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/custom/pole_down"
+      },
+      "when": {
+        "down": "pole"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/custom/pole_down_solid"
+      },
+      "when": {
+        "down": "solid"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/custom/pole_up"
+      },
+      "when": {
+        "up": "pole"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/custom/pole_up_solid"
+      },
+      "when": {
+        "up": "solid"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/custom/pole_north"
+      },
+      "when": {
+        "north": "pole"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/custom/pole_north_solid"
+      },
+      "when": {
+        "north": "solid"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/custom/pole_south"
+      },
+      "when": {
+        "south": "pole"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/custom/pole_south_solid"
+      },
+      "when": {
+        "south": "solid"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/custom/pole_west"
+      },
+      "when": {
+        "west": "pole"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/custom/pole_west_solid"
+      },
+      "when": {
+        "west": "solid"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/custom/pole_east"
+      },
+      "when": {
+        "east": "pole"
+      }
+    },
+    {
+      "apply": {
+        "model": "avoraroads:block/custom/pole_east_solid"
+      },
+      "when": {
+        "east": "solid"
+      }
+    }
+  ]
+}

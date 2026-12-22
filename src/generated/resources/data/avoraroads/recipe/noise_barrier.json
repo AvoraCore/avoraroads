@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:iron_ingot",
+    "minecraft:green_dye"
+  ],
+  "result": {
+    "count": 4,
+    "id": "avoraroads:noise_barrier"
+  }
+}

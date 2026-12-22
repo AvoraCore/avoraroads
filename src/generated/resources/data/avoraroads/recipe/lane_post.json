@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:iron_nugget",
+    "minecraft:iron_nugget",
+    "minecraft:orange_dye"
+  ],
+  "result": {
+    "count": 4,
+    "id": "avoraroads:lane_post"
+  }
+}

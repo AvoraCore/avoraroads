@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,on_pole=false": {
+      "model": "avoraroads:block/custom/sign_donotenter",
+      "y": 270
+    },
+    "facing=east,on_pole=true": {
+      "model": "avoraroads:block/custom/sign_donotenter_pole",
+      "y": 270
+    },
+    "facing=north,on_pole=false": {
+      "model": "avoraroads:block/custom/sign_donotenter",
+      "y": 180
+    },
+    "facing=north,on_pole=true": {
+      "model": "avoraroads:block/custom/sign_donotenter_pole",
+      "y": 180
+    },
+    "facing=south,on_pole=false": {
+      "model": "avoraroads:block/custom/sign_donotenter"
+    },
+    "facing=south,on_pole=true": {
+      "model": "avoraroads:block/custom/sign_donotenter_pole"
+    },
+    "facing=west,on_pole=false": {
+      "model": "avoraroads:block/custom/sign_donotenter",
+      "y": 90
+    },
+    "facing=west,on_pole=true": {
+      "model": "avoraroads:block/custom/sign_donotenter_pole",
+      "y": 90
+    }
+  }
+}

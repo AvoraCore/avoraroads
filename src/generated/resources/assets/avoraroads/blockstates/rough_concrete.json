@@ -1,0 +1,164 @@
+{
+  "variants": {
+    "height=1,marked=false": {
+      "model": "avoraroads:block/rough_concrete_h1"
+    },
+    "height=1,marked=true": {
+      "type": "avoraroads:marked_surface",
+      "base": {
+        "model": "avoraroads:block/rough_concrete_h1"
+      },
+      "height": 1
+    },
+    "height=10,marked=false": {
+      "model": "avoraroads:block/rough_concrete_h10"
+    },
+    "height=10,marked=true": {
+      "type": "avoraroads:marked_surface",
+      "base": {
+        "model": "avoraroads:block/rough_concrete_h10"
+      },
+      "height": 10
+    },
+    "height=11,marked=false": {
+      "model": "avoraroads:block/rough_concrete_h11"
+    },
+    "height=11,marked=true": {
+      "type": "avoraroads:marked_surface",
+      "base": {
+        "model": "avoraroads:block/rough_concrete_h11"
+      },
+      "height": 11
+    },
+    "height=12,marked=false": {
+      "model": "avoraroads:block/rough_concrete_h12"
+    },
+    "height=12,marked=true": {
+      "type": "avoraroads:marked_surface",
+      "base": {
+        "model": "avoraroads:block/rough_concrete_h12"
+      },
+      "height": 12
+    },
+    "height=13,marked=false": {
+      "model": "avoraroads:block/rough_concrete_h13"
+    },
+    "height=13,marked=true": {
+      "type": "avoraroads:marked_surface",
+      "base": {
+        "model": "avoraroads:block/rough_concrete_h13"
+      },
+      "height": 13
+    },
+    "height=14,marked=false": {
+      "model": "avoraroads:block/rough_concrete_h14"
+    },
+    "height=14,marked=true": {
+      "type": "avoraroads:marked_surface",
+      "base": {
+        "model": "avoraroads:block/rough_concrete_h14"
+      },
+      "height": 14
+    },
+    "height=15,marked=false": {
+      "model": "avoraroads:block/rough_concrete_h15"
+    },
+    "height=15,marked=true": {
+      "type": "avoraroads:marked_surface",
+      "base": {
+        "model": "avoraroads:block/rough_concrete_h15"
+      },
+      "height": 15
+    },
+    "height=16,marked=false": {
+      "model": "avoraroads:block/rough_concrete_h16"
+    },
+    "height=16,marked=true": {
+      "type": "avoraroads:marked_surface",
+      "base": {
+        "model": "avoraroads:block/rough_concrete_h16"
+      },
+      "height": 16
+    },
+    "height=2,marked=false": {
+      "model": "avoraroads:block/rough_concrete_h2"
+    },
+    "height=2,marked=true": {
+      "type": "avoraroads:marked_surface",
+      "base": {
+        "model": "avoraroads:block/rough_concrete_h2"
+      },
+      "height": 2
+    },
+    "height=3,marked=false": {
+      "model": "avoraroads:block/rough_concrete_h3"
+    },
+    "height=3,marked=true": {
+      "type": "avoraroads:marked_surface",
+      "base": {
+        "model": "avoraroads:block/rough_concrete_h3"
+      },
+      "height": 3
+    },
+    "height=4,marked=false": {
+      "model": "avoraroads:block/rough_concrete_h4"
+    },
+    "height=4,marked=true": {
+      "type": "avoraroads:marked_surface",
+      "base": {
+        "model": "avoraroads:block/rough_concrete_h4"
+      },
+      "height": 4
+    },
+    "height=5,marked=false": {
+      "model": "avoraroads:block/rough_concrete_h5"
+    },
+    "height=5,marked=true": {
+      "type": "avoraroads:marked_surface",
+      "base": {
+        "model": "avoraroads:block/rough_concrete_h5"
+      },
+      "height": 5
+    },
+    "height=6,marked=false": {
+      "model": "avoraroads:block/rough_concrete_h6"
+    },
+    "height=6,marked=true": {
+      "type": "avoraroads:marked_surface",
+      "base": {
+        "model": "avoraroads:block/rough_concrete_h6"
+      },
+      "height": 6
+    },
+    "height=7,marked=false": {
+      "model": "avoraroads:block/rough_concrete_h7"
+    },
+    "height=7,marked=true": {
+      "type": "avoraroads:marked_surface",
+      "base": {
+        "model": "avoraroads:block/rough_concrete_h7"
+      },
+      "height": 7
+    },
+    "height=8,marked=false": {
+      "model": "avoraroads:block/rough_concrete_h8"
+    },
+    "height=8,marked=true": {
+      "type": "avoraroads:marked_surface",
+      "base": {
+        "model": "avoraroads:block/rough_concrete_h8"
+      },
+      "height": 8
+    },
+    "height=9,marked=false": {
+      "model": "avoraroads:block/rough_concrete_h9"
+    },
+    "height=9,marked=true": {
+      "type": "avoraroads:marked_surface",
+      "base": {
+        "model": "avoraroads:block/rough_concrete_h9"
+      },
+      "height": 9
+    }
+  }
+}

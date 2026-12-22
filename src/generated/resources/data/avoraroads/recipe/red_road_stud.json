@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_pane",
+    "minecraft:glass_pane",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "count": 4,
+    "id": "avoraroads:red_road_stud"
+  }
+}

@@ -1,0 +1,324 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "avoraroads:block/plain_yellow",
+  "steel_dark": "avoraroads:block/steel_dark",
+  "plain_yellow": "avoraroads:block/plain_yellow",
+  "keep_right": "avoraroads:block/keep_right",
+  "reflector_white": "avoraroads:block/reflector_white"
+ },
+ "elements": [
+  {
+   "from": [
+    4.6,
+    0,
+    5.4
+   ],
+   "to": [
+    11.4,
+    0.8,
+    10.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.6,
+      15.2,
+      11.4,
+      16
+     ],
+     "texture": "#steel_dark"
+    },
+    "south": {
+     "uv": [
+      4.6,
+      15.2,
+      11.4,
+      16
+     ],
+     "texture": "#steel_dark"
+    },
+    "east": {
+     "uv": [
+      5.4,
+      15.2,
+      10.6,
+      16
+     ],
+     "texture": "#steel_dark"
+    },
+    "west": {
+     "uv": [
+      5.4,
+      15.2,
+      10.6,
+      16
+     ],
+     "texture": "#steel_dark"
+    },
+    "up": {
+     "uv": [
+      4.6,
+      5.4,
+      11.4,
+      10.6
+     ],
+     "texture": "#steel_dark"
+    },
+    "down": {
+     "uv": [
+      4.6,
+      5.4,
+      11.4,
+      10.6
+     ],
+     "texture": "#steel_dark"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    0.8,
+    5.8
+   ],
+   "to": [
+    11,
+    15.2,
+    10.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5,
+      0.8,
+      11,
+      15.2
+     ],
+     "texture": "#plain_yellow"
+    },
+    "south": {
+     "uv": [
+      5,
+      0.8,
+      11,
+      15.2
+     ],
+     "texture": "#plain_yellow"
+    },
+    "east": {
+     "uv": [
+      5.8,
+      0.8,
+      10.2,
+      15.2
+     ],
+     "texture": "#plain_yellow"
+    },
+    "west": {
+     "uv": [
+      5.8,
+      0.8,
+      10.2,
+      15.2
+     ],
+     "texture": "#plain_yellow"
+    },
+    "up": {
+     "uv": [
+      5,
+      5.8,
+      11,
+      10.2
+     ],
+     "texture": "#plain_yellow"
+    },
+    "down": {
+     "uv": [
+      5,
+      5.8,
+      11,
+      10.2
+     ],
+     "texture": "#plain_yellow"
+    }
+   }
+  },
+  {
+   "from": [
+    5.6,
+    15.2,
+    6.2
+   ],
+   "to": [
+    10.4,
+    16,
+    9.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.6,
+      0,
+      10.4,
+      0.8
+     ],
+     "texture": "#plain_yellow"
+    },
+    "south": {
+     "uv": [
+      5.6,
+      0,
+      10.4,
+      0.8
+     ],
+     "texture": "#plain_yellow"
+    },
+    "east": {
+     "uv": [
+      6.2,
+      0,
+      9.8,
+      0.8
+     ],
+     "texture": "#plain_yellow"
+    },
+    "west": {
+     "uv": [
+      6.2,
+      0,
+      9.8,
+      0.8
+     ],
+     "texture": "#plain_yellow"
+    },
+    "up": {
+     "uv": [
+      5.6,
+      6.2,
+      10.4,
+      9.8
+     ],
+     "texture": "#plain_yellow"
+    },
+    "down": {
+     "uv": [
+      5.6,
+      6.2,
+      10.4,
+      9.8
+     ],
+     "texture": "#plain_yellow"
+    }
+   }
+  },
+  {
+   "from": [
+    5.2,
+    8.6,
+    5.7
+   ],
+   "to": [
+    10.8,
+    14.2,
+    5.7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#keep_right"
+    }
+   },
+   "light_emission": 12
+  },
+  {
+   "from": [
+    5.4,
+    2,
+    5.7
+   ],
+   "to": [
+    10.6,
+    3.2,
+    5.75
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.4,
+      12.8,
+      10.6,
+      14
+     ],
+     "texture": "#reflector_white"
+    },
+    "up": {
+     "uv": [
+      5.4,
+      5.7,
+      10.6,
+      5.75
+     ],
+     "texture": "#reflector_white"
+    },
+    "down": {
+     "uv": [
+      5.4,
+      10.25,
+      10.6,
+      10.3
+     ],
+     "texture": "#reflector_white"
+    }
+   },
+   "light_emission": 6
+  },
+  {
+   "from": [
+    5.4,
+    4.4,
+    5.7
+   ],
+   "to": [
+    10.6,
+    5.6,
+    5.75
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.4,
+      10.4,
+      10.6,
+      11.6
+     ],
+     "texture": "#reflector_white"
+    },
+    "up": {
+     "uv": [
+      5.4,
+      5.7,
+      10.6,
+      5.75
+     ],
+     "texture": "#reflector_white"
+    },
+    "down": {
+     "uv": [
+      5.4,
+      10.25,
+      10.6,
+      10.3
+     ],
+     "texture": "#reflector_white"
+    }
+   },
+   "light_emission": 6
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "G": "minecraft:glowstone",
+    "I": "minecraft:iron_ingot",
+    "P": "avoraroads:lamp_post"
+  },
+  "pattern": [
+    "III",
+    " G ",
+    " P "
+  ],
+  "result": {
+    "id": "avoraroads:street_lamp"
+  }
+}

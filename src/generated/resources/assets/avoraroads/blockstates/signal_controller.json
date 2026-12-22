@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,on_pole=false": {
+      "model": "avoraroads:block/custom/signal_controller",
+      "y": 270
+    },
+    "facing=east,on_pole=true": {
+      "model": "avoraroads:block/custom/signal_controller_pole",
+      "y": 270
+    },
+    "facing=north,on_pole=false": {
+      "model": "avoraroads:block/custom/signal_controller",
+      "y": 180
+    },
+    "facing=north,on_pole=true": {
+      "model": "avoraroads:block/custom/signal_controller_pole",
+      "y": 180
+    },
+    "facing=south,on_pole=false": {
+      "model": "avoraroads:block/custom/signal_controller"
+    },
+    "facing=south,on_pole=true": {
+      "model": "avoraroads:block/custom/signal_controller_pole"
+    },
+    "facing=west,on_pole=false": {
+      "model": "avoraroads:block/custom/signal_controller",
+      "y": 90
+    },
+    "facing=west,on_pole=true": {
+      "model": "avoraroads:block/custom/signal_controller_pole",
+      "y": 90
+    }
+  }
+}

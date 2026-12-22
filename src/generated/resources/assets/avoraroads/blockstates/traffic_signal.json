@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=east,light=caution,on_pole=false": {
+      "model": "avoraroads:block/custom/traffic_signal_caution",
+      "y": 270
+    },
+    "facing=east,light=caution,on_pole=true": {
+      "model": "avoraroads:block/custom/traffic_signal_caution_pole",
+      "y": 270
+    },
+    "facing=east,light=go,on_pole=false": {
+      "model": "avoraroads:block/custom/traffic_signal_go",
+      "y": 270
+    },
+    "facing=east,light=go,on_pole=true": {
+      "model": "avoraroads:block/custom/traffic_signal_go_pole",
+      "y": 270
+    },
+    "facing=east,light=stop,on_pole=false": {
+      "model": "avoraroads:block/custom/traffic_signal_stop",
+      "y": 270
+    },
+    "facing=east,light=stop,on_pole=true": {
+      "model": "avoraroads:block/custom/traffic_signal_stop_pole",
+      "y": 270
+    },
+    "facing=east,light=unlinked,on_pole=false": {
+      "model": "avoraroads:block/custom/traffic_signal_unlinked",
+      "y": 270
+    },
+    "facing=east,light=unlinked,on_pole=true": {
+      "model": "avoraroads:block/custom/traffic_signal_unlinked_pole",
+      "y": 270
+    },
+    "facing=north,light=caution,on_pole=false": {
+      "model": "avoraroads:block/custom/traffic_signal_caution",
+      "y": 180
+    },
+    "facing=north,light=caution,on_pole=true": {
+      "model": "avoraroads:block/custom/traffic_signal_caution_pole",
+      "y": 180
+    },
+    "facing=north,light=go,on_pole=false": {
+      "model": "avoraroads:block/custom/traffic_signal_go",
+      "y": 180
+    },
+    "facing=north,light=go,on_pole=true": {
+      "model": "avoraroads:block/custom/traffic_signal_go_pole",
+      "y": 180
+    },
+    "facing=north,light=stop,on_pole=false": {
+      "model": "avoraroads:block/custom/traffic_signal_stop",
+      "y": 180
+    },
+    "facing=north,light=stop,on_pole=true": {
+      "model": "avoraroads:block/custom/traffic_signal_stop_pole",
+      "y": 180
+    },
+    "facing=north,light=unlinked,on_pole=false": {
+      "model": "avoraroads:block/custom/traffic_signal_unlinked",
+      "y": 180
+    },
+    "facing=north,light=unlinked,on_pole=true": {
+      "model": "avoraroads:block/custom/traffic_signal_unlinked_pole",
+      "y": 180
+    },
+    "facing=south,light=caution,on_pole=false": {
+      "model": "avoraroads:block/custom/traffic_signal_caution"
+    },
+    "facing=south,light=caution,on_pole=true": {
+      "model": "avoraroads:block/custom/traffic_signal_caution_pole"
+    },
+    "facing=south,light=go,on_pole=false": {
+      "model": "avoraroads:block/custom/traffic_signal_go"
+    },
+    "facing=south,light=go,on_pole=true": {
+      "model": "avoraroads:block/custom/traffic_signal_go_pole"
+    },
+    "facing=south,light=stop,on_pole=false": {
+      "model": "avoraroads:block/custom/traffic_signal_stop"
+    },
+    "facing=south,light=stop,on_pole=true": {
+      "model": "avoraroads:block/custom/traffic_signal_stop_pole"
+    },
+    "facing=south,light=unlinked,on_pole=false": {
+      "model": "avoraroads:block/custom/traffic_signal_unlinked"
+    },
+    "facing=south,light=unlinked,on_pole=true": {
+      "model": "avoraroads:block/custom/traffic_signal_unlinked_pole"
+    },
+    "facing=west,light=caution,on_pole=false": {
+      "model": "avoraroads:block/custom/traffic_signal_caution",
+      "y": 90
+    },
+    "facing=west,light=caution,on_pole=true": {
+      "model": "avoraroads:block/custom/traffic_signal_caution_pole",
+      "y": 90
+    },
+    "facing=west,light=go,on_pole=false": {
+      "model": "avoraroads:block/custom/traffic_signal_go",
+      "y": 90
+    },
+    "facing=west,light=go,on_pole=true": {
+      "model": "avoraroads:block/custom/traffic_signal_go_pole",
+      "y": 90
+    },
+    "facing=west,light=stop,on_pole=false": {
+      "model": "avoraroads:block/custom/traffic_signal_stop",
+      "y": 90
+    },
+    "facing=west,light=stop,on_pole=true": {
+      "model": "avoraroads:block/custom/traffic_signal_stop_pole",
+      "y": 90
+    },
+    "facing=west,light=unlinked,on_pole=false": {
+      "model": "avoraroads:block/custom/traffic_signal_unlinked",
+      "y": 90
+    },
+    "facing=west,light=unlinked,on_pole=true": {
+      "model": "avoraroads:block/custom/traffic_signal_unlinked_pole",
+      "y": 90
+    }
+  }
+}

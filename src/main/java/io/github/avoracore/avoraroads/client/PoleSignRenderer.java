@@ -16,7 +16,7 @@ import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** Draws the number of a speed limit or route sign on its front face. */
 public class PoleSignRenderer implements BlockEntityRenderer<PoleSignBlockEntity, PoleSignRenderer.State> {

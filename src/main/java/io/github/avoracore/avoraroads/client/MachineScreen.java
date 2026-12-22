@@ -4,7 +4,7 @@ package io.github.avoracore.avoraroads.client;
 import io.github.avoracore.avoraroads.ModRegistry;
 import io.github.avoracore.avoraroads.machine.MachineBlockEntity;
 import io.github.avoracore.avoraroads.machine.MachineMenu;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -36,8 +36,13 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        super.render(graphics, mouseX, mouseY, partialTick);
+        renderTooltip(graphics, mouseX, mouseY);
+    }
+
+    @Override
+    protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         int x = leftPos;
         int y = topPos;
         graphics.fill(x, y, x + imageWidth, y + imageHeight, PANEL);
@@ -59,13 +64,13 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
-        super.extractLabels(graphics, xm, ym);
+    protected void renderLabels(GuiGraphics graphics, int xm, int ym) {
+        super.renderLabels(graphics, xm, ym);
         Component info = switch (menu.kind) {
             case COMPACTOR -> Component.translatable("gui.avoraroads.target_height", menu.data(3));
             case DECOR_WORKBENCH -> new ItemStack(ModRegistry.WORKBENCH_DECO.get(Math.floorMod(menu.data(3), ModRegistry.WORKBENCH_DECO.size())).get()).getHoverName();
             case TAR_STILL, ROAD_FACTORY -> Component.translatable("gui.avoraroads.tank", menu.data(2), MachineBlockEntity.TANK_CAPACITY);
         };
-        graphics.text(font, info, imageWidth - 8 - font.width(info), inventoryLabelY, 0xFF404040, false);
+        graphics.drawString(font, info, imageWidth - 8 - font.width(info), inventoryLabelY, 0xFF404040, false);
     }
 }

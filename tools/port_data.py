@@ -57,6 +57,32 @@ def old_unlock(advancement):
     return advancement
 
 
+def texture_kind(name, cache={}):
+    """solid, cutout or translucent, read from the alpha channel of our own textures."""
+    if name not in cache:
+        cache[name] = "solid"
+        if name.startswith("avoraroads:"):
+            from PIL import Image
+            path = ROOT / "src/main/resources/assets/avoraroads/textures" / (name.split(":")[1] + ".png")
+            alpha = {value for _, value in Image.open(path).convert("RGBA").getchannel("A").getcolors()}
+            cache[name] = "solid" if alpha == {255} else "cutout" if alpha <= {0, 255} else "translucent"
+    return cache[name]
+
+
+def add_render_types():
+    """Before 26.1 the game does not look at the texture itself, the model has to name its layer."""
+    for base in (GEN, ROOT / "src/main/resources"):
+        for path in sorted((base / "assets/avoraroads/models/block").rglob("*.json")):
+            model = json.loads(path.read_text(encoding="utf-8"))
+            kinds = {texture_kind(t) for t in model.get("textures", {}).values() if isinstance(t, str) and not t.startswith("#")}
+            layer = "translucent" if "translucent" in kinds else "cutout" if "cutout" in kinds else None
+            if layer:
+                model = {"render_type": "minecraft:" + layer, **model}
+                path.write_text(json.dumps(model, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
+if VERSION < (26, 1):
+    add_render_types()
 if VERSION < (26, 3):
     edit("data/avoraroads/advancement", old_unlock)
     edit("data/avoraroads/loot_table", old_loot)

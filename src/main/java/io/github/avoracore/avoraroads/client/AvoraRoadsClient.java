@@ -2,19 +2,19 @@
 package io.github.avoracore.avoraroads.client;
 
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.minecraft.client.renderer.block.FluidModel;
-import net.minecraft.client.resources.model.sprite.Material;
-import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.client.fluid.FluidTintSource;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import io.github.avoracore.avoraroads.AvoraRoads;
 import io.github.avoracore.avoraroads.ModRegistry;
 import io.github.avoracore.avoraroads.block.Surface;
-import java.util.List;
-import net.minecraft.client.color.block.BlockTintSources;
+import net.minecraft.client.renderer.BiomeColors;
+import net.minecraft.world.level.GrassColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.client.event.RegisterBlockStateModels;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterSpriteSourcesEvent;
@@ -30,20 +30,29 @@ public class AvoraRoadsClient {
             e.registerModel(Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "grounded"), GroundedModel.Unbaked.MAP_CODEC);
         });
         bus.addListener((RegisterSpriteSourcesEvent e) -> e.register(Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "sharp_signs"), SignSprites.MAP_CODEC));
+        NeoForge.EVENT_BUS.addListener((ItemTooltipEvent e) -> Tooltips.append(e.getItemStack(), e.getToolTip()));
         bus.addListener((RegisterMenuScreensEvent e) -> {
             ModRegistry.MENUS.values().forEach(m -> e.register(m.get(), MachineScreen::new));
             e.register(ModRegistry.SIGNAL_CONTROLLER_MENU.get(), SignalControllerScreen::new);
             e.register(ModRegistry.PAINT_ROLLER_MENU.get(), PaintRollerScreen::new);
             e.register(ModRegistry.ROAD_SIGN_MENU.get(), RoadSignScreen::new);
         });
-        bus.addListener((RegisterFluidModelsEvent e) -> e.register(new FluidModel.Unbaked(
-                new Material(Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "block/tar_still")),
-                new Material(Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "block/tar_flowing")),
-                null, (FluidTintSource) null), ModRegistry.TAR, ModRegistry.FLOWING_TAR));
+        bus.addListener((RegisterClientExtensionsEvent e) -> e.registerFluidType(new IClientFluidTypeExtensions() {
+            @Override
+            public Identifier getStillTexture() {
+                return Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "block/tar_still");
+            }
+
+            @Override
+            public Identifier getFlowingTexture() {
+                return Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "block/tar_flowing");
+            }
+        }, ModRegistry.TAR_TYPE.get()));
         bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerBlockEntityRenderer(ModRegistry.POLE_SIGN_BE.get(), PoleSignRenderer::new));
     }
 
-    private static void tints(RegisterColorHandlersEvent.BlockTintSources event) {
-        event.register(List.of(BlockTintSources.grassBlock()), ModRegistry.SURFACES.get(Surface.GRASS).get());
+    private static void tints(RegisterColorHandlersEvent.Block event) {
+        event.register((state, level, pos, index) -> level != null && pos != null ? BiomeColors.getAverageGrassColor(level, pos) : GrassColor.getDefaultColor(),
+                ModRegistry.SURFACES.get(Surface.GRASS).get());
     }
 }

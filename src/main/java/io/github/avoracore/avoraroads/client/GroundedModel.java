@@ -9,13 +9,14 @@ import io.github.avoracore.avoraroads.block.DecoBlock;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.model.geom.builders.UVPair;
-import net.minecraft.client.renderer.block.BlockAndTintGetter;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
+import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.model.BlockStateModel;
+import net.minecraft.client.renderer.block.model.BlockModelPart;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.resources.model.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
@@ -56,16 +57,16 @@ public class GroundedModel implements DynamicBlockStateModel {
     }
 
     @Override
-    public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockStateModelPart> parts) {
+    public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockModelPart> parts) {
         float drop = DecoBlock.drop(level, pos);
         BlockFace ground = ground(level, pos);
         if (drop == 0 && ground == null) {
             base.collectParts(level, pos, state, random, parts);
             return;
         }
-        List<BlockStateModelPart> original = new ArrayList<>();
+        List<BlockModelPart> original = new ArrayList<>();
         base.collectParts(level, pos, state, random, original);
-        for (BlockStateModelPart part : original) {
+        for (BlockModelPart part : original) {
             List<BakedQuad> quads = new ArrayList<>();
             part.getQuads(null).forEach(q -> quads.add(adapt(q, drop, ground)));
             for (Direction d : Direction.values()) {
@@ -76,7 +77,7 @@ public class GroundedModel implements DynamicBlockStateModel {
     }
 
     private static BakedQuad adapt(BakedQuad q, float drop, @Nullable BlockFace ground) {
-        TextureAtlasSprite from = q.materialInfo().sprite();
+        TextureAtlasSprite from = q.sprite();
         boolean paved = ground != null && from.contents().name().equals(COLLAR);
         Vector3f[] p = new Vector3f[4];
         long[] uv = new long[4];
@@ -93,22 +94,22 @@ public class GroundedModel implements DynamicBlockStateModel {
                 uv[v] = UVPair.pack(to.getU(u), to.getV(w));
             }
         }
-        return new BakedQuad(p[0], p[1], p[2], p[3], uv[0], uv[1], uv[2], uv[3], q.direction(), paved ? ground.material() : q.materialInfo(), q.bakedNormals(),
-                paved ? BakedColors.of(ground.tint()) : q.bakedColors());
+        return new BakedQuad(p[0], p[1], p[2], p[3], uv[0], uv[1], uv[2], uv[3], paved ? -1 : q.tintIndex(), q.direction(),
+                paved ? ground.sprite() : from, q.shade(), q.lightEmission(), q.bakedNormals(), paved ? BakedColors.of(ground.tint()) : q.bakedColors(), q.hasAmbientOcclusion());
     }
 
     @Override
-    public Material.Baked particleMaterial() {
-        return base.particleMaterial();
+    public TextureAtlasSprite particleIcon() {
+        return base.particleIcon();
     }
 
-    @Override
-    @BakedQuad.MaterialFlags
-    public int materialFlags() {
-        return base.materialFlags();
-    }
 
-    private record Part(List<BakedQuad> quads, BlockStateModelPart original) implements BlockStateModelPart {
+    private record Part(List<BakedQuad> quads, BlockModelPart original) implements BlockModelPart {
+        @Override
+        public ChunkSectionLayer getRenderType(BlockState state) {
+            return original.getRenderType(state);
+        }
+
         @Override
         public List<BakedQuad> getQuads(@Nullable Direction direction) {
             return direction == null ? quads : List.of();
@@ -121,14 +122,8 @@ public class GroundedModel implements DynamicBlockStateModel {
         }
 
         @Override
-        public Material.Baked particleMaterial() {
-            return original.particleMaterial();
-        }
-
-        @Override
-        @BakedQuad.MaterialFlags
-        public int materialFlags() {
-            return original.materialFlags();
+        public TextureAtlasSprite particleIcon() {
+            return original.particleIcon();
         }
     }
 

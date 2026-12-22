@@ -3,7 +3,7 @@ package io.github.avoracore.avoraroads;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.ChatFormatting;
-import net.neoforged.neoforge.event.RegisterTooltipAppendersEvent;
+
 import io.github.avoracore.avoraroads.block.LayeredBlock;
 import io.github.avoracore.avoraroads.block.MastLampBlock;
 import io.github.avoracore.avoraroads.block.RoadPart;
@@ -346,24 +346,5 @@ public final class ModRegistry {
         FLUID_TYPES.register(bus);
         FLUIDS.register(bus);
         MENU_TYPES.register(bus);
-        bus.addListener((RegisterTooltipAppendersEvent e) -> e.registerComponentAppenderAfterAll(SURFACE, (stack, ctx, display, player, flag, out) -> {
-            Surface s = stack.get(SURFACE.get());
-            if (s != null) {
-                out.accept(Component.translatable("block.avoraroads." + s.id).withStyle(ChatFormatting.GRAY));
-            }
-        }));
-        bus.addListener((RegisterTooltipAppendersEvent e) -> e.registerComponentAppenderAfterAll(HEIGHT, (stack, ctx, display, player, flag, out) -> {
-            Integer h = stack.get(HEIGHT.get());
-            if (h != null) {
-                out.accept(Component.translatable("tooltip.avoraroads.height", h).withStyle(ChatFormatting.GRAY));
-            }
-        }));
-        bus.addListener((RegisterTooltipAppendersEvent e) -> e.registerComponentAppenderAfterAll(ROLLER_SETTINGS, (stack, ctx, display, player, flag, out) -> {
-            Marking.RollerSettings s = stack.get(ROLLER_SETTINGS.get());
-            if (s != null) {
-                out.accept(PaintRollerItem.describe(s).withStyle(ChatFormatting.GRAY));
-                out.accept(Component.translatable("tooltip.avoraroads.roller_help").withStyle(ChatFormatting.DARK_GRAY));
-            }
-        }));
     }
 }

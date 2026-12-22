@@ -92,7 +92,7 @@ public final class SurfaceGameTests {
     }
 
     private static void registerTests(RegisterGameTestsEvent event) {
-        Holder<TestEnvironmentDefinition<?>> env = event.registerEnvironment(id("default"));
+        Holder<TestEnvironmentDefinition> env = event.registerEnvironment(id("default"));
         for (var fn : List.of(STACKING, PAINTING, MARKED_STACKING, SIDEWALK, CURB, DIAGONAL, DECO, TAR_STILL, FACTORY_COMPACTOR, WORKBENCH, TRAFFIC, ROAD_SIGNS, CONNECTING, MAST_LAMP)) {
             // Machines run on ticks: the tar still needs 4 x 100 ticks.
             int maxTicks = fn == TAR_STILL || fn == FACTORY_COMPACTOR ? 600 : 40;

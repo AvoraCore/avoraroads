@@ -9,10 +9,11 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -36,7 +37,9 @@ public class RoadSignScreen extends AbstractContainerScreen<RoadSignMenu> {
     private RoadSign.@Nullable Category opened;
 
     public RoadSignScreen(RoadSignMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, 16 + COLUMNS * CELL, NAME_Y + 14);
+        super(menu, inventory, title);
+        imageWidth = 16 + COLUMNS * CELL;
+        imageHeight = NAME_Y + 14;
     }
 
     @Override
@@ -74,15 +77,20 @@ public class RoadSignScreen extends AbstractContainerScreen<RoadSignMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        super.render(graphics, mouseX, mouseY, partialTick);
+        renderTooltip(graphics, mouseX, mouseY);
+    }
+
+    @Override
+    protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         graphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, PANEL);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
-        graphics.text(font, title, titleLabelX, titleLabelY, TEXT, false);
-        graphics.text(font, RoadSignItem.name(menu.sign()), 8, NAME_Y, TEXT, false);
+    protected void renderLabels(GuiGraphics graphics, int xm, int ym) {
+        graphics.drawString(font, title, titleLabelX, titleLabelY, TEXT, false);
+        graphics.drawString(font, RoadSignItem.name(menu.sign()), 8, NAME_Y, TEXT, false);
     }
 
     /** Button showing a sign; the current choice has a green frame. */
@@ -103,12 +111,12 @@ public class RoadSignScreen extends AbstractContainerScreen<RoadSignMenu> {
         }
 
         @Override
-        protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+        protected void renderContents(GuiGraphics graphics, int mouseX, int mouseY, float a) {
             int x = getX();
             int y = getY();
             graphics.fill(x, y, x + width, y + height, menu.sign() == sign ? SELECTED : isHoveredOrFocused() ? HOVERED : BACK);
             graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, BACK);
-            graphics.blit(texture, x + 1, y + 1, x + width - 1, y + height - 1, 0, 1, 0, 1);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x + 1, y + 1, 0, 0, width - 2, height - 2, 1, 1, 1, 1);
         }
     }
 }

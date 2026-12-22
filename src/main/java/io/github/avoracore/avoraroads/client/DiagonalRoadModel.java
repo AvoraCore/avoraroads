@@ -9,12 +9,15 @@ import io.github.avoracore.avoraroads.block.Surface;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.model.geom.builders.UVPair;
-import net.minecraft.client.renderer.block.BlockAndTintGetter;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
+import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.model.BlockStateModel;
+import net.minecraft.client.renderer.block.model.BlockModelPart;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.resources.model.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
@@ -32,9 +35,9 @@ import org.jspecify.annotations.Nullable;
  * (left half = south-west triangle, right half = north-east triangle), then turned to {@code facing}.
  */
 public class DiagonalRoadModel implements DynamicBlockStateModel {
-    private final Material.Baked particle;
+    private final TextureAtlasSprite particle;
 
-    private DiagonalRoadModel(Material.Baked particle) {
+    private DiagonalRoadModel(TextureAtlasSprite particle) {
         this.particle = particle;
     }
 
@@ -65,7 +68,7 @@ public class DiagonalRoadModel implements DynamicBlockStateModel {
     private record GeometryKey(Look left, Look right, Direction facing, DiagonalRoadModel model) {}
 
     @Override
-    public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockStateModelPart> parts) {
+    public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockModelPart> parts) {
         DiagonalRoadBlockEntity.Halves h = halves(level, pos);
         int turns = RoadSurfaceBlock.rotationFor(facing(state));
         List<BakedQuad> quads = new ArrayList<>();
@@ -73,7 +76,7 @@ public class DiagonalRoadModel implements DynamicBlockStateModel {
         // Corners in north frame: NW(0,0) SW(0,1) SE(1,1) NE(1,0) as (x, z).
         prism(Look.of(level, pos, h.left()), new float[][] {{0, 0}, {0, 1}, {1, 1}}, turns, quads, down);
         prism(Look.of(level, pos, h.right()), new float[][] {{0, 0}, {1, 1}, {1, 0}}, turns, quads, down);
-        parts.add(new Part(quads, down, particleMaterial()));
+        parts.add(new Part(quads, down, particleIcon()));
     }
 
     /** Triangle given counter-clockwise seen from above; walls on every triangle edge. */
@@ -127,21 +130,21 @@ public class DiagonalRoadModel implements DynamicBlockStateModel {
                 new Vector3f(p0[0], p0[1], p0[2]), new Vector3f(p1[0], p1[1], p1[2]), new Vector3f(p2[0], p2[1], p2[2]), new Vector3f(p3[0], p3[1], p3[2]),
                 UVPair.pack(s.getU(uv0[0]), s.getV(uv0[1])), UVPair.pack(s.getU(uv1[0]), s.getV(uv1[1])),
                 UVPair.pack(s.getU(uv2[0]), s.getV(uv2[1])), UVPair.pack(s.getU(uv3[0]), s.getV(uv3[1])),
-                dir, face.material(), BakedNormals.UNSPECIFIED, BakedColors.of(face.tint()));
+                -1, dir, s, true, 0, BakedNormals.UNSPECIFIED, BakedColors.of(face.tint()), true);
     }
 
     @Override
-    public Material.Baked particleMaterial() {
+    public TextureAtlasSprite particleIcon() {
         return particle;
     }
 
-    @Override
-    @BakedQuad.MaterialFlags
-    public int materialFlags() {
-        return 0;
-    }
 
-    private record Part(List<BakedQuad> quads, List<BakedQuad> down, Material.Baked particle) implements BlockStateModelPart {
+    private record Part(List<BakedQuad> quads, List<BakedQuad> down, TextureAtlasSprite particle) implements BlockModelPart {
+        @Override
+        public ChunkSectionLayer getRenderType(BlockState state) {
+            return ChunkSectionLayer.CUTOUT;
+        }
+
         @Override
         public List<BakedQuad> getQuads(@Nullable Direction direction) {
             return direction == null ? quads : direction == Direction.DOWN ? down : List.of();
@@ -154,14 +157,8 @@ public class DiagonalRoadModel implements DynamicBlockStateModel {
         }
 
         @Override
-        public Material.Baked particleMaterial() {
+        public TextureAtlasSprite particleIcon() {
             return particle;
-        }
-
-        @Override
-        @BakedQuad.MaterialFlags
-        public int materialFlags() {
-            return 0;
         }
     }
 
@@ -170,7 +167,7 @@ public class DiagonalRoadModel implements DynamicBlockStateModel {
 
         @Override
         public BlockStateModel bake(ModelBaker baker) {
-            return new DiagonalRoadModel(baker.materials().get(new Material(Identifier.parse(Surface.ASPHALT.topTexture())), () -> "avoraroads diagonal"));
+            return new DiagonalRoadModel(baker.sprites().get(new Material(TextureAtlas.LOCATION_BLOCKS, Identifier.parse(Surface.ASPHALT.topTexture())), () -> "avoraroads diagonal"));
         }
 
         @Override

@@ -1,429 +1,430 @@
 {
- "parent": "minecraft:block/block",
- "textures": {
-  "particle": "avoraroads:block/sign/back_right",
-  "sign_z101": "avoraroads:block/sign/z101",
-  "sign_back_right": "avoraroads:block/sign/back_right",
-  "steel_dark": "avoraroads:block/steel_dark",
-  "galvanized_metal": "avoraroads:block/galvanized_metal"
- },
- "elements": [
-  {
-   "from": [
-    0,
-    0,
-    -5.6
-   ],
-   "to": [
-    16,
-    16,
-    -5.6
-   ],
-   "faces": {
-    "south": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
-     "texture": "#sign_z101"
-    }
-   },
-   "light_emission": 10
+  "render_type": "minecraft:cutout",
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "avoraroads:block/sign/back_right",
+    "sign_z101": "avoraroads:block/sign/z101",
+    "sign_back_right": "avoraroads:block/sign/back_right",
+    "steel_dark": "avoraroads:block/steel_dark",
+    "galvanized_metal": "avoraroads:block/galvanized_metal"
   },
-  {
-   "from": [
-    0,
-    0,
-    -6.6
-   ],
-   "to": [
-    16,
-    16,
-    -6.6
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
-     "texture": "#sign_back_right"
-    }
-   }
-  },
-  {
-   "from": [
-    6,
-    7.2,
-    -7
-   ],
-   "to": [
-    10,
-    8.8,
-    -6.6
-   ],
-   "faces": {
-    "south": {
-     "uv": [
-      6,
-      7.2,
-      10,
-      8.8
-     ],
-     "texture": "#steel_dark"
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        -5.6
+      ],
+      "to": [
+        16,
+        16,
+        -5.6
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#sign_z101"
+        }
+      },
+      "light_emission": 10
     },
-    "east": {
-     "uv": [
-      15.6,
-      7.2,
-      16,
-      8.8
-     ],
-     "texture": "#steel_dark"
+    {
+      "from": [
+        0,
+        0,
+        -6.6
+      ],
+      "to": [
+        16,
+        16,
+        -6.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#sign_back_right"
+        }
+      }
     },
-    "west": {
-     "uv": [
-      0,
-      7.2,
-      0.4,
-      8.8
-     ],
-     "texture": "#steel_dark"
+    {
+      "from": [
+        6,
+        7.2,
+        -7
+      ],
+      "to": [
+        10,
+        8.8,
+        -6.6
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            6,
+            7.2,
+            10,
+            8.8
+          ],
+          "texture": "#steel_dark"
+        },
+        "east": {
+          "uv": [
+            15.6,
+            7.2,
+            16,
+            8.8
+          ],
+          "texture": "#steel_dark"
+        },
+        "west": {
+          "uv": [
+            0,
+            7.2,
+            0.4,
+            8.8
+          ],
+          "texture": "#steel_dark"
+        },
+        "up": {
+          "uv": [
+            6,
+            0,
+            10,
+            0.4
+          ],
+          "texture": "#steel_dark"
+        },
+        "down": {
+          "uv": [
+            6,
+            15.6,
+            10,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
     },
-    "up": {
-     "uv": [
-      6,
-      0,
-      10,
-      0.4
-     ],
-     "texture": "#steel_dark"
+    {
+      "from": [
+        -3.506,
+        8.0,
+        -6.6
+      ],
+      "to": [
+        3.506,
+        8.0,
+        -5.6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.0,
+            0.4,
+            7.012,
+            1.4
+          ],
+          "texture": "#galvanized_metal"
+        }
+      },
+      "rotation": {
+        "origin": [
+          0.00023815512071534428,
+          8.0,
+          -7
+        ],
+        "axis": "z",
+        "angle": 90.0
+      }
     },
-    "down": {
-     "uv": [
-      6,
-      15.6,
-      10,
-      16
-     ],
-     "texture": "#steel_dark"
-    }
-   }
-  },
-  {
-   "from": [
-    -3.506,
-    8.0,
-    -6.6
-   ],
-   "to": [
-    3.506,
-    8.0,
-    -5.6
-   ],
-   "faces": {
-    "up": {
-     "uv": [
-      0.0,
-      0.4,
-      7.012,
-      1.4
-     ],
-     "texture": "#galvanized_metal"
-    }
-   },
-   "rotation": {
-    "origin": [
-     0.00023815512071534428,
-     8.0,
-     -7
-    ],
-    "axis": "z",
-    "angle": 90.0
-   }
-  },
-  {
-   "from": [
-    -0.01,
-    11.549,
-    -6.6
-   ],
-   "to": [
-    0.182,
-    11.549,
-    -5.6
-   ],
-   "faces": {
-    "up": {
-     "uv": [
-      0.0,
-      0.4,
-      0.192,
-      1.4
-     ],
-     "texture": "#galvanized_metal"
-    }
-   },
-   "rotation": {
-    "origin": [
-     0.08581098265456077,
-     11.5491625440547,
-     -7
-    ],
-    "axis": "z",
-    "angle": 26.73
-   }
-  },
-  {
-   "from": [
-    0.171,
-    11.594,
-    -6.6
-   ],
-   "to": [
-    12.477,
-    11.594,
-    -5.6
-   ],
-   "faces": {
-    "up": {
-     "uv": [
-      0.171,
-      0.4,
-      12.477,
-      1.4
-     ],
-     "texture": "#galvanized_metal"
-    }
-   },
-   "rotation": {
-    "origin": [
-     6.324183305625883,
-     11.59385912034895,
-     -7
-    ],
-    "axis": "z",
-    "angle": 0.01
-   }
-  },
-  {
-   "from": [
-    12.269,
-    11.071,
-    -6.6
-   ],
-   "to": [
-    13.802,
-    11.071,
-    -5.6
-   ],
-   "faces": {
-    "up": {
-     "uv": [
-      12.269,
-      0.4,
-      13.802,
-      1.4
-     ],
-     "texture": "#galvanized_metal"
-    }
-   },
-   "rotation": {
-    "origin": [
-     13.035388682953077,
-     11.070817200778242,
-     -7
-    ],
-    "axis": "z",
-    "angle": -43.21
-   }
-  },
-  {
-   "from": [
-    13.044,
-    9.273,
-    -6.6
-   ],
-   "to": [
-    16.544,
-    9.273,
-    -5.6
-   ],
-   "faces": {
-    "up": {
-     "uv": [
-      12.5,
-      0.4,
-      16.0,
-      1.4
-     ],
-     "texture": "#galvanized_metal"
-    }
-   },
-   "rotation": {
-    "origin": [
-     14.79439728242144,
-     9.27308569282728,
-     -7
-    ],
-    "axis": "z",
-    "angle": -46.68
-   }
-  },
-  {
-   "from": [
-    11.848,
-    6.213,
-    -6.6
-   ],
-   "to": [
-    16.765,
-    6.213,
-    -5.6
-   ],
-   "faces": {
-    "up": {
-     "uv": [
-      11.083,
-      0.4,
-      16.0,
-      1.4
-     ],
-     "texture": "#galvanized_metal"
-    }
-   },
-   "rotation": {
-    "origin": [
-     14.306947464840553,
-     6.212609381238378,
-     -7
-    ],
-    "axis": "z",
-    "angle": -133.36
-   }
-  },
-  {
-   "from": [
-    0.0,
-    4.46,
-    -6.6
-   ],
-   "to": [
-    12.619,
-    4.46,
-    -5.6
-   ],
-   "faces": {
-    "up": {
-     "uv": [
-      0.0,
-      0.4,
-      12.619,
-      1.4
-     ],
-     "texture": "#galvanized_metal"
-    }
-   },
-   "rotation": {
-    "origin": [
-     6.309566542400869,
-     4.459574449581664,
-     -7
-    ],
-    "axis": "z",
-    "angle": 179.69
-   }
-  },
-  {
-   "from": [
-    6.6,
-    6.6,
-    -9.4
-   ],
-   "to": [
-    9.4,
-    9.4,
-    -6.9
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      6.6,
-      6.6,
-      9.4,
-      9.4
-     ],
-     "texture": "#steel_dark"
+    {
+      "from": [
+        -0.01,
+        11.549,
+        -6.6
+      ],
+      "to": [
+        0.182,
+        11.549,
+        -5.6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.0,
+            0.4,
+            0.192,
+            1.4
+          ],
+          "texture": "#galvanized_metal"
+        }
+      },
+      "rotation": {
+        "origin": [
+          0.08581098265456077,
+          11.5491625440547,
+          -7
+        ],
+        "axis": "z",
+        "angle": 26.73
+      }
     },
-    "south": {
-     "uv": [
-      6.6,
-      6.6,
-      9.4,
-      9.4
-     ],
-     "texture": "#steel_dark"
+    {
+      "from": [
+        0.171,
+        11.594,
+        -6.6
+      ],
+      "to": [
+        12.477,
+        11.594,
+        -5.6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.171,
+            0.4,
+            12.477,
+            1.4
+          ],
+          "texture": "#galvanized_metal"
+        }
+      },
+      "rotation": {
+        "origin": [
+          6.324183305625883,
+          11.59385912034895,
+          -7
+        ],
+        "axis": "z",
+        "angle": 0.01
+      }
     },
-    "east": {
-     "uv": [
-      13.5,
-      6.6,
-      16.0,
-      9.4
-     ],
-     "texture": "#steel_dark"
+    {
+      "from": [
+        12.269,
+        11.071,
+        -6.6
+      ],
+      "to": [
+        13.802,
+        11.071,
+        -5.6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            12.269,
+            0.4,
+            13.802,
+            1.4
+          ],
+          "texture": "#galvanized_metal"
+        }
+      },
+      "rotation": {
+        "origin": [
+          13.035388682953077,
+          11.070817200778242,
+          -7
+        ],
+        "axis": "z",
+        "angle": -43.21
+      }
     },
-    "west": {
-     "uv": [
-      0.0,
-      6.6,
-      2.5,
-      9.4
-     ],
-     "texture": "#steel_dark"
+    {
+      "from": [
+        13.044,
+        9.273,
+        -6.6
+      ],
+      "to": [
+        16.544,
+        9.273,
+        -5.6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            12.5,
+            0.4,
+            16.0,
+            1.4
+          ],
+          "texture": "#galvanized_metal"
+        }
+      },
+      "rotation": {
+        "origin": [
+          14.79439728242144,
+          9.27308569282728,
+          -7
+        ],
+        "axis": "z",
+        "angle": -46.68
+      }
     },
-    "up": {
-     "uv": [
-      6.6,
-      0.0,
-      9.4,
-      2.5
-     ],
-     "texture": "#steel_dark"
+    {
+      "from": [
+        11.848,
+        6.213,
+        -6.6
+      ],
+      "to": [
+        16.765,
+        6.213,
+        -5.6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            11.083,
+            0.4,
+            16.0,
+            1.4
+          ],
+          "texture": "#galvanized_metal"
+        }
+      },
+      "rotation": {
+        "origin": [
+          14.306947464840553,
+          6.212609381238378,
+          -7
+        ],
+        "axis": "z",
+        "angle": -133.36
+      }
     },
-    "down": {
-     "uv": [
-      6.6,
-      13.5,
-      9.4,
-      16.0
-     ],
-     "texture": "#steel_dark"
+    {
+      "from": [
+        0.0,
+        4.46,
+        -6.6
+      ],
+      "to": [
+        12.619,
+        4.46,
+        -5.6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.0,
+            0.4,
+            12.619,
+            1.4
+          ],
+          "texture": "#galvanized_metal"
+        }
+      },
+      "rotation": {
+        "origin": [
+          6.309566542400869,
+          4.459574449581664,
+          -7
+        ],
+        "axis": "z",
+        "angle": 179.69
+      }
+    },
+    {
+      "from": [
+        6.6,
+        6.6,
+        -9.4
+      ],
+      "to": [
+        9.4,
+        9.4,
+        -6.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.6,
+            6.6,
+            9.4,
+            9.4
+          ],
+          "texture": "#steel_dark"
+        },
+        "south": {
+          "uv": [
+            6.6,
+            6.6,
+            9.4,
+            9.4
+          ],
+          "texture": "#steel_dark"
+        },
+        "east": {
+          "uv": [
+            13.5,
+            6.6,
+            16.0,
+            9.4
+          ],
+          "texture": "#steel_dark"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            6.6,
+            2.5,
+            9.4
+          ],
+          "texture": "#steel_dark"
+        },
+        "up": {
+          "uv": [
+            6.6,
+            0.0,
+            9.4,
+            2.5
+          ],
+          "texture": "#steel_dark"
+        },
+        "down": {
+          "uv": [
+            6.6,
+            13.5,
+            9.4,
+            16.0
+          ],
+          "texture": "#steel_dark"
+        }
+      }
     }
-   }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    }
   }
- ],
- "display": {
-  "gui": {
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "translation": [
-    0,
-    0,
-    0
-   ],
-   "scale": [
-    0.95,
-    0.95,
-    0.95
-   ]
-  }
- }
 }

@@ -63,7 +63,7 @@ public class PaintRollerItem extends Item {
             Marking.RollerSettings s = settings(stack);
             s = new Marking.RollerSettings(s.pattern(), s.color().next());
             stack.set(ModRegistry.ROLLER_SETTINGS.get(), s);
-            player.sendOverlayMessage(describe(s));
+            player.displayClientMessage(describe(s), true);
         }
         return InteractionResult.SUCCESS;
     }

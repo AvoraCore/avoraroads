@@ -64,7 +64,7 @@ public class PoleSignBlock extends PoleMountedBlock implements EntityBlock {
         }
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof PoleSignBlockEntity be) {
             be.setValue(kind.next(be.value(), player.isSecondaryUseActive()));
-            player.sendOverlayMessage(Component.literal(String.valueOf(be.value())));
+            player.displayClientMessage(Component.literal(String.valueOf(be.value())), true);
         }
         return InteractionResult.SUCCESS;
     }

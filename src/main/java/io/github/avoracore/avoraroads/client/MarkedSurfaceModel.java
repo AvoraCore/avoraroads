@@ -1,7 +1,6 @@
 // Copyright (c) 2026 AvoraCore. All Rights Reserved.
 package io.github.avoracore.avoraroads.client;
 
-import com.mojang.blaze3d.platform.Transparency;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -15,17 +14,19 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import net.minecraft.client.model.geom.builders.UVPair;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
+import net.minecraft.client.renderer.block.model.BlockStateModel;
+import net.minecraft.client.renderer.block.model.BlockModelPart;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.resources.model.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
-import net.minecraft.client.renderer.block.BlockAndTintGetter;
+import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
 import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
@@ -44,9 +45,9 @@ public class MarkedSurfaceModel implements DynamicBlockStateModel {
 
     private final BlockStateModel base;
     private final float y;
-    private final Map<Marking.Pattern, Material.Baked[]> sprites; // by Marking.Piece, one entry for plain patterns
+    private final Map<Marking.Pattern, TextureAtlasSprite[]> sprites; // by Marking.Piece, one entry for plain patterns
 
-    private MarkedSurfaceModel(BlockStateModel base, int height, Map<Marking.Pattern, Material.Baked[]> sprites) {
+    private MarkedSurfaceModel(BlockStateModel base, int height, Map<Marking.Pattern, TextureAtlasSprite[]> sprites) {
         this.base = base;
         // A hair above the top face so the overlay never z-fights with it.
         this.y = height / 16F + 0.0005F;
@@ -81,18 +82,17 @@ public class MarkedSurfaceModel implements DynamicBlockStateModel {
     private record GeometryKey(Object base, @Nullable Marking marking, int neighbours, MarkedSurfaceModel model) {}
 
     @Override
-    public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockStateModelPart> parts) {
+    public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockModelPart> parts) {
         base.collectParts(level, pos, state, random, parts);
         Marking m = marking(level, pos);
         if (m != null) {
             Marking.Joint joint = m.pattern().connects() ? Marking.Joint.of(neighbours(level, pos, m), m.rotation()) : new Marking.Joint(Marking.Piece.CROSS, m.rotation());
-            parts.add(new MarkingPart(quad(sprites.get(m.pattern())[joint.piece().ordinal()], joint.rotation(), m.color().argb), base.particleMaterial()));
+            parts.add(new MarkingPart(quad(sprites.get(m.pattern())[joint.piece().ordinal()], joint.rotation(), m.color().argb), base.particleIcon()));
         }
     }
 
     /** One UP quad; rotation shifts which texture corner sits on which vertex (clockwise). */
-    private BakedQuad quad(Material.Baked material, int rotation, int argb) {
-        TextureAtlasSprite sprite = material.sprite();
+    private BakedQuad quad(TextureAtlasSprite sprite, int rotation, int argb) {
         long[] uv = new long[4];
         for (int v = 0; v < 4; v++) {
             float[] c = CORNERS[(v + rotation) & 3];
@@ -100,23 +100,22 @@ public class MarkedSurfaceModel implements DynamicBlockStateModel {
         }
         return new BakedQuad(
                 new Vector3f(0, y, 0), new Vector3f(0, y, 1), new Vector3f(1, y, 1), new Vector3f(1, y, 0),
-                uv[0], uv[1], uv[2], uv[3], Direction.UP,
-                BakedQuad.MaterialInfo.of(material, Transparency.TRANSPARENT, -1, true, 0, true),
-                BakedNormals.UNSPECIFIED, BakedColors.of(argb));
+                uv[0], uv[1], uv[2], uv[3], -1, Direction.UP,
+                sprite, true, 0, BakedNormals.UNSPECIFIED, BakedColors.of(argb), true);
     }
 
     @Override
-    public Material.Baked particleMaterial() {
-        return base.particleMaterial();
+    public TextureAtlasSprite particleIcon() {
+        return base.particleIcon();
     }
 
-    @Override
-    @BakedQuad.MaterialFlags
-    public int materialFlags() {
-        return base.materialFlags();
-    }
 
-    private record MarkingPart(BakedQuad quad, Material.Baked particle) implements BlockStateModelPart {
+    private record MarkingPart(BakedQuad quad, TextureAtlasSprite particle) implements BlockModelPart {
+        @Override
+        public ChunkSectionLayer getRenderType(BlockState state) {
+            return ChunkSectionLayer.CUTOUT;
+        }
+
         @Override
         public List<BakedQuad> getQuads(@Nullable Direction direction) {
             return direction == null ? List.of(quad) : List.of();
@@ -129,25 +128,19 @@ public class MarkedSurfaceModel implements DynamicBlockStateModel {
         }
 
         @Override
-        public Material.Baked particleMaterial() {
+        public TextureAtlasSprite particleIcon() {
             return particle;
-        }
-
-        @Override
-        @BakedQuad.MaterialFlags
-        public int materialFlags() {
-            return 0;
         }
     }
 
     /** Not shared through {@code baker.compute}: bake already runs inside that cache, and a nested update of it can fail. */
-    private static final Function<ModelBaker, Map<Marking.Pattern, Material.Baked[]>> SPRITES = baker -> {
-        Map<Marking.Pattern, Material.Baked[]> map = new EnumMap<>(Marking.Pattern.class);
+    private static final Function<ModelBaker, Map<Marking.Pattern, TextureAtlasSprite[]>> SPRITES = baker -> {
+        Map<Marking.Pattern, TextureAtlasSprite[]> map = new EnumMap<>(Marking.Pattern.class);
         for (Marking.Pattern p : Marking.Pattern.values()) {
-            Material.Baked[] pieces = new Material.Baked[p.connects() ? Marking.Piece.values().length : 1];
+            TextureAtlasSprite[] pieces = new TextureAtlasSprite[p.connects() ? Marking.Piece.values().length : 1];
             for (int i = 0; i < pieces.length; i++) {
                 Identifier id = Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "block/marking/" + p.id + Marking.Piece.values()[i].suffix + "_white");
-                pieces[i] = baker.materials().get(new Material(id), () -> "avoraroads marking " + id);
+                pieces[i] = baker.sprites().get(new Material(TextureAtlas.LOCATION_BLOCKS, id), () -> "avoraroads marking " + id);
             }
             map.put(p, pieces);
         }

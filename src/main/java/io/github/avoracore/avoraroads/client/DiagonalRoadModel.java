@@ -8,27 +8,23 @@ import io.github.avoracore.avoraroads.block.RoadSurfaceBlock;
 import io.github.avoracore.avoraroads.block.Surface;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.model.geom.builders.UVPair;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.client.renderer.block.model.BlockModelPart;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
 import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
-import net.neoforged.neoforge.client.model.quad.BakedColors;
-import net.neoforged.neoforge.client.model.quad.BakedNormals;
-import org.joml.Vector3f;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Two triangular prisms built from the halves stored in the block entity. Built in north frame
@@ -125,12 +121,7 @@ public class DiagonalRoadModel implements DynamicBlockStateModel {
 
     private static BakedQuad quad(BlockFace face, Direction dir, float[] p0, float[] p1, float[] p2, float[] p3,
             float[] uv0, float[] uv1, float[] uv2, float[] uv3) {
-        var s = face.sprite();
-        return new BakedQuad(
-                new Vector3f(p0[0], p0[1], p0[2]), new Vector3f(p1[0], p1[1], p1[2]), new Vector3f(p2[0], p2[1], p2[2]), new Vector3f(p3[0], p3[1], p3[2]),
-                UVPair.pack(s.getU(uv0[0]), s.getV(uv0[1])), UVPair.pack(s.getU(uv1[0]), s.getV(uv1[1])),
-                UVPair.pack(s.getU(uv2[0]), s.getV(uv2[1])), UVPair.pack(s.getU(uv3[0]), s.getV(uv3[1])),
-                -1, dir, s, true, 0, BakedNormals.UNSPECIFIED, BakedColors.of(face.tint()), true);
+        return Quads.of(face.sprite(), face.tint(), dir, new float[][] {p0, p1, p2, p3}, new float[][] {uv0, uv1, uv2, uv3});
     }
 
     @Override
@@ -141,8 +132,8 @@ public class DiagonalRoadModel implements DynamicBlockStateModel {
 
     private record Part(List<BakedQuad> quads, List<BakedQuad> down, TextureAtlasSprite particle) implements BlockModelPart {
         @Override
-        public ChunkSectionLayer getRenderType(BlockState state) {
-            return ChunkSectionLayer.CUTOUT;
+        public RenderType getRenderType(BlockState state) {
+            return RenderType.cutout();
         }
 
         @Override
@@ -167,7 +158,7 @@ public class DiagonalRoadModel implements DynamicBlockStateModel {
 
         @Override
         public BlockStateModel bake(ModelBaker baker) {
-            return new DiagonalRoadModel(baker.sprites().get(new Material(TextureAtlas.LOCATION_BLOCKS, Identifier.parse(Surface.ASPHALT.topTexture())), () -> "avoraroads diagonal"));
+            return new DiagonalRoadModel(baker.sprites().get(new Material(TextureAtlas.LOCATION_BLOCKS, ResourceLocation.parse(Surface.ASPHALT.topTexture())), () -> "avoraroads diagonal"));
         }
 
         @Override

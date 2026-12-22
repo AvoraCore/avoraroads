@@ -6,14 +6,14 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockModelPart;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** Texture and tint one side of a block shows at a position. */
 record BlockFace(TextureAtlasSprite sprite, int tint) {
@@ -23,7 +23,7 @@ record BlockFace(TextureAtlasSprite sprite, int tint) {
         List<BlockFace> faces = new ArrayList<>();
         // Fixed seed: the same block always gives the same face, as the geometry keys of the callers promise.
         for (BlockModelPart part : mc.getBlockRenderer().getBlockModel(state).collectParts(level, pos, state, RandomSource.create(42))) {
-            if (part.getRenderType(state) == ChunkSectionLayer.TRANSLUCENT) {
+            if (part.getRenderType(state) == RenderType.translucent()) {
                 continue;
             }
             for (Direction cull : new Direction[] {side, null}) {

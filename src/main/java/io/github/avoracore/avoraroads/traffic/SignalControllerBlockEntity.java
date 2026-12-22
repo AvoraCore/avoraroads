@@ -5,6 +5,8 @@ import io.github.avoracore.avoraroads.ModRegistry;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -21,8 +23,6 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 
 /**
@@ -231,8 +231,8 @@ public class SignalControllerBlockEntity extends BlockEntity implements MenuProv
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
-        super.saveAdditional(output);
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+        super.saveAdditional(output, registries);
         output.putInt("phase", phase);
         output.putInt("main_axis", mainAxis);
         output.putInt("mode", mode);
@@ -245,8 +245,8 @@ public class SignalControllerBlockEntity extends BlockEntity implements MenuProv
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+        super.loadAdditional(input, registries);
         phase = Math.floorMod(input.getIntOr("phase", 0), 6);
         mainAxis = input.getIntOr("main_axis", 0) & 1;
         mode = input.getIntOr("mode", 0) & 1;

@@ -30,6 +30,7 @@ import io.github.avoracore.avoraroads.marking.PaintRollerMenu;
 import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -37,7 +38,7 @@ import net.minecraft.gametest.framework.FunctionGameTestInstance;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestData;
 import net.minecraft.gametest.framework.TestEnvironmentDefinition;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -97,20 +98,20 @@ public final class SurfaceGameTests {
             // Machines run on ticks: the tar still needs 4 x 100 ticks.
             int maxTicks = fn == TAR_STILL || fn == FACTORY_COMPACTOR ? 600 : 40;
             event.registerTest(fn.getId(), new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, fn.getId()),
-                    new TestData<>(env, Identifier.withDefaultNamespace("empty"), maxTicks, 0, true)));
+                    new TestData<>(env, ResourceLocation.withDefaultNamespace("empty"), maxTicks, 0, true)));
         }
     }
 
     /** Poles join pole parts and solid blocks; a controller drives signals by axis and unlinks them when removed; sign numbers wrap. */
     private static void connecting(GameTestHelper helper) {
         // north 1, east 2, south 4, west 8; rotation in clockwise quarter turns
-        helper.assertValueEqual(Marking.Joint.of(0, 1), new Marking.Joint(Marking.Piece.STRAIGHT, 1), "alone: as painted");
-        helper.assertValueEqual(Marking.Joint.of(4, 1), new Marking.Joint(Marking.Piece.STRAIGHT, 0), "one neighbour: straight");
-        helper.assertValueEqual(Marking.Joint.of(10, 0), new Marking.Joint(Marking.Piece.STRAIGHT, 1), "east-west");
-        helper.assertValueEqual(Marking.Joint.of(6, 0), new Marking.Joint(Marking.Piece.CORNER, 1), "east-south corner");
-        helper.assertValueEqual(Marking.Joint.of(9, 0), new Marking.Joint(Marking.Piece.CORNER, 3), "west-north corner");
-        helper.assertValueEqual(Marking.Joint.of(13, 0), new Marking.Joint(Marking.Piece.TEE, 1), "all but east");
-        helper.assertValueEqual(Marking.Joint.of(15, 0).piece(), Marking.Piece.CROSS, "crossing");
+        helper.assertValueEqual(Marking.Joint.of(0, 1), new Marking.Joint(Marking.Piece.STRAIGHT, 1), Component.literal("alone: as painted"));
+        helper.assertValueEqual(Marking.Joint.of(4, 1), new Marking.Joint(Marking.Piece.STRAIGHT, 0), Component.literal("one neighbour: straight"));
+        helper.assertValueEqual(Marking.Joint.of(10, 0), new Marking.Joint(Marking.Piece.STRAIGHT, 1), Component.literal("east-west"));
+        helper.assertValueEqual(Marking.Joint.of(6, 0), new Marking.Joint(Marking.Piece.CORNER, 1), Component.literal("east-south corner"));
+        helper.assertValueEqual(Marking.Joint.of(9, 0), new Marking.Joint(Marking.Piece.CORNER, 3), Component.literal("west-north corner"));
+        helper.assertValueEqual(Marking.Joint.of(13, 0), new Marking.Joint(Marking.Piece.TEE, 1), Component.literal("all but east"));
+        helper.assertValueEqual(Marking.Joint.of(15, 0).piece(), Marking.Piece.CROSS, Component.literal("crossing"));
         for (int i = 0; i < 16; i++) {
             Marking.Joint.of(i, 0); // every combination has a piece
         }
@@ -156,7 +157,7 @@ public final class SurfaceGameTests {
         helper.setBlock(controller, ModRegistry.SIGNAL_CONTROLLER.get());
         SignalControllerBlockEntity be = helper.getBlockEntity(controller, SignalControllerBlockEntity.class);
         be.serverTick(); // links both signals, phase 0: main axis (north-south) green
-        helper.assertValueEqual(be.linked().size(), 2, "linked signals");
+        helper.assertValueEqual(be.linked().size(), 2, Component.literal("linked signals"));
         helper.assertBlockProperty(pole.south(), TrafficSignalBlock.LIGHT, TrafficSignalBlock.Light.GO);
         helper.assertBlockProperty(pole.east(), TrafficSignalBlock.LIGHT, TrafficSignalBlock.Light.STOP);
 
@@ -169,20 +170,20 @@ public final class SurfaceGameTests {
         for (int i = 0; i < 20 * 15; i++) {
             be.serverTick();
         }
-        helper.assertValueEqual(be.phase(), 0, "main axis held without cross traffic");
+        helper.assertValueEqual(be.phase(), 0, Component.literal("main axis held without cross traffic"));
         be.onButton(1); // timed again
         for (int i = 0; i < 20 * 11; i++) {
             be.serverTick();
         }
-        helper.assertValueEqual(be.phase(), 1, "timed mode moves to caution after 10 s green");
+        helper.assertValueEqual(be.phase(), 1, Component.literal("timed mode moves to caution after 10 s green"));
 
         helper.setBlock(controller, net.minecraft.world.level.block.Blocks.AIR);
         helper.assertBlockProperty(pole.south(), TrafficSignalBlock.LIGHT, TrafficSignalBlock.Light.UNLINKED);
 
         PoleSignBlock.Kind speed = PoleSignBlock.Kind.SPEED_LIMIT;
-        helper.assertValueEqual(speed.next(130, false), 10, "speed wraps up");
-        helper.assertValueEqual(speed.next(10, true), 130, "speed wraps down");
-        helper.assertValueEqual(PoleSignBlock.Kind.ROUTE.next(1, true), 999, "route wraps down");
+        helper.assertValueEqual(speed.next(130, false), 10, Component.literal("speed wraps up"));
+        helper.assertValueEqual(speed.next(10, true), 130, Component.literal("speed wraps down"));
+        helper.assertValueEqual(PoleSignBlock.Kind.ROUTE.next(1, true), 999, Component.literal("route wraps down"));
         helper.succeed();
     }
 
@@ -197,8 +198,8 @@ public final class SurfaceGameTests {
         still.setItem(0, new ItemStack(net.minecraft.world.item.Items.COAL, 4));
         still.setItem(1, new ItemStack(net.minecraft.world.item.Items.BUCKET));
         helper.succeedWhen(() -> {
-            helper.assertTrue(still.getItem(2).is(ModRegistry.TAR_BUCKET.get()), "no tar bucket yet");
-            helper.assertValueEqual(still.tank(), 0, "tank after filling");
+            helper.assertTrue(still.getItem(2).is(ModRegistry.TAR_BUCKET.get()), Component.literal("no tar bucket yet"));
+            helper.assertValueEqual(still.tank(), 0, Component.literal("tank after filling"));
         });
     }
 
@@ -207,24 +208,24 @@ public final class SurfaceGameTests {
         MachineBlockEntity factory = machine(helper, MachineKind.ROAD_FACTORY, new BlockPos(1, 1, 1));
         MachineBlockEntity compactor = machine(helper, MachineKind.COMPACTOR, new BlockPos(3, 1, 1));
         factory.setItem(1, MachineBlockEntity.surfaceItem(Surface.ASPHALT, 7));
-        helper.assertTrue(!compactor.canPlaceItem(0, new ItemStack(net.minecraft.world.item.Items.DIRT)), "compactor takes only fragments");
+        helper.assertTrue(!compactor.canPlaceItem(0, new ItemStack(net.minecraft.world.item.Items.DIRT)), Component.literal("compactor takes only fragments"));
         for (int i = 0; i < 20; i++) {
             compactor.onButton(0);
         }
-        helper.assertValueEqual(compactor.value(), 1, "target clamps at 1");
+        helper.assertValueEqual(compactor.value(), 1, Component.literal("target clamps at 1"));
         for (int i = 0; i < 4; i++) {
             compactor.onButton(1);
         }
-        helper.assertValueEqual(compactor.value(), 5, "target height");
+        helper.assertValueEqual(compactor.value(), 5, Component.literal("target height"));
         helper.succeedWhen(() -> {
             // Hand the factory's 7 fragments over once they exist.
             if (factory.getItem(2).getCount() == 7 && compactor.getItem(0).isEmpty() && compactor.getItem(1).isEmpty()) {
                 compactor.setItem(0, factory.removeItemNoUpdate(2));
             }
             ItemStack out = compactor.getItem(1);
-            helper.assertTrue(out.is(ModRegistry.SURFACE_ITEMS.get(Surface.ASPHALT).get()), "no compacted layer yet");
-            helper.assertValueEqual(out.get(ModRegistry.HEIGHT.get()), 5, "layer height");
-            helper.assertValueEqual(compactor.getItem(0).getCount(), 2, "fragments left");
+            helper.assertTrue(out.is(ModRegistry.SURFACE_ITEMS.get(Surface.ASPHALT).get()), Component.literal("no compacted layer yet"));
+            helper.assertValueEqual(out.get(ModRegistry.HEIGHT.get()), 5, Component.literal("layer height"));
+            helper.assertValueEqual(compactor.getItem(0).getCount(), 2, Component.literal("fragments left"));
         });
     }
 
@@ -234,12 +235,12 @@ public final class SurfaceGameTests {
         bench.setItem(0, new ItemStack(net.minecraft.world.item.Items.IRON_INGOT, 2));
         bench.onButton(1);
         bench.onButton(2);
-        helper.assertTrue(bench.getItem(1).is(ModRegistry.DELINEATOR.get().asItem()), "crafted item");
-        helper.assertValueEqual(bench.getItem(1).getCount(), MachineBlockEntity.WORKBENCH_YIELD, "crafted count");
+        helper.assertTrue(bench.getItem(1).is(ModRegistry.DELINEATOR.get().asItem()), Component.literal("crafted item"));
+        helper.assertValueEqual(bench.getItem(1).getCount(), MachineBlockEntity.WORKBENCH_YIELD, Component.literal("crafted count"));
         bench.onButton(0);
         bench.onButton(0);
-        helper.assertValueEqual(bench.value(), 4, "selection wraps to the last entry");
-        helper.assertValueEqual(bench.getItem(0).getCount(), 1, "iron left");
+        helper.assertValueEqual(bench.value(), 4, Component.literal("selection wraps to the last entry"));
+        helper.assertValueEqual(bench.getItem(0).getCount(), 1, Component.literal("iron left"));
         helper.succeed();
     }
 
@@ -286,19 +287,19 @@ public final class SurfaceGameTests {
         helper.setBlock(p, ModRegistry.DIAGONAL_ROAD.get().defaultBlockState().setValue(DiagonalRoadBlock.FACING, Direction.NORTH));
         DiagonalRoadBlock.adopt(helper.getLevel(), helper.absolutePos(p));
         DiagonalRoadBlockEntity be = helper.getBlockEntity(p, DiagonalRoadBlockEntity.class);
-        helper.assertValueEqual(be.left(), DiagonalRoadBlockEntity.Half.of(Surface.CONCRETE_SLAB, 5), "left half");
-        helper.assertValueEqual(be.right(), DiagonalRoadBlockEntity.Half.of(Surface.ASPHALT, 9), "right half");
+        helper.assertValueEqual(be.left(), DiagonalRoadBlockEntity.Half.of(Surface.CONCRETE_SLAB, 5), Component.literal("left half"));
+        helper.assertValueEqual(be.right(), DiagonalRoadBlockEntity.Half.of(Surface.ASPHALT, 9), Component.literal("right half"));
         helper.assertBlockProperty(p, LayeredBlock.HEIGHT, 9);
 
         // Vanilla ground counts too; glass and torches do not, that side copies the other one.
         helper.setBlock(p.west(), Blocks.GRASS_BLOCK);
         helper.setBlock(p.east(), Blocks.SMOOTH_STONE_SLAB);
         DiagonalRoadBlock.adopt(helper.getLevel(), helper.absolutePos(p));
-        helper.assertValueEqual(be.left(), new DiagonalRoadBlockEntity.Half(Blocks.GRASS_BLOCK.defaultBlockState(), 16), "grass half");
-        helper.assertValueEqual(be.right(), new DiagonalRoadBlockEntity.Half(Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), 8), "slab half");
+        helper.assertValueEqual(be.left(), new DiagonalRoadBlockEntity.Half(Blocks.GRASS_BLOCK.defaultBlockState(), 16), Component.literal("grass half"));
+        helper.assertValueEqual(be.right(), new DiagonalRoadBlockEntity.Half(Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), 8), Component.literal("slab half"));
         helper.setBlock(p.east(), Blocks.GLASS);
         DiagonalRoadBlock.adopt(helper.getLevel(), helper.absolutePos(p));
-        helper.assertValueEqual(be.right(), be.left(), "glass copies the other side");
+        helper.assertValueEqual(be.right(), be.left(), Component.literal("glass copies the other side"));
         helper.succeed();
     }
 
@@ -309,7 +310,7 @@ public final class SurfaceGameTests {
         for (int height : new int[] {16, 6}) { // sits on a full road, sinks onto a thin one
             helper.setBlock(drain.below(), ModRegistry.SURFACES.get(Surface.ASPHALT).get().defaultBlockState().setValue(LayeredBlock.HEIGHT, height));
             helper.assertValueEqual(helper.getBlockState(drain).getShape(helper.getLevel(), helper.absolutePos(drain)).min(Direction.Axis.Y),
-                    height / 16.0 - 1, "drain on a road of height " + height);
+                    height / 16.0 - 1, Component.literal("drain on a road of height " + height));
         }
         BlockPos a = new BlockPos(1, 1, 1);
         helper.setBlock(a, ModRegistry.GUARD_RAIL.get());
@@ -318,7 +319,7 @@ public final class SurfaceGameTests {
         helper.assertBlockProperty(a.east(), net.minecraft.world.level.block.FenceBlock.WEST, true);
         BlockPos lamp = new BlockPos(3, 1, 3);
         helper.setBlock(lamp, ModRegistry.STREET_LAMP.get());
-        helper.assertValueEqual(helper.getBlockState(lamp).getLightEmission(), 15, "lamp light");
+        helper.assertValueEqual(helper.getBlockState(lamp).getLightEmission(), 15, Component.literal("lamp light"));
         helper.succeed();
     }
 
@@ -327,10 +328,10 @@ public final class SurfaceGameTests {
         ItemStack stack = new ItemStack(ModRegistry.ROAD_SIGN.get());
         player.setItemInHand(InteractionHand.MAIN_HAND, stack);
         RoadSignMenu menu = new RoadSignMenu(0, player, InteractionHand.MAIN_HAND);
-        helper.assertValueEqual(menu.sign(), RoadSign.Z206, "default sign");
-        helper.assertTrue(menu.clickMenuButton(player, RoadSign.Z274_30.ordinal()), "sign must be selectable");
-        helper.assertFalse(menu.clickMenuButton(player, RoadSign.values().length) || menu.clickMenuButton(player, -1), "unknown button must be refused");
-        helper.assertValueEqual(menu.sign(), RoadSign.Z274_30, "picked sign");
+        helper.assertValueEqual(menu.sign(), RoadSign.Z206, Component.literal("default sign"));
+        helper.assertTrue(menu.clickMenuButton(player, RoadSign.Z274_30.ordinal()), Component.literal("sign must be selectable"));
+        helper.assertFalse(menu.clickMenuButton(player, RoadSign.values().length) || menu.clickMenuButton(player, -1), Component.literal("unknown button must be refused"));
+        helper.assertValueEqual(menu.sign(), RoadSign.Z274_30, Component.literal("picked sign"));
 
         BlockPos p = new BlockPos(0, 1, 0);
         helper.setBlock(p, Blocks.STONE);
@@ -338,14 +339,14 @@ public final class SurfaceGameTests {
         helper.assertBlockProperty(p.above(), RoadSignBlock.SIGN, RoadSign.Z274_30);
         BlockPos placed = helper.absolutePos(p.above());
         ItemStack clone = helper.getBlockState(p.above()).getCloneItemStack(helper.getLevel(), placed, false);
-        helper.assertValueEqual(RoadSignBlock.selected(clone), RoadSign.Z274_30, "picked block");
+        helper.assertValueEqual(RoadSignBlock.selected(clone), RoadSign.Z274_30, Component.literal("picked block"));
         for (ItemStack drop : Block.getDrops(helper.getBlockState(p.above()), helper.getLevel(), placed, null)) {
-            helper.assertValueEqual(RoadSignBlock.selected(drop), RoadSign.Z274_30, "dropped sign");
+            helper.assertValueEqual(RoadSignBlock.selected(drop), RoadSign.Z274_30, Component.literal("dropped sign"));
         }
         // A broken line would drop the whole function when the data pack loads.
         for (String stand : List.of("teststand", "teststand_parts")) {
-            helper.assertTrue(helper.getLevel().getServer().getFunctions().get(Identifier.fromNamespaceAndPath(AvoraRoads.MODID, stand)).isPresent(),
-                    stand + " function must load");
+            helper.assertTrue(helper.getLevel().getServer().getFunctions().get(ResourceLocation.fromNamespaceAndPath(AvoraRoads.MODID, stand)).isPresent(),
+                    Component.literal(stand + " function must load"));
         }
         helper.succeed();
     }
@@ -360,28 +361,28 @@ public final class SurfaceGameTests {
         placeOnTop(helper, player, roller, p);
         helper.assertBlockProperty(p, RoadSurfaceBlock.MARKED, true);
         Marking first = helper.getBlockEntity(p, MarkingBlockEntity.class).getMarking();
-        helper.assertValueEqual(first.pattern(), Marking.Pattern.ARROW_LEFT, "pattern");
-        helper.assertValueEqual(first.color(), Marking.Color.YELLOW, "color");
+        helper.assertValueEqual(first.pattern(), Marking.Pattern.ARROW_LEFT, Component.literal("pattern"));
+        helper.assertValueEqual(first.color(), Marking.Color.YELLOW, Component.literal("color"));
 
         // The menu changes the held roller and refuses ids outside its buttons.
         player.setItemInHand(InteractionHand.MAIN_HAND, roller);
         PaintRollerMenu menu = new PaintRollerMenu(0, player, InteractionHand.MAIN_HAND);
         menu.clickMenuButton(player, PaintRollerMenu.button(Marking.Pattern.TEXT_100));
         menu.clickMenuButton(player, PaintRollerMenu.button(Marking.Color.RED));
-        helper.assertValueEqual(PaintRollerItem.settings(roller), new Marking.RollerSettings(Marking.Pattern.TEXT_100, Marking.Color.RED), "picked settings");
+        helper.assertValueEqual(PaintRollerItem.settings(roller), new Marking.RollerSettings(Marking.Pattern.TEXT_100, Marking.Color.RED), Component.literal("picked settings"));
         int buttons = Marking.Pattern.values().length + Marking.Color.values().length;
-        helper.assertFalse(menu.clickMenuButton(player, buttons) || menu.clickMenuButton(player, -1), "unknown button must be refused");
+        helper.assertFalse(menu.clickMenuButton(player, buttons) || menu.clickMenuButton(player, -1), Component.literal("unknown button must be refused"));
         roller.set(ModRegistry.ROLLER_SETTINGS.get(), new Marking.RollerSettings(Marking.Pattern.ARROW_LEFT, Marking.Color.YELLOW));
 
         // Same pattern again: a quarter turn.
         placeOnTop(helper, player, roller, p);
-        helper.assertValueEqual(helper.getBlockEntity(p, MarkingBlockEntity.class).getMarking().rotation(), (first.rotation() + 1) & 3, "rotation");
+        helper.assertValueEqual(helper.getBlockEntity(p, MarkingBlockEntity.class).getMarking().rotation(), (first.rotation() + 1) & 3, Component.literal("rotation"));
 
         // Sneak: erase, block entity gone.
         player.setShiftKeyDown(true);
         placeOnTop(helper, player, roller, p);
         helper.assertBlockProperty(p, RoadSurfaceBlock.MARKED, false);
-        helper.assertTrue(helper.getLevel().getBlockEntity(helper.absolutePos(p)) == null, "block entity must be removed");
+        helper.assertTrue(helper.getLevel().getBlockEntity(helper.absolutePos(p)) == null, Component.literal("block entity must be removed"));
         helper.succeed();
     }
 
@@ -393,7 +394,7 @@ public final class SurfaceGameTests {
         placeOnTop(helper, player, surfaceStack(Surface.ASPHALT, 4), p);
         helper.assertBlockProperty(p, LayeredBlock.HEIGHT, 12);
         helper.assertBlockProperty(p, RoadSurfaceBlock.MARKED, true);
-        helper.assertValueEqual(helper.getBlockEntity(p, MarkingBlockEntity.class).getMarking().pattern(), Marking.Pattern.ZEBRA, "pattern");
+        helper.assertValueEqual(helper.getBlockEntity(p, MarkingBlockEntity.class).getMarking().pattern(), Marking.Pattern.ZEBRA, Component.literal("pattern"));
         helper.succeed();
     }
 
@@ -433,7 +434,7 @@ public final class SurfaceGameTests {
         helper.placeAt(player, stack, pos.below(), Direction.UP);
     }
 
-    private static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(AvoraRoads.MODID, path);
+    private static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(AvoraRoads.MODID, path);
     }
 }

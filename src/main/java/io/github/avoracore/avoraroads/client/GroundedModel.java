@@ -8,33 +8,29 @@ import io.github.avoracore.avoraroads.AvoraRoads;
 import io.github.avoracore.avoraroads.block.DecoBlock;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.model.geom.builders.UVPair;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.client.renderer.block.model.BlockModelPart;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
 import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
-import net.neoforged.neoforge.client.model.quad.BakedColors;
-import org.joml.Vector3f;
-import org.joml.Vector3fc;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Adapts a road part to the block below: lowers it onto thin surfaces and, with {@code collar}, gives its
  * concrete collar the top texture of that block. Part of the chunk mesh, nothing is drawn per frame.
  */
 public class GroundedModel implements DynamicBlockStateModel {
-    private static final Identifier COLLAR = Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "block/rough_concrete");
+    private static final ResourceLocation COLLAR = ResourceLocation.fromNamespaceAndPath(AvoraRoads.MODID, "block/rough_concrete");
 
     private final BlockStateModel base;
     private final boolean collar;
@@ -79,23 +75,22 @@ public class GroundedModel implements DynamicBlockStateModel {
     private static BakedQuad adapt(BakedQuad q, float drop, @Nullable BlockFace ground) {
         TextureAtlasSprite from = q.sprite();
         boolean paved = ground != null && from.contents().name().equals(COLLAR);
-        Vector3f[] p = new Vector3f[4];
-        long[] uv = new long[4];
-        for (int v = 0; v < 4; v++) {
-            Vector3fc at = q.position(v);
-            p[v] = new Vector3f(at.x(), at.y() - drop, at.z());
-            uv[v] = q.packedUV(v);
+        int[] data = q.vertices().clone();
+        for (int at = 0; at < data.length; at += Quads.STRIDE) {
+            float y = Float.intBitsToFloat(data[at + 1]);
+            data[at + 1] = Float.floatToRawIntBits(y - drop);
             if (paved) {
                 TextureAtlasSprite to = ground.sprite();
                 // The top continues the pattern of the ground whichever way the part faces.
                 boolean up = q.direction() == Direction.UP;
-                float u = up ? at.x() : (UVPair.unpackU(uv[v]) - from.getU0()) / (from.getU1() - from.getU0());
-                float w = up ? at.z() : (UVPair.unpackV(uv[v]) - from.getV0()) / (from.getV1() - from.getV0());
-                uv[v] = UVPair.pack(to.getU(u), to.getV(w));
+                float u = up ? Float.intBitsToFloat(data[at]) : (Float.intBitsToFloat(data[at + Quads.U]) - from.getU0()) / (from.getU1() - from.getU0());
+                float w = up ? Float.intBitsToFloat(data[at + 2]) : (Float.intBitsToFloat(data[at + Quads.U + 1]) - from.getV0()) / (from.getV1() - from.getV0());
+                data[at + Quads.U] = Float.floatToRawIntBits(to.getU(u));
+                data[at + Quads.U + 1] = Float.floatToRawIntBits(to.getV(w));
+                data[at + Quads.COLOR] = Quads.abgr(ground.tint());
             }
         }
-        return new BakedQuad(p[0], p[1], p[2], p[3], uv[0], uv[1], uv[2], uv[3], paved ? -1 : q.tintIndex(), q.direction(),
-                paved ? ground.sprite() : from, q.shade(), q.lightEmission(), q.bakedNormals(), paved ? BakedColors.of(ground.tint()) : q.bakedColors(), q.hasAmbientOcclusion());
+        return new BakedQuad(data, paved ? -1 : q.tintIndex(), q.direction(), paved ? ground.sprite() : from, q.shade(), q.lightEmission(), q.hasAmbientOcclusion());
     }
 
     @Override
@@ -106,7 +101,7 @@ public class GroundedModel implements DynamicBlockStateModel {
 
     private record Part(List<BakedQuad> quads, BlockModelPart original) implements BlockModelPart {
         @Override
-        public ChunkSectionLayer getRenderType(BlockState state) {
+        public RenderType getRenderType(BlockState state) {
             return original.getRenderType(state);
         }
 

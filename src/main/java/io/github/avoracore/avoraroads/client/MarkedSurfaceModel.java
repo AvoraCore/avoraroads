@@ -13,27 +13,23 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
-import net.minecraft.client.model.geom.builders.UVPair;
 import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.client.renderer.block.model.BlockModelPart;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
 import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
-import net.neoforged.neoforge.client.model.quad.BakedColors;
-import net.neoforged.neoforge.client.model.quad.BakedNormals;
-import org.joml.Vector3f;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * The normal surface model plus one marking quad on top, read from the block entity's model data.
@@ -93,15 +89,11 @@ public class MarkedSurfaceModel implements DynamicBlockStateModel {
 
     /** One UP quad; rotation shifts which texture corner sits on which vertex (clockwise). */
     private BakedQuad quad(TextureAtlasSprite sprite, int rotation, int argb) {
-        long[] uv = new long[4];
+        float[][] uv = new float[4][];
         for (int v = 0; v < 4; v++) {
-            float[] c = CORNERS[(v + rotation) & 3];
-            uv[v] = UVPair.pack(sprite.getU(c[0]), sprite.getV(c[1]));
+            uv[v] = CORNERS[(v + rotation) & 3];
         }
-        return new BakedQuad(
-                new Vector3f(0, y, 0), new Vector3f(0, y, 1), new Vector3f(1, y, 1), new Vector3f(1, y, 0),
-                uv[0], uv[1], uv[2], uv[3], -1, Direction.UP,
-                sprite, true, 0, BakedNormals.UNSPECIFIED, BakedColors.of(argb), true);
+        return Quads.of(sprite, argb, Direction.UP, new float[][] {{0, y, 0}, {0, y, 1}, {1, y, 1}, {1, y, 0}}, uv);
     }
 
     @Override
@@ -112,8 +104,8 @@ public class MarkedSurfaceModel implements DynamicBlockStateModel {
 
     private record MarkingPart(BakedQuad quad, TextureAtlasSprite particle) implements BlockModelPart {
         @Override
-        public ChunkSectionLayer getRenderType(BlockState state) {
-            return ChunkSectionLayer.CUTOUT;
+        public RenderType getRenderType(BlockState state) {
+            return RenderType.cutout();
         }
 
         @Override
@@ -139,7 +131,7 @@ public class MarkedSurfaceModel implements DynamicBlockStateModel {
         for (Marking.Pattern p : Marking.Pattern.values()) {
             TextureAtlasSprite[] pieces = new TextureAtlasSprite[p.connects() ? Marking.Piece.values().length : 1];
             for (int i = 0; i < pieces.length; i++) {
-                Identifier id = Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "block/marking/" + p.id + Marking.Piece.values()[i].suffix + "_white");
+                ResourceLocation id = ResourceLocation.fromNamespaceAndPath(AvoraRoads.MODID, "block/marking/" + p.id + Marking.Piece.values()[i].suffix + "_white");
                 pieces[i] = baker.sprites().get(new Material(TextureAtlas.LOCATION_BLOCKS, id), () -> "avoraroads marking " + id);
             }
             map.put(p, pieces);

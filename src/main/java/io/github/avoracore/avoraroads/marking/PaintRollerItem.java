@@ -8,6 +8,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -46,7 +47,7 @@ public class PaintRollerItem extends Item {
             done = RoadSurfaceBlock.paint(level, context.getClickedPos(), s.pattern(), s.color(),
                     RoadSurfaceBlock.rotationFor(context.getHorizontalDirection()));
             if (done && player != null) {
-                context.getItemInHand().hurtAndBreak(1, player, context.getHand());
+                context.getItemInHand().hurtAndBreak(1, player, LivingEntity.getSlotForHand(context.getHand()));
             }
         }
         return done ? InteractionResult.SUCCESS_SERVER : InteractionResult.PASS;

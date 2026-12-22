@@ -4,16 +4,12 @@ package io.github.avoracore.avoraroads.client;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.serialization.MapCodec;
 import io.github.avoracore.avoraroads.AvoraRoads;
-import java.util.List;
-import java.util.Optional;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.atlas.SpriteSource;
-import net.minecraft.client.resources.metadata.animation.AnimationMetadataSection;
 import net.minecraft.client.resources.metadata.animation.FrameSize;
-import net.minecraft.client.resources.metadata.texture.TextureMetadataSection;
 import net.minecraft.resources.FileToIdConverter;
-import net.minecraft.resources.Identifier;
-import net.minecraft.server.packs.metadata.MetadataSectionType;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceMetadata;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
@@ -26,7 +22,7 @@ public record SignSprites() implements SpriteSource {
     @Override
     public void run(ResourceManager resources, Output output) {
         FILES.listMatchingResources(resources).forEach((file, resource) -> {
-            Identifier id = FILES.fileToId(file).withPrefix("block/");
+            ResourceLocation id = FILES.fileToId(file).withPrefix("block/");
             if (id.getNamespace().equals(AvoraRoads.MODID) && (id.getPath().startsWith("block/sign/") || id.getPath().startsWith("block/sign_"))) {
                 output.add(id, loader -> loader.loadSprite(id, resource, Contents::new));
             }
@@ -42,9 +38,8 @@ public record SignSprites() implements SpriteSource {
         /** How much of the difference to the neighbours is added on top. */
         private static final float SHARPEN = 0.9F;
 
-        Contents(Identifier id, FrameSize size, NativeImage image, Optional<AnimationMetadataSection> animation,
-                List<MetadataSectionType.WithValue<?>> additional, Optional<TextureMetadataSection> texture) {
-            super(id, size, image, animation, additional, texture);
+        Contents(ResourceLocation id, FrameSize size, NativeImage image, ResourceMetadata metadata) {
+            super(id, size, image, metadata);
         }
 
         @Override

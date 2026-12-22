@@ -4,9 +4,10 @@ package io.github.avoracore.avoraroads.client;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockModelPart;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -15,22 +16,22 @@ import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
-/** Texture and tint one side of a block shows at a position. */
+/** Texture and tint colour of one side of another block, for models that borrow its look. */
 record BlockFace(TextureAtlasSprite sprite, int tint) {
     /** All layers of that side, lowest first (grass blocks have two); empty for see-through or sideless blocks. */
     static List<BlockFace> of(BlockAndTintGetter level, BlockPos pos, BlockState state, Direction side) {
         Minecraft mc = Minecraft.getInstance();
         List<BlockFace> faces = new ArrayList<>();
-        // Fixed seed: the same block always gives the same face, as the geometry keys of the callers promise.
-        for (BlockModelPart part : mc.getBlockRenderer().getBlockModel(state).collectParts(level, pos, state, RandomSource.create(42))) {
-            if (part.getRenderType(state) == RenderType.translucent()) {
-                continue;
-            }
+        if (ItemBlockRenderTypes.getChunkRenderType(state) == RenderType.translucent()) {
+            return faces;
+        }
+        List<BlockModelPart> parts = new ArrayList<>();
+        mc.getBlockRenderer().getBlockModel(state).collectParts(RandomSource.create(42), parts);
+        for (BlockModelPart part : parts) {
             for (Direction cull : new Direction[] {side, null}) {
                 for (BakedQuad q : part.getQuads(cull)) {
                     if (q.direction() == side && faces.stream().noneMatch(f -> f.sprite() == q.sprite())) {
-                        // The colour is baked in, so the quad itself is untinted and lit like its new owner.
-                        faces.add(new BlockFace(q.sprite(), q.isTinted() ? mc.getBlockColors().getColor(state, level, pos, q.tintIndex()) | 0xFF000000 : -1));
+                        faces.add(new BlockFace(q.sprite(), q.tintIndex() < 0 ? -1 : mc.getBlockColors().getColor(state, level, pos, q.tintIndex()) | 0xFF000000));
                     }
                 }
             }

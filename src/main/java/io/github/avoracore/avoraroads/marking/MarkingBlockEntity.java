@@ -11,8 +11,6 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.model.data.ModelData;
-import net.neoforged.neoforge.model.data.ModelProperty;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -20,8 +18,6 @@ import org.jetbrains.annotations.Nullable;
  * so unpainted roads carry no block entity at all.
  */
 public class MarkingBlockEntity extends BlockEntity {
-    public static final ModelProperty<Marking> MARKING = new ModelProperty<>();
-
     private @Nullable Marking marking;
 
     public MarkingBlockEntity(BlockPos pos, BlockState state) {
@@ -53,7 +49,6 @@ public class MarkingBlockEntity extends BlockEntity {
         super.loadAdditional(input, registries);
         marking = input.read("marking", Marking.CODEC).orElse(null);
         if (level != null && level.isClientSide()) {
-            requestModelDataUpdate();
             // Re-mesh just this section so the new marking shows up.
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_IMMEDIATE);
         }
@@ -70,7 +65,7 @@ public class MarkingBlockEntity extends BlockEntity {
     }
 
     @Override
-    public ModelData getModelData() {
-        return marking == null ? ModelData.EMPTY : ModelData.of(MARKING, marking);
+    public @Nullable Object getRenderData() {
+        return marking;
     }
 }

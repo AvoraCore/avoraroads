@@ -1,35 +1,19 @@
 {
   "variants": {
     "facing=east": {
-      "type": "avoraroads:grounded",
-      "base": {
-        "model": "avoraroads:block/custom/speed_bump",
-        "y": 90
-      },
-      "collar": false
+      "model": "avoraroads:block/custom/speed_bump",
+      "y": 90
     },
     "facing=north": {
-      "type": "avoraroads:grounded",
-      "base": {
-        "model": "avoraroads:block/custom/speed_bump"
-      },
-      "collar": false
+      "model": "avoraroads:block/custom/speed_bump"
     },
     "facing=south": {
-      "type": "avoraroads:grounded",
-      "base": {
-        "model": "avoraroads:block/custom/speed_bump",
-        "y": 180
-      },
-      "collar": false
+      "model": "avoraroads:block/custom/speed_bump",
+      "y": 180
     },
     "facing=west": {
-      "type": "avoraroads:grounded",
-      "base": {
-        "model": "avoraroads:block/custom/speed_bump",
-        "y": 270
-      },
-      "collar": false
+      "model": "avoraroads:block/custom/speed_bump",
+      "y": 270
     }
   }
 }

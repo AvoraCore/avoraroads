@@ -1,19 +1,21 @@
 # Copyright (c) 2026 AvoraCore. All Rights Reserved.
 """Rewrites the generated data of the main branch (Minecraft 26.3) for an older version, in place.
 
-Usage: python tools/port_data.py <minecraft version>
+Usage: python tools/port_data.py <minecraft version> [fabric]
 """
 import json
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GEN = ROOT / "src/generated/resources"
 VERSION = tuple(int(n) for n in sys.argv[1].split("."))
+FABRIC = "fabric" in sys.argv
 
 
-def edit(folder, change):
-    for path in sorted((GEN / folder).rglob("*.json")):
+def edit(folder, change, base=GEN):
+    for path in sorted((base / folder).rglob("*.json")):
         path.write_text(json.dumps(change(json.loads(path.read_text(encoding="utf-8"))), indent=2, ensure_ascii=False) + "\n",
                         encoding="utf-8", newline="\n")
 
@@ -81,6 +83,103 @@ def add_render_types():
                 path.write_text(json.dumps(model, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
+def plain_variant(v):
+    """The surroundings-aware models are put on in code before 1.21.5 and on Fabric, the files name only the plain one."""
+    if isinstance(v, list):
+        return [plain_variant(x) for x in v]
+    if v.get("type") == "avoraroads:diagonal_road":
+        return {"model": "avoraroads:block/diagonal_road"}
+    return v["base"] if "base" in v else v
+
+
+def plain_blockstate(state):
+    if "variants" in state:
+        state["variants"] = {k: plain_variant(v) for k, v in state["variants"].items()}
+    return state
+
+
+if VERSION < (1, 21, 5) or FABRIC:
+    edit("assets/avoraroads/blockstates", plain_blockstate)
+    (GEN / "assets/avoraroads/models/block/diagonal_road.json").write_text(json.dumps(
+        {"parent": "minecraft:block/block", "textures": {"particle": "avoraroads:block/asphalt"}}, indent=2) + "\n", encoding="utf-8", newline="\n")
+def old_items():
+    """Before 1.21.4 an item is its model file; variants are overrides on a number the game code supplies."""
+    signs = [s.lower() for s in re.findall(r"^    (Z\w+)\(", (ROOT / "src/main/java/io/github/avoracore/avoraroads/traffic/RoadSign.java").read_text(encoding="utf-8"), re.M)]
+    for base in ("src/generated/resources", "src/main/resources"):
+        items = ROOT / base / "assets/avoraroads/items"
+        if not items.is_dir():
+            continue
+        for file in sorted(items.glob("*.json")):
+            model = json.loads(file.read_text(encoding="utf-8"))["model"]
+            file.unlink()
+            name = "avoraroads:item/" + file.stem
+            if model["type"] == "minecraft:model":
+                if model["model"] == name:
+                    continue
+                out = {"parent": model["model"]}
+            else:
+                sign = "block_state_property" in model
+                rows = []
+                for c in model["cases"]:
+                    value = signs.index(c["when"]) / 1024 if sign else int(c["when"]) / 16
+                    rows.append((value, c["model"]["model"]))
+                if not sign:
+                    rows.append((1.0, model["fallback"]["model"]))
+                key = "avoraroads:sign" if sign else "avoraroads:height"
+                out = {"parent": model["fallback"]["model"], "overrides": [{"predicate": {key: v}, "model": m} for v, m in sorted(rows)]}
+            target = ROOT / base / "assets/avoraroads/models/item" / file.name
+            assert not target.exists(), target
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8", newline="\n")
+        items.rmdir()
+
+
+def old_ingredient(i):
+    if isinstance(i, list):
+        return [old_ingredient(x) for x in i]
+    return i if isinstance(i, dict) else {"tag": i[1:]} if i.startswith("#") else {"item": i}
+
+
+def old_recipe(recipe):
+    if "key" in recipe:
+        recipe["key"] = {k: old_ingredient(v) for k, v in recipe["key"].items()}
+    if "ingredients" in recipe:
+        recipe["ingredients"] = [old_ingredient(i) for i in recipe["ingredients"]]
+    if "ingredient" in recipe:
+        recipe["ingredient"] = old_ingredient(recipe["ingredient"])
+    return recipe
+
+
+def old_light(model):
+    """light_emission is a NeoForge extra before 1.21.2."""
+    for e in model.get("elements", []):
+        light = e.pop("light_emission", 0)
+        if light:
+            e["neoforge_data"] = {"block_light": light, "sky_light": light}
+    return model
+
+
+if VERSION < (1, 21, 5):
+    for path in (ROOT / "src/main/resources/data").rglob("*.mcfunction"):
+        path.write_text(re.sub(r" strict$", "", path.read_text(encoding="utf-8"), flags=re.M), encoding="utf-8", newline="\n")
+if VERSION < (1, 21, 2):
+    edit("data/avoraroads/recipe", old_recipe)
+    for part in ("block", "item") if not FABRIC else ():
+        edit("assets/avoraroads/models/" + part, old_light)
+        edit("assets/avoraroads/models/" + part, old_light, ROOT / "src/main/resources")
+def height_property(item):
+    """1.21.4 cannot select by component, the mod registers a number for it."""
+    m = item["model"]
+    if m.get("component") == "avoraroads:height":
+        item["model"] = {"type": "minecraft:range_dispatch", "property": "avoraroads:height", "fallback": m["fallback"],
+                         "entries": [{"threshold": c["when"], "model": c["model"]} for c in m["cases"]] + [{"threshold": 16, "model": m["fallback"]}]}
+    return item
+
+
+if VERSION == (1, 21, 4):
+    edit("assets/avoraroads/items", height_property)
+if VERSION < (1, 21, 4):
+    old_items()
 if VERSION < (26, 1):
     add_render_types()
 if VERSION < (26, 3):

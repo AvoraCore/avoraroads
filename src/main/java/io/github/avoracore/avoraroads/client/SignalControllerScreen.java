@@ -2,7 +2,7 @@
 package io.github.avoracore.avoraroads.client;
 
 import io.github.avoracore.avoraroads.traffic.SignalControllerMenu;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -16,7 +16,9 @@ public class SignalControllerScreen extends AbstractContainerScreen<SignalContro
     private static final int TOP = 20;
 
     public SignalControllerScreen(SignalControllerMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, 196, 150);
+        super(menu, inventory, title);
+        imageWidth = 196;
+        imageHeight = 150;
     }
 
     private void button(String label, int id, int x, int y, int w) {
@@ -38,14 +40,19 @@ public class SignalControllerScreen extends AbstractContainerScreen<SignalContro
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        super.render(graphics, mouseX, mouseY, partialTick);
+        renderTooltip(graphics, mouseX, mouseY);
+    }
+
+    @Override
+    protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         graphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, PANEL);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
-        graphics.text(font, title, titleLabelX, titleLabelY, TEXT, false);
+    protected void renderLabels(GuiGraphics graphics, int xm, int ym) {
+        graphics.drawString(font, title, titleLabelX, titleLabelY, TEXT, false);
         Component[] rows = {
             Component.translatable("gui.avoraroads.controller.axis", Component.translatable(menu.data(0) == 0 ? "gui.avoraroads.controller.axis_ns" : "gui.avoraroads.controller.axis_ew")),
             Component.translatable("gui.avoraroads.controller.mode", Component.translatable(menu.data(1) == 0 ? "gui.avoraroads.controller.timed" : "gui.avoraroads.controller.triggered")),
@@ -55,8 +62,8 @@ public class SignalControllerScreen extends AbstractContainerScreen<SignalContro
             Component.translatable("gui.avoraroads.controller.radius", menu.data(5)),
         };
         for (int i = 0; i < rows.length; i++) {
-            graphics.text(font, rows[i], 8, TOP + i * ROW + 4, TEXT, false);
+            graphics.drawString(font, rows[i], 8, TOP + i * ROW + 4, TEXT, false);
         }
-        graphics.text(font, Component.translatable("gui.avoraroads.controller.linked", menu.data(6), menu.data(7) + 1), 8, TOP + 7 * ROW + 6, TEXT, false);
+        graphics.drawString(font, Component.translatable("gui.avoraroads.controller.linked", menu.data(6), menu.data(7) + 1), 8, TOP + 7 * ROW + 6, TEXT, false);
     }
 }

@@ -10,15 +10,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** One tab per category, a pattern grid with previews in the chosen colour, colour buttons below. */
 public class PaintRollerScreen extends AbstractContainerScreen<PaintRollerMenu> {
@@ -37,7 +37,9 @@ public class PaintRollerScreen extends AbstractContainerScreen<PaintRollerMenu> 
     private Marking.@Nullable Category opened;
 
     public PaintRollerScreen(PaintRollerMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, 16 + COLUMNS * CELL, COLOR_Y + CELL + 6);
+        super(menu, inventory, title);
+        imageWidth = 16 + COLUMNS * CELL;
+        imageHeight = COLOR_Y + CELL + 6;
     }
 
     @Override
@@ -78,20 +80,25 @@ public class PaintRollerScreen extends AbstractContainerScreen<PaintRollerMenu> 
         patterns.forEach(s -> s.visible = s.pattern.category == shown);
     }
 
-    private static Identifier texture(Marking.Pattern pattern) {
-        return Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "textures/block/marking/" + pattern.id + "_white.png");
+    private static ResourceLocation texture(Marking.Pattern pattern) {
+        return ResourceLocation.fromNamespaceAndPath(AvoraRoads.MODID, "textures/block/marking/" + pattern.id + "_white.png");
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        super.render(graphics, mouseX, mouseY, partialTick);
+        renderTooltip(graphics, mouseX, mouseY);
+    }
+
+    @Override
+    protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         graphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, PANEL);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
-        graphics.text(font, title, titleLabelX, titleLabelY, TEXT, false);
-        graphics.text(font, Component.translatable("marking.avoraroads.pattern." + menu.pattern().id),
+    protected void renderLabels(GuiGraphics graphics, int xm, int ym) {
+        graphics.drawString(font, title, titleLabelX, titleLabelY, TEXT, false);
+        graphics.drawString(font, Component.translatable("marking.avoraroads.pattern." + menu.pattern().id),
                 16 + Marking.Color.values().length * CELL, COLOR_Y + 6, TEXT, false);
     }
 
@@ -114,12 +121,12 @@ public class PaintRollerScreen extends AbstractContainerScreen<PaintRollerMenu> 
         }
 
         @Override
-        protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+        protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float a) {
             int x = getX();
             int y = getY();
             graphics.fill(x, y, x + width, y + height, selected.getAsBoolean() ? SELECTED : isHoveredOrFocused() ? HOVERED : ASPHALT);
             graphics.fill(x + 2, y + 2, x + width - 2, y + height - 2, ASPHALT);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, texture(pattern), x + 2, y + 2, 0, 0, width - 4, height - 4, 1, 1, 1, 1, color.get().argb);
+            graphics.blit(RenderType::guiTextured, texture(pattern), x + 2, y + 2, 0, 0, width - 4, height - 4, 1, 1, 1, 1, color.get().argb);
         }
     }
 }

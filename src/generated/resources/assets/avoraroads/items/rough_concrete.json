@@ -1,118 +1,124 @@
 {
   "model": {
-    "type": "minecraft:select",
-    "cases": [
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "avoraroads:block/rough_concrete_h1"
-        },
-        "when": 1
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "avoraroads:block/rough_concrete_h2"
-        },
-        "when": 2
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "avoraroads:block/rough_concrete_h3"
-        },
-        "when": 3
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "avoraroads:block/rough_concrete_h4"
-        },
-        "when": 4
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "avoraroads:block/rough_concrete_h5"
-        },
-        "when": 5
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "avoraroads:block/rough_concrete_h6"
-        },
-        "when": 6
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "avoraroads:block/rough_concrete_h7"
-        },
-        "when": 7
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "avoraroads:block/rough_concrete_h8"
-        },
-        "when": 8
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "avoraroads:block/rough_concrete_h9"
-        },
-        "when": 9
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "avoraroads:block/rough_concrete_h10"
-        },
-        "when": 10
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "avoraroads:block/rough_concrete_h11"
-        },
-        "when": 11
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "avoraroads:block/rough_concrete_h12"
-        },
-        "when": 12
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "avoraroads:block/rough_concrete_h13"
-        },
-        "when": 13
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "avoraroads:block/rough_concrete_h14"
-        },
-        "when": 14
-      },
-      {
-        "model": {
-          "type": "minecraft:model",
-          "model": "avoraroads:block/rough_concrete_h15"
-        },
-        "when": 15
-      }
-    ],
-    "component": "avoraroads:height",
+    "type": "minecraft:range_dispatch",
+    "property": "avoraroads:height",
     "fallback": {
       "type": "minecraft:model",
       "model": "avoraroads:block/rough_concrete_h16"
     },
-    "property": "minecraft:component"
+    "entries": [
+      {
+        "threshold": 1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "avoraroads:block/rough_concrete_h1"
+        }
+      },
+      {
+        "threshold": 2,
+        "model": {
+          "type": "minecraft:model",
+          "model": "avoraroads:block/rough_concrete_h2"
+        }
+      },
+      {
+        "threshold": 3,
+        "model": {
+          "type": "minecraft:model",
+          "model": "avoraroads:block/rough_concrete_h3"
+        }
+      },
+      {
+        "threshold": 4,
+        "model": {
+          "type": "minecraft:model",
+          "model": "avoraroads:block/rough_concrete_h4"
+        }
+      },
+      {
+        "threshold": 5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "avoraroads:block/rough_concrete_h5"
+        }
+      },
+      {
+        "threshold": 6,
+        "model": {
+          "type": "minecraft:model",
+          "model": "avoraroads:block/rough_concrete_h6"
+        }
+      },
+      {
+        "threshold": 7,
+        "model": {
+          "type": "minecraft:model",
+          "model": "avoraroads:block/rough_concrete_h7"
+        }
+      },
+      {
+        "threshold": 8,
+        "model": {
+          "type": "minecraft:model",
+          "model": "avoraroads:block/rough_concrete_h8"
+        }
+      },
+      {
+        "threshold": 9,
+        "model": {
+          "type": "minecraft:model",
+          "model": "avoraroads:block/rough_concrete_h9"
+        }
+      },
+      {
+        "threshold": 10,
+        "model": {
+          "type": "minecraft:model",
+          "model": "avoraroads:block/rough_concrete_h10"
+        }
+      },
+      {
+        "threshold": 11,
+        "model": {
+          "type": "minecraft:model",
+          "model": "avoraroads:block/rough_concrete_h11"
+        }
+      },
+      {
+        "threshold": 12,
+        "model": {
+          "type": "minecraft:model",
+          "model": "avoraroads:block/rough_concrete_h12"
+        }
+      },
+      {
+        "threshold": 13,
+        "model": {
+          "type": "minecraft:model",
+          "model": "avoraroads:block/rough_concrete_h13"
+        }
+      },
+      {
+        "threshold": 14,
+        "model": {
+          "type": "minecraft:model",
+          "model": "avoraroads:block/rough_concrete_h14"
+        }
+      },
+      {
+        "threshold": 15,
+        "model": {
+          "type": "minecraft:model",
+          "model": "avoraroads:block/rough_concrete_h15"
+        }
+      },
+      {
+        "threshold": 16,
+        "model": {
+          "type": "minecraft:model",
+          "model": "avoraroads:block/rough_concrete_h16"
+        }
+      }
+    ]
   }
 }

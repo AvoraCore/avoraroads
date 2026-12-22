@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** Cabinet that drives the signals it linked; right-click opens its settings. */
 public class SignalControllerBlock extends PoleMountedBlock implements EntityBlock {
@@ -26,6 +26,14 @@ public class SignalControllerBlock extends PoleMountedBlock implements EntityBlo
             player.openMenu(be, pos);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!state.is(newState.getBlock()) && !level.isClientSide() && level.getBlockEntity(pos) instanceof SignalControllerBlockEntity be) {
+            be.release();
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
     @Override

@@ -30,15 +30,12 @@ import io.github.avoracore.avoraroads.marking.PaintRollerMenu;
 import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.gametest.framework.FunctionGameTestInstance;
+import net.minecraft.gametest.framework.GameTestGenerator;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.gametest.framework.TestData;
-import net.minecraft.gametest.framework.TestEnvironmentDefinition;
-import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.gametest.framework.TestFunction;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -47,58 +44,35 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class SurfaceGameTests {
-    private static final DeferredRegister<Consumer<GameTestHelper>> FUNCTIONS = DeferredRegister.create(Registries.TEST_FUNCTION, AvoraRoads.MODID);
-
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> STACKING =
-            FUNCTIONS.register("surface_stacking", () -> SurfaceGameTests::stacking);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PAINTING =
-            FUNCTIONS.register("marking_paint_rotate_erase", () -> SurfaceGameTests::painting);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SIDEWALK =
-            FUNCTIONS.register("sidewalk_connects_and_stacks", () -> SurfaceGameTests::sidewalk);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> CURB =
-            FUNCTIONS.register("curb_corner_shapes", () -> SurfaceGameTests::curb);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> DIAGONAL =
-            FUNCTIONS.register("diagonal_adopts_neighbours", () -> SurfaceGameTests::diagonal);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> TRAFFIC =
-            FUNCTIONS.register("traffic_poles_signals_signs", () -> SurfaceGameTests::traffic);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> TAR_STILL =
-            FUNCTIONS.register("tar_still_fills_bucket", () -> SurfaceGameTests::tarStill);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> FACTORY_COMPACTOR =
-            FUNCTIONS.register("factory_and_compactor", () -> SurfaceGameTests::factoryCompactor);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> WORKBENCH =
-            FUNCTIONS.register("decor_workbench_crafts", () -> SurfaceGameTests::workbench);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> DECO =
-            FUNCTIONS.register("deco_rail_connects_lamp_lights", () -> SurfaceGameTests::deco);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> MARKED_STACKING =
-            FUNCTIONS.register("marking_survives_stacking", () -> SurfaceGameTests::markedStacking);
-
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> ROAD_SIGNS =
-            FUNCTIONS.register("road_sign_menu_place_drop", () -> SurfaceGameTests::roadSigns);
-
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> CONNECTING =
-            FUNCTIONS.register("connecting_line_shapes", () -> SurfaceGameTests::connecting);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> MAST_LAMP =
-            FUNCTIONS.register("mast_lamp_lights_ground", () -> SurfaceGameTests::mastLamp);
-
     private SurfaceGameTests() {}
 
     public static void register(IEventBus bus) {
-        FUNCTIONS.register(bus);
-        bus.addListener(SurfaceGameTests::registerTests);
+        bus.addListener((RegisterGameTestsEvent e) -> e.register(SurfaceGameTests.class));
     }
 
-    private static void registerTests(RegisterGameTestsEvent event) {
-        Holder<TestEnvironmentDefinition<?>> env = event.registerEnvironment(id("default"));
-        for (var fn : List.of(STACKING, PAINTING, MARKED_STACKING, SIDEWALK, CURB, DIAGONAL, DECO, TAR_STILL, FACTORY_COMPACTOR, WORKBENCH, TRAFFIC, ROAD_SIGNS, CONNECTING, MAST_LAMP)) {
-            // Machines run on ticks: the tar still needs 4 x 100 ticks.
-            int maxTicks = fn == TAR_STILL || fn == FACTORY_COMPACTOR ? 600 : 40;
-            event.registerTest(fn.getId(), new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, fn.getId()),
-                    new TestData<>(env, Identifier.withDefaultNamespace("empty"), maxTicks, 0, true)));
-        }
+    @GameTestGenerator
+    public static List<TestFunction> tests() {
+        return List.of(
+                test("surface_stacking", 40, SurfaceGameTests::stacking),
+                test("marking_paint_rotate_erase", 40, SurfaceGameTests::painting),
+                test("sidewalk_connects_and_stacks", 40, SurfaceGameTests::sidewalk),
+                test("curb_corner_shapes", 40, SurfaceGameTests::curb),
+                test("diagonal_adopts_neighbours", 40, SurfaceGameTests::diagonal),
+                test("traffic_poles_signals_signs", 40, SurfaceGameTests::traffic),
+                test("tar_still_fills_bucket", 600, SurfaceGameTests::tarStill),
+                test("factory_and_compactor", 600, SurfaceGameTests::factoryCompactor),
+                test("decor_workbench_crafts", 40, SurfaceGameTests::workbench),
+                test("deco_rail_connects_lamp_lights", 40, SurfaceGameTests::deco),
+                test("marking_survives_stacking", 40, SurfaceGameTests::markedStacking),
+                test("road_sign_menu_place_drop", 40, SurfaceGameTests::roadSigns),
+                test("connecting_line_shapes", 40, SurfaceGameTests::connecting),
+                test("mast_lamp_lights_ground", 40, SurfaceGameTests::mastLamp));
+    }
+
+    private static TestFunction test(String name, int maxTicks, Consumer<GameTestHelper> body) {
+        return new TestFunction("default", AvoraRoads.MODID + "." + name, AvoraRoads.MODID + ":empty", maxTicks, 0, true, body);
     }
 
     /** Poles join pole parts and solid blocks; a controller drives signals by axis and unlinks them when removed; sign numbers wrap. */
@@ -154,7 +128,7 @@ public final class SurfaceGameTests {
 
         BlockPos controller = new BlockPos(0, 1, 0);
         helper.setBlock(controller, ModRegistry.SIGNAL_CONTROLLER.get());
-        SignalControllerBlockEntity be = helper.getBlockEntity(controller, SignalControllerBlockEntity.class);
+        SignalControllerBlockEntity be = helper.<SignalControllerBlockEntity>getBlockEntity(controller);
         be.serverTick(); // links both signals, phase 0: main axis (north-south) green
         helper.assertValueEqual(be.linked().size(), 2, "linked signals");
         helper.assertBlockProperty(pole.south(), TrafficSignalBlock.LIGHT, TrafficSignalBlock.Light.GO);
@@ -188,7 +162,7 @@ public final class SurfaceGameTests {
 
     private static MachineBlockEntity machine(GameTestHelper helper, MachineKind kind, BlockPos pos) {
         helper.setBlock(pos, ModRegistry.MACHINES.get(kind).get());
-        return helper.getBlockEntity(pos, MachineBlockEntity.class);
+        return helper.<MachineBlockEntity>getBlockEntity(pos);
     }
 
     /** Four coal make 1000 mB tar, which fills the empty bucket. */
@@ -285,7 +259,7 @@ public final class SurfaceGameTests {
         helper.setBlock(p.east(), ModRegistry.SURFACES.get(Surface.ASPHALT).get().defaultBlockState().setValue(LayeredBlock.HEIGHT, 9));
         helper.setBlock(p, ModRegistry.DIAGONAL_ROAD.get().defaultBlockState().setValue(DiagonalRoadBlock.FACING, Direction.NORTH));
         DiagonalRoadBlock.adopt(helper.getLevel(), helper.absolutePos(p));
-        DiagonalRoadBlockEntity be = helper.getBlockEntity(p, DiagonalRoadBlockEntity.class);
+        DiagonalRoadBlockEntity be = helper.<DiagonalRoadBlockEntity>getBlockEntity(p);
         helper.assertValueEqual(be.left(), DiagonalRoadBlockEntity.Half.of(Surface.CONCRETE_SLAB, 5), "left half");
         helper.assertValueEqual(be.right(), DiagonalRoadBlockEntity.Half.of(Surface.ASPHALT, 9), "right half");
         helper.assertBlockProperty(p, LayeredBlock.HEIGHT, 9);
@@ -344,7 +318,7 @@ public final class SurfaceGameTests {
         }
         // A broken line would drop the whole function when the data pack loads.
         for (String stand : List.of("teststand", "teststand_parts")) {
-            helper.assertTrue(helper.getLevel().getServer().getFunctions().get(Identifier.fromNamespaceAndPath(AvoraRoads.MODID, stand)).isPresent(),
+            helper.assertTrue(helper.getLevel().getServer().getFunctions().get(ResourceLocation.fromNamespaceAndPath(AvoraRoads.MODID, stand)).isPresent(),
                     stand + " function must load");
         }
         helper.succeed();
@@ -359,7 +333,7 @@ public final class SurfaceGameTests {
 
         placeOnTop(helper, player, roller, p);
         helper.assertBlockProperty(p, RoadSurfaceBlock.MARKED, true);
-        Marking first = helper.getBlockEntity(p, MarkingBlockEntity.class).getMarking();
+        Marking first = helper.<MarkingBlockEntity>getBlockEntity(p).getMarking();
         helper.assertValueEqual(first.pattern(), Marking.Pattern.ARROW_LEFT, "pattern");
         helper.assertValueEqual(first.color(), Marking.Color.YELLOW, "color");
 
@@ -375,7 +349,7 @@ public final class SurfaceGameTests {
 
         // Same pattern again: a quarter turn.
         placeOnTop(helper, player, roller, p);
-        helper.assertValueEqual(helper.getBlockEntity(p, MarkingBlockEntity.class).getMarking().rotation(), (first.rotation() + 1) & 3, "rotation");
+        helper.assertValueEqual(helper.<MarkingBlockEntity>getBlockEntity(p).getMarking().rotation(), (first.rotation() + 1) & 3, "rotation");
 
         // Sneak: erase, block entity gone.
         player.setShiftKeyDown(true);
@@ -393,7 +367,7 @@ public final class SurfaceGameTests {
         placeOnTop(helper, player, surfaceStack(Surface.ASPHALT, 4), p);
         helper.assertBlockProperty(p, LayeredBlock.HEIGHT, 12);
         helper.assertBlockProperty(p, RoadSurfaceBlock.MARKED, true);
-        helper.assertValueEqual(helper.getBlockEntity(p, MarkingBlockEntity.class).getMarking().pattern(), Marking.Pattern.ZEBRA, "pattern");
+        helper.assertValueEqual(helper.<MarkingBlockEntity>getBlockEntity(p).getMarking().pattern(), Marking.Pattern.ZEBRA, "pattern");
         helper.succeed();
     }
 
@@ -433,7 +407,7 @@ public final class SurfaceGameTests {
         helper.placeAt(player, stack, pos.below(), Direction.UP);
     }
 
-    private static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(AvoraRoads.MODID, path);
+    private static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(AvoraRoads.MODID, path);
     }
 }

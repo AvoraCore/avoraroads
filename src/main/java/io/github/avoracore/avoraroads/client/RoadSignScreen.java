@@ -13,11 +13,11 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** Two rows of group tabs above a grid of sign previews, like {@link PaintRollerScreen}. */
 public class RoadSignScreen extends AbstractContainerScreen<RoadSignMenu> {
@@ -100,23 +100,23 @@ public class RoadSignScreen extends AbstractContainerScreen<RoadSignMenu> {
         private static final int HOVERED = 0xFFFFFFFF;
 
         private final RoadSign sign;
-        private final Identifier texture;
+        private final ResourceLocation texture;
 
         Swatch(int x, int y, RoadSign sign) {
             super(x, y, CELL - 2, CELL - 2, RoadSignItem.name(sign),
                     b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, sign.ordinal()), DEFAULT_NARRATION);
             this.sign = sign;
-            this.texture = Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "textures/block/sign/" + sign.getSerializedName() + ".png");
+            this.texture = ResourceLocation.fromNamespaceAndPath(AvoraRoads.MODID, "textures/block/sign/" + sign.getSerializedName() + ".png");
             setTooltip(Tooltip.create(getMessage()));
         }
 
         @Override
-        protected void renderContents(GuiGraphics graphics, int mouseX, int mouseY, float a) {
+        protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float a) {
             int x = getX();
             int y = getY();
             graphics.fill(x, y, x + width, y + height, menu.sign() == sign ? SELECTED : isHoveredOrFocused() ? HOVERED : BACK);
             graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, BACK);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x + 1, y + 1, 0, 0, width - 2, height - 2, 1, 1, 1, 1);
+            graphics.blit(RenderType::guiTextured, texture, x + 1, y + 1, 0, 0, width - 2, height - 2, 1, 1, 1, 1);
         }
     }
 }

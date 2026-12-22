@@ -1,0 +1,101 @@
+{
+  "parent": "avoraroads:block/worn_asphalt_h16",
+  "overrides": [
+    {
+      "predicate": {
+        "avoraroads:height": 0.0625
+      },
+      "model": "avoraroads:block/worn_asphalt_h1"
+    },
+    {
+      "predicate": {
+        "avoraroads:height": 0.125
+      },
+      "model": "avoraroads:block/worn_asphalt_h2"
+    },
+    {
+      "predicate": {
+        "avoraroads:height": 0.1875
+      },
+      "model": "avoraroads:block/worn_asphalt_h3"
+    },
+    {
+      "predicate": {
+        "avoraroads:height": 0.25
+      },
+      "model": "avoraroads:block/worn_asphalt_h4"
+    },
+    {
+      "predicate": {
+        "avoraroads:height": 0.3125
+      },
+      "model": "avoraroads:block/worn_asphalt_h5"
+    },
+    {
+      "predicate": {
+        "avoraroads:height": 0.375
+      },
+      "model": "avoraroads:block/worn_asphalt_h6"
+    },
+    {
+      "predicate": {
+        "avoraroads:height": 0.4375
+      },
+      "model": "avoraroads:block/worn_asphalt_h7"
+    },
+    {
+      "predicate": {
+        "avoraroads:height": 0.5
+      },
+      "model": "avoraroads:block/worn_asphalt_h8"
+    },
+    {
+      "predicate": {
+        "avoraroads:height": 0.5625
+      },
+      "model": "avoraroads:block/worn_asphalt_h9"
+    },
+    {
+      "predicate": {
+        "avoraroads:height": 0.625
+      },
+      "model": "avoraroads:block/worn_asphalt_h10"
+    },
+    {
+      "predicate": {
+        "avoraroads:height": 0.6875
+      },
+      "model": "avoraroads:block/worn_asphalt_h11"
+    },
+    {
+      "predicate": {
+        "avoraroads:height": 0.75
+      },
+      "model": "avoraroads:block/worn_asphalt_h12"
+    },
+    {
+      "predicate": {
+        "avoraroads:height": 0.8125
+      },
+      "model": "avoraroads:block/worn_asphalt_h13"
+    },
+    {
+      "predicate": {
+        "avoraroads:height": 0.875
+      },
+      "model": "avoraroads:block/worn_asphalt_h14"
+    },
+    {
+      "predicate": {
+        "avoraroads:height": 0.9375
+      },
+      "model": "avoraroads:block/worn_asphalt_h15"
+    },
+    {
+      "predicate": {
+        "avoraroads:height": 1.0
+      },
+      "model": "avoraroads:block/worn_asphalt_h16"
+    }
+  ]
+}

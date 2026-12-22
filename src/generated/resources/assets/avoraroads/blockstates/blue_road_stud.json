@@ -1,35 +1,19 @@
 {
   "variants": {
     "facing=east": {
-      "type": "avoraroads:grounded",
-      "base": {
-        "model": "avoraroads:block/custom/blue_road_stud",
-        "y": 90
-      },
-      "collar": false
+      "model": "avoraroads:block/custom/blue_road_stud",
+      "y": 90
     },
     "facing=north": {
-      "type": "avoraroads:grounded",
-      "base": {
-        "model": "avoraroads:block/custom/blue_road_stud"
-      },
-      "collar": false
+      "model": "avoraroads:block/custom/blue_road_stud"
     },
     "facing=south": {
-      "type": "avoraroads:grounded",
-      "base": {
-        "model": "avoraroads:block/custom/blue_road_stud",
-        "y": 180
-      },
-      "collar": false
+      "model": "avoraroads:block/custom/blue_road_stud",
+      "y": 180
     },
     "facing=west": {
-      "type": "avoraroads:grounded",
-      "base": {
-        "model": "avoraroads:block/custom/blue_road_stud",
-        "y": 270
-      },
-      "collar": false
+      "model": "avoraroads:block/custom/blue_road_stud",
+      "y": 270
     }
   }
 }

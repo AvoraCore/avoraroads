@@ -1,10 +1,13 @@
 // Copyright (c) 2026 AvoraCore. All Rights Reserved.
 package io.github.avoracore.avoraroads.machine;
 
+import io.github.avoracore.avoraroads.block.Nbt;
 import io.github.avoracore.avoraroads.ModRegistry;
 import io.github.avoracore.avoraroads.block.LayeredBlock;
 import io.github.avoracore.avoraroads.block.Surface;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.ItemTags;
@@ -17,9 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** Shared block entity of all machines; behaviour switches on {@link MachineKind}. */
 public class MachineBlockEntity extends BaseContainerBlockEntity {
@@ -277,21 +278,21 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
-        super.saveAdditional(output);
-        ContainerHelper.saveAllItems(output, items);
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+        super.saveAdditional(output, registries);
+        ContainerHelper.saveAllItems(output, items, registries);
         output.putInt("progress", progress);
         output.putInt("tank", tank);
         output.putInt("value", value);
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+        super.loadAdditional(input, registries);
         items = NonNullList.withSize(kind.slots.length, ItemStack.EMPTY);
-        ContainerHelper.loadAllItems(input, items);
-        progress = input.getIntOr("progress", 0);
-        tank = input.getIntOr("tank", 0);
-        value = input.getIntOr("value", value);
+        ContainerHelper.loadAllItems(input, items, registries);
+        progress = Nbt.getIntOr(input, "progress", 0);
+        tank = Nbt.getIntOr(input, "tank", 0);
+        value = Nbt.getIntOr(input, "value", value);
     }
 }

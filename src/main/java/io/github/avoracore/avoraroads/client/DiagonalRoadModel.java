@@ -1,44 +1,35 @@
 // Copyright (c) 2026 AvoraCore. All Rights Reserved.
 package io.github.avoracore.avoraroads.client;
 
-import com.mojang.serialization.MapCodec;
 import io.github.avoracore.avoraroads.block.DiagonalRoadBlock;
 import io.github.avoracore.avoraroads.block.DiagonalRoadBlockEntity;
 import io.github.avoracore.avoraroads.block.RoadSurfaceBlock;
-import io.github.avoracore.avoraroads.block.Surface;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.model.geom.builders.UVPair;
-import net.minecraft.world.level.BlockAndTintGetter;
-import net.minecraft.client.renderer.block.model.BlockStateModel;
-import net.minecraft.client.renderer.block.model.BlockModelPart;
-import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.ModelBaker;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.resources.model.Material;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
-import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
-import net.neoforged.neoforge.client.model.quad.BakedColors;
-import net.neoforged.neoforge.client.model.quad.BakedNormals;
-import org.joml.Vector3f;
-import org.jspecify.annotations.Nullable;
+import net.neoforged.neoforge.client.model.data.ModelData;
+import net.neoforged.neoforge.client.model.data.ModelProperty;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Two triangular prisms built from the halves stored in the block entity. Built in north frame
  * (left half = south-west triangle, right half = north-east triangle), then turned to {@code facing}.
  */
-public class DiagonalRoadModel implements DynamicBlockStateModel {
-    private final TextureAtlasSprite particle;
+class DiagonalRoadModel extends LevelModel {
+    private record Looks(Look left, Look right) {}
 
-    private DiagonalRoadModel(TextureAtlasSprite particle) {
-        this.particle = particle;
+    private static final ModelProperty<Looks> LOOKS = new ModelProperty<>();
+
+    DiagonalRoadModel(BakedModel base) {
+        super(base);
     }
 
     /** One half with the textures of its block. */
@@ -50,33 +41,28 @@ public class DiagonalRoadModel implements DynamicBlockStateModel {
         }
     }
 
-    private static DiagonalRoadBlockEntity.Halves halves(BlockAndTintGetter level, BlockPos pos) {
-        DiagonalRoadBlockEntity.Halves h = level.getModelData(pos).get(DiagonalRoadBlockEntity.HALVES);
-        return h != null ? h : new DiagonalRoadBlockEntity.Halves(DiagonalRoadBlockEntity.Half.asphalt(), DiagonalRoadBlockEntity.Half.asphalt());
-    }
-
-    private static Direction facing(BlockState state) {
-        return state.hasProperty(DiagonalRoadBlock.FACING) ? state.getValue(DiagonalRoadBlock.FACING) : Direction.NORTH;
+    @Override
+    protected ModelData collect(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData data) {
+        DiagonalRoadBlockEntity.Halves h = data.get(DiagonalRoadBlockEntity.HALVES);
+        if (h == null) {
+            h = new DiagonalRoadBlockEntity.Halves(DiagonalRoadBlockEntity.Half.asphalt(), DiagonalRoadBlockEntity.Half.asphalt());
+        }
+        return data.derive().with(LOOKS, new Looks(Look.of(level, pos, h.left()), Look.of(level, pos, h.right()))).build();
     }
 
     @Override
-    public Object createGeometryKey(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random) {
-        DiagonalRoadBlockEntity.Halves h = halves(level, pos);
-        return new GeometryKey(Look.of(level, pos, h.left()), Look.of(level, pos, h.right()), facing(state), this);
-    }
-
-    private record GeometryKey(Look left, Look right, Direction facing, DiagonalRoadModel model) {}
-
-    @Override
-    public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockModelPart> parts) {
-        DiagonalRoadBlockEntity.Halves h = halves(level, pos);
-        int turns = RoadSurfaceBlock.rotationFor(facing(state));
+    protected List<BakedQuad> quads(BlockState state, @Nullable Direction side, RandomSource random, ModelData data, @Nullable RenderType layer) {
+        Looks looks = data.get(LOOKS);
+        if (looks == null || !cutout(layer) || side != null && side != Direction.DOWN) {
+            return List.of();
+        }
+        int turns = RoadSurfaceBlock.rotationFor(state.getValue(DiagonalRoadBlock.FACING));
         List<BakedQuad> quads = new ArrayList<>();
         List<BakedQuad> down = new ArrayList<>();
         // Corners in north frame: NW(0,0) SW(0,1) SE(1,1) NE(1,0) as (x, z).
-        prism(Look.of(level, pos, h.left()), new float[][] {{0, 0}, {0, 1}, {1, 1}}, turns, quads, down);
-        prism(Look.of(level, pos, h.right()), new float[][] {{0, 0}, {1, 1}, {1, 0}}, turns, quads, down);
-        parts.add(new Part(quads, down, particleIcon()));
+        prism(looks.left(), new float[][] {{0, 0}, {0, 1}, {1, 1}}, turns, quads, down);
+        prism(looks.right(), new float[][] {{0, 0}, {1, 1}, {1, 0}}, turns, quads, down);
+        return side == null ? quads : down;
     }
 
     /** Triangle given counter-clockwise seen from above; walls on every triangle edge. */
@@ -125,57 +111,6 @@ public class DiagonalRoadModel implements DynamicBlockStateModel {
 
     private static BakedQuad quad(BlockFace face, Direction dir, float[] p0, float[] p1, float[] p2, float[] p3,
             float[] uv0, float[] uv1, float[] uv2, float[] uv3) {
-        var s = face.sprite();
-        return new BakedQuad(
-                new Vector3f(p0[0], p0[1], p0[2]), new Vector3f(p1[0], p1[1], p1[2]), new Vector3f(p2[0], p2[1], p2[2]), new Vector3f(p3[0], p3[1], p3[2]),
-                UVPair.pack(s.getU(uv0[0]), s.getV(uv0[1])), UVPair.pack(s.getU(uv1[0]), s.getV(uv1[1])),
-                UVPair.pack(s.getU(uv2[0]), s.getV(uv2[1])), UVPair.pack(s.getU(uv3[0]), s.getV(uv3[1])),
-                -1, dir, s, true, 0, BakedNormals.UNSPECIFIED, BakedColors.of(face.tint()), true);
-    }
-
-    @Override
-    public TextureAtlasSprite particleIcon() {
-        return particle;
-    }
-
-
-    private record Part(List<BakedQuad> quads, List<BakedQuad> down, TextureAtlasSprite particle) implements BlockModelPart {
-        @Override
-        public ChunkSectionLayer getRenderType(BlockState state) {
-            return ChunkSectionLayer.CUTOUT;
-        }
-
-        @Override
-        public List<BakedQuad> getQuads(@Nullable Direction direction) {
-            return direction == null ? quads : direction == Direction.DOWN ? down : List.of();
-        }
-
-        @Override
-        @Deprecated
-        public boolean useAmbientOcclusion() {
-            return true;
-        }
-
-        @Override
-        public TextureAtlasSprite particleIcon() {
-            return particle;
-        }
-    }
-
-    public record Unbaked() implements CustomUnbakedBlockStateModel {
-        public static final MapCodec<Unbaked> MAP_CODEC = MapCodec.unit(new Unbaked());
-
-        @Override
-        public BlockStateModel bake(ModelBaker baker) {
-            return new DiagonalRoadModel(baker.sprites().get(new Material(TextureAtlas.LOCATION_BLOCKS, Identifier.parse(Surface.ASPHALT.topTexture())), () -> "avoraroads diagonal"));
-        }
-
-        @Override
-        public void resolveDependencies(Resolver resolver) {}
-
-        @Override
-        public MapCodec<? extends CustomUnbakedBlockStateModel> codec() {
-            return MAP_CODEC;
-        }
+        return Quads.of(face.sprite(), face.tint(), dir, new float[][] {p0, p1, p2, p3}, new float[][] {uv0, uv1, uv2, uv3});
     }
 }

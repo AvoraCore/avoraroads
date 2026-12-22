@@ -1,35 +1,19 @@
 {
   "variants": {
     "facing=east": {
-      "type": "avoraroads:grounded",
-      "base": {
-        "model": "avoraroads:block/custom/delineator_post",
-        "y": 90
-      },
-      "collar": false
+      "model": "avoraroads:block/custom/delineator_post",
+      "y": 90
     },
     "facing=north": {
-      "type": "avoraroads:grounded",
-      "base": {
-        "model": "avoraroads:block/custom/delineator_post"
-      },
-      "collar": false
+      "model": "avoraroads:block/custom/delineator_post"
     },
     "facing=south": {
-      "type": "avoraroads:grounded",
-      "base": {
-        "model": "avoraroads:block/custom/delineator_post",
-        "y": 180
-      },
-      "collar": false
+      "model": "avoraroads:block/custom/delineator_post",
+      "y": 180
     },
     "facing=west": {
-      "type": "avoraroads:grounded",
-      "base": {
-        "model": "avoraroads:block/custom/delineator_post",
-        "y": 270
-      },
-      "collar": false
+      "model": "avoraroads:block/custom/delineator_post",
+      "y": 270
     }
   }
 }

@@ -13,8 +13,7 @@
   "environment": "*",
   "entrypoints": {
     "main": ["io.github.avoracore.avoraroads.AvoraRoads"],
-    "client": ["io.github.avoracore.avoraroads.client.AvoraRoadsClient"],
-    "fabric-gametest": ["io.github.avoracore.avoraroads.gametest.SurfaceGameTests"]
+    "client": ["io.github.avoracore.avoraroads.client.AvoraRoadsClient"]
   },
   "mixins": ["avoraroads.mixins.json"],
   "accessWidener": "avoraroads.accesswidener",

@@ -2,7 +2,7 @@
 
 Copyright (c) 2026 AvoraCore. All Rights Reserved.
 
-Road building mod for Minecraft 26.3 on NeoForge: road surfaces in 16 heights,
+Road building mod for Minecraft 1.21.4 on Fabric: road surfaces in 16 heights,
 road markings, sidewalks and curbs, diagonal roads, decoration and machines.
 
 - Owner: [AvoraCore](https://github.com/AvoraCore)
@@ -11,8 +11,9 @@ road markings, sidewalks and curbs, diagonal roads, decoration and machines.
 
 | | |
 |---|---|
-| Minecraft | 26.3 |
-| Loader | NeoForge 26.3.0.119 or newer |
+| Minecraft | 1.21.4 |
+| Loader | Fabric Loader 0.18.4 or newer |
+| Also needed | [Fabric API](https://modrinth.com/mod/fabric-api) for 1.21.4 |
 | Side | Client and server (required on both) |
 
 ## Features
@@ -55,12 +56,11 @@ Report bugs and suggest new parts in the [issue tracker](../../issues/new/choose
 
 ## Build
 
-Requires nothing but a JDK to start Gradle; Gradle downloads Java 25 itself.
+Gradle has to be started with Java 25 or newer.
 
 ```
 ./gradlew build
-./gradlew runData
-./gradlew runGameTestServer
+./gradlew runGametest
 ```
 
 The jar ends up in `build/libs/`.

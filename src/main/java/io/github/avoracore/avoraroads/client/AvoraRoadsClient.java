@@ -18,18 +18,18 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.client.event.RegisterBlockStateModels;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterSpriteSourcesEvent;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 @Mod(value = AvoraRoads.MODID, dist = Dist.CLIENT)
 public class AvoraRoadsClient {
     public AvoraRoadsClient(IEventBus bus) {
         bus.addListener(AvoraRoadsClient::tints);
         bus.addListener((RegisterBlockStateModels e) -> {
-            e.registerModel(Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "marked_surface"), MarkedSurfaceModel.Unbaked.MAP_CODEC);
-            e.registerModel(Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "diagonal_road"), DiagonalRoadModel.Unbaked.MAP_CODEC);
-            e.registerModel(Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "grounded"), GroundedModel.Unbaked.MAP_CODEC);
+            e.registerModel(ResourceLocation.fromNamespaceAndPath(AvoraRoads.MODID, "marked_surface"), MarkedSurfaceModel.Unbaked.MAP_CODEC);
+            e.registerModel(ResourceLocation.fromNamespaceAndPath(AvoraRoads.MODID, "diagonal_road"), DiagonalRoadModel.Unbaked.MAP_CODEC);
+            e.registerModel(ResourceLocation.fromNamespaceAndPath(AvoraRoads.MODID, "grounded"), GroundedModel.Unbaked.MAP_CODEC);
         });
-        bus.addListener((RegisterSpriteSourcesEvent e) -> e.register(Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "sharp_signs"), SignSprites.MAP_CODEC));
+        bus.addListener((RegisterSpriteSourcesEvent e) -> e.register(ResourceLocation.fromNamespaceAndPath(AvoraRoads.MODID, "sharp_signs"), SignSprites.MAP_CODEC));
         NeoForge.EVENT_BUS.addListener((ItemTooltipEvent e) -> Tooltips.append(e.getItemStack(), e.getToolTip()));
         bus.addListener((RegisterMenuScreensEvent e) -> {
             ModRegistry.MENUS.values().forEach(m -> e.register(m.get(), MachineScreen::new));
@@ -39,13 +39,13 @@ public class AvoraRoadsClient {
         });
         bus.addListener((RegisterClientExtensionsEvent e) -> e.registerFluidType(new IClientFluidTypeExtensions() {
             @Override
-            public Identifier getStillTexture() {
-                return Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "block/tar_still");
+            public ResourceLocation getStillTexture() {
+                return ResourceLocation.fromNamespaceAndPath(AvoraRoads.MODID, "block/tar_still");
             }
 
             @Override
-            public Identifier getFlowingTexture() {
-                return Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "block/tar_flowing");
+            public ResourceLocation getFlowingTexture() {
+                return ResourceLocation.fromNamespaceAndPath(AvoraRoads.MODID, "block/tar_flowing");
             }
         }, ModRegistry.TAR_TYPE.get()));
         bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerBlockEntityRenderer(ModRegistry.POLE_SIGN_BE.get(), PoleSignRenderer::new));

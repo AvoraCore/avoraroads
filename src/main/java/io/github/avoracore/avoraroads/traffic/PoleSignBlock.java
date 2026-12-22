@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** Sign on a pole. Speed limit and route signs carry a number; right-click raises it, sneaking lowers it. */
 public class PoleSignBlock extends PoleMountedBlock implements EntityBlock {

@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "io.github.avoracore.avoraroads.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "SpriteContentsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

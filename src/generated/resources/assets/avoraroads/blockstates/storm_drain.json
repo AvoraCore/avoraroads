@@ -1,35 +1,19 @@
 {
   "variants": {
     "facing=east": {
-      "type": "avoraroads:grounded",
-      "base": {
-        "model": "avoraroads:block/custom/storm_drain",
-        "y": 90
-      },
-      "collar": true
+      "model": "avoraroads:block/custom/storm_drain",
+      "y": 90
     },
     "facing=north": {
-      "type": "avoraroads:grounded",
-      "base": {
-        "model": "avoraroads:block/custom/storm_drain"
-      },
-      "collar": true
+      "model": "avoraroads:block/custom/storm_drain"
     },
     "facing=south": {
-      "type": "avoraroads:grounded",
-      "base": {
-        "model": "avoraroads:block/custom/storm_drain",
-        "y": 180
-      },
-      "collar": true
+      "model": "avoraroads:block/custom/storm_drain",
+      "y": 180
     },
     "facing=west": {
-      "type": "avoraroads:grounded",
-      "base": {
-        "model": "avoraroads:block/custom/storm_drain",
-        "y": 270
-      },
-      "collar": true
+      "model": "avoraroads:block/custom/storm_drain",
+      "y": 270
     }
   }
 }

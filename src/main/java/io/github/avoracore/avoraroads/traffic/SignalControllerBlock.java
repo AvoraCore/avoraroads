@@ -23,7 +23,7 @@ public class SignalControllerBlock extends PoleMountedBlock implements EntityBlo
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof SignalControllerBlockEntity be) {
-            player.openMenu(be, pos);
+            player.openMenu(be);
         }
         return InteractionResult.SUCCESS;
     }

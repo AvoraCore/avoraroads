@@ -28,77 +28,87 @@ import io.github.avoracore.avoraroads.marking.MarkingBlockEntity;
 import io.github.avoracore.avoraroads.marking.PaintRollerItem;
 import io.github.avoracore.avoraroads.marking.PaintRollerMenu;
 import java.util.List;
-import java.util.function.Consumer;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.gametest.framework.FunctionGameTestInstance;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.gametest.framework.TestData;
-import net.minecraft.gametest.framework.TestEnvironmentDefinition;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.RegisterGameTestsEvent;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class SurfaceGameTests {
-    private static final DeferredRegister<Consumer<GameTestHelper>> FUNCTIONS = DeferredRegister.create(Registries.TEST_FUNCTION, AvoraRoads.MODID);
-
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> STACKING =
-            FUNCTIONS.register("surface_stacking", () -> SurfaceGameTests::stacking);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PAINTING =
-            FUNCTIONS.register("marking_paint_rotate_erase", () -> SurfaceGameTests::painting);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SIDEWALK =
-            FUNCTIONS.register("sidewalk_connects_and_stacks", () -> SurfaceGameTests::sidewalk);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> CURB =
-            FUNCTIONS.register("curb_corner_shapes", () -> SurfaceGameTests::curb);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> DIAGONAL =
-            FUNCTIONS.register("diagonal_adopts_neighbours", () -> SurfaceGameTests::diagonal);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> TRAFFIC =
-            FUNCTIONS.register("traffic_poles_signals_signs", () -> SurfaceGameTests::traffic);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> TAR_STILL =
-            FUNCTIONS.register("tar_still_fills_bucket", () -> SurfaceGameTests::tarStill);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> FACTORY_COMPACTOR =
-            FUNCTIONS.register("factory_and_compactor", () -> SurfaceGameTests::factoryCompactor);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> WORKBENCH =
-            FUNCTIONS.register("decor_workbench_crafts", () -> SurfaceGameTests::workbench);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> DECO =
-            FUNCTIONS.register("deco_rail_connects_lamp_lights", () -> SurfaceGameTests::deco);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> MARKED_STACKING =
-            FUNCTIONS.register("marking_survives_stacking", () -> SurfaceGameTests::markedStacking);
-
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> ROAD_SIGNS =
-            FUNCTIONS.register("road_sign_menu_place_drop", () -> SurfaceGameTests::roadSigns);
-
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> CONNECTING =
-            FUNCTIONS.register("connecting_line_shapes", () -> SurfaceGameTests::connecting);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> MAST_LAMP =
-            FUNCTIONS.register("mast_lamp_lights_ground", () -> SurfaceGameTests::mastLamp);
-
-    private SurfaceGameTests() {}
-
-    public static void register(IEventBus bus) {
-        FUNCTIONS.register(bus);
-        bus.addListener(SurfaceGameTests::registerTests);
+    @GameTest(maxTicks = 40)
+    public void surface_stacking(GameTestHelper helper) {
+        stacking(helper);
     }
 
-    private static void registerTests(RegisterGameTestsEvent event) {
-        Holder<TestEnvironmentDefinition> env = event.registerEnvironment(id("default"));
-        for (var fn : List.of(STACKING, PAINTING, MARKED_STACKING, SIDEWALK, CURB, DIAGONAL, DECO, TAR_STILL, FACTORY_COMPACTOR, WORKBENCH, TRAFFIC, ROAD_SIGNS, CONNECTING, MAST_LAMP)) {
-            // Machines run on ticks: the tar still needs 4 x 100 ticks.
-            int maxTicks = fn == TAR_STILL || fn == FACTORY_COMPACTOR ? 600 : 40;
-            event.registerTest(fn.getId(), new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, fn.getId()),
-                    new TestData<>(env, Identifier.withDefaultNamespace("empty"), maxTicks, 0, true)));
-        }
+    @GameTest(maxTicks = 40)
+    public void marking_paint_rotate_erase(GameTestHelper helper) {
+        painting(helper);
+    }
+
+    @GameTest(maxTicks = 40)
+    public void sidewalk_connects_and_stacks(GameTestHelper helper) {
+        sidewalk(helper);
+    }
+
+    @GameTest(maxTicks = 40)
+    public void curb_corner_shapes(GameTestHelper helper) {
+        curb(helper);
+    }
+
+    @GameTest(maxTicks = 40)
+    public void diagonal_adopts_neighbours(GameTestHelper helper) {
+        diagonal(helper);
+    }
+
+    @GameTest(maxTicks = 40)
+    public void traffic_poles_signals_signs(GameTestHelper helper) {
+        traffic(helper);
+    }
+
+    @GameTest(maxTicks = 600)
+    public void tar_still_fills_bucket(GameTestHelper helper) {
+        tarStill(helper);
+    }
+
+    @GameTest(maxTicks = 600)
+    public void factory_and_compactor(GameTestHelper helper) {
+        factoryCompactor(helper);
+    }
+
+    @GameTest(maxTicks = 40)
+    public void decor_workbench_crafts(GameTestHelper helper) {
+        workbench(helper);
+    }
+
+    @GameTest(maxTicks = 40)
+    public void deco_rail_connects_lamp_lights(GameTestHelper helper) {
+        deco(helper);
+    }
+
+    @GameTest(maxTicks = 40)
+    public void marking_survives_stacking(GameTestHelper helper) {
+        markedStacking(helper);
+    }
+
+    @GameTest(maxTicks = 40)
+    public void road_sign_menu_place_drop(GameTestHelper helper) {
+        roadSigns(helper);
+    }
+
+    @GameTest(maxTicks = 40)
+    public void connecting_line_shapes(GameTestHelper helper) {
+        connecting(helper);
+    }
+
+    @GameTest(maxTicks = 40)
+    public void mast_lamp_lights_ground(GameTestHelper helper) {
+        mastLamp(helper);
     }
 
     /** Poles join pole parts and solid blocks; a controller drives signals by axis and unlinks them when removed; sign numbers wrap. */

@@ -1,7 +1,7 @@
 # Copyright (c) 2026 AvoraCore. All Rights Reserved.
 """Rewrites the generated data of the main branch (Minecraft 26.3) for an older version, in place.
 
-Usage: python tools/port_data.py <minecraft version>
+Usage: python tools/port_data.py <minecraft version> [fabric]
 """
 import json
 import re
@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 GEN = ROOT / "src/generated/resources"
 VERSION = tuple(int(n) for n in sys.argv[1].split("."))
+FABRIC = "fabric" in sys.argv
 
 
 def edit(folder, change, base=GEN):
@@ -83,7 +84,7 @@ def add_render_types():
 
 
 def plain_variant(v):
-    """The surroundings-aware models are put on in code before 1.21.5, the files name only the plain one."""
+    """The surroundings-aware models are put on in code before 1.21.5 and on Fabric, the files name only the plain one."""
     if isinstance(v, list):
         return [plain_variant(x) for x in v]
     if v.get("type") == "avoraroads:diagonal_road":
@@ -97,7 +98,7 @@ def plain_blockstate(state):
     return state
 
 
-if VERSION < (1, 21, 5):
+if VERSION < (1, 21, 5) or FABRIC:
     edit("assets/avoraroads/blockstates", plain_blockstate)
     (GEN / "assets/avoraroads/models/block/diagonal_road.json").write_text(json.dumps(
         {"parent": "minecraft:block/block", "textures": {"particle": "avoraroads:block/asphalt"}}, indent=2) + "\n", encoding="utf-8", newline="\n")
@@ -163,7 +164,7 @@ if VERSION < (1, 21, 5):
         path.write_text(re.sub(r" strict$", "", path.read_text(encoding="utf-8"), flags=re.M), encoding="utf-8", newline="\n")
 if VERSION < (1, 21, 2):
     edit("data/avoraroads/recipe", old_recipe)
-    for part in ("block", "item"):
+    for part in ("block", "item") if not FABRIC else ():
         edit("assets/avoraroads/models/" + part, old_light)
         edit("assets/avoraroads/models/" + part, old_light, ROOT / "src/main/resources")
 def height_property(item):

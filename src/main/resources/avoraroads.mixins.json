@@ -3,7 +3,8 @@
   "package": "io.github.avoracore.avoraroads.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "BlockElementMixin"
+    "BlockElementMixin",
+    "SpriteContentsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

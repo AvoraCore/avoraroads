@@ -56,7 +56,7 @@ public class MachineBlock extends Block implements EntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof MachineBlockEntity be) {
-            player.openMenu(be, pos);
+            player.openMenu(be);
         }
         return InteractionResult.SUCCESS;
     }

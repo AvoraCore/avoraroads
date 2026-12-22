@@ -1,84 +1,68 @@
 // Copyright (c) 2026 AvoraCore. All Rights Reserved.
 package io.github.avoracore.avoraroads.client;
 
-import io.github.avoracore.avoraroads.AvoraRoads;
 import io.github.avoracore.avoraroads.block.DecoBlock;
-import java.util.ArrayList;
-import java.util.List;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import java.util.function.Predicate;
+import net.fabricmc.fabric.api.renderer.v1.mesh.MutableQuadView;
+import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
 import org.jetbrains.annotations.Nullable;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.resources.model.BakedModel;
 
 /**
- * Adapts a road part to the block below: lowers it onto thin surfaces and, with {@code collar}, gives its
- * concrete collar the top texture of that block. Part of the chunk mesh, nothing is drawn per frame.
+ * Adapts a road part to the block below: lowers it onto thin surfaces and, with a collar, gives its
+ * concrete collar the top texture of that block.
  */
 class GroundedModel extends LevelModel {
-    private static final ResourceLocation COLLAR = ResourceLocation.fromNamespaceAndPath(AvoraRoads.MODID, "block/rough_concrete");
+    private final @Nullable TextureAtlasSprite collar;
 
-    private record Ground(@Nullable BlockFace face, float drop) {}
-
-    private static final ModelProperty<Ground> GROUND = new ModelProperty<>();
-    private final boolean collar;
-
-    GroundedModel(BakedModel base, boolean collar) {
+    /** {@code collar}: the texture to replace, null when the part has no collar. */
+    GroundedModel(BakedModel base, @Nullable TextureAtlasSprite collar) {
         super(base);
         this.collar = collar;
     }
 
+    private record Ground(@Nullable BlockFace face, float drop) {}
+
     @Override
-    protected ModelData collect(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData data) {
-        BlockFace face = collar ? BlockFace.top(level, pos.below(), level.getBlockState(pos.below())) : null;
-        return data.derive().with(GROUND, new Ground(face, DecoBlock.drop(level, pos))).build();
+    protected Ground look(BlockAndTintGetter level, BlockPos pos, BlockState state) {
+        return new Ground(collar == null ? null : BlockFace.top(level, pos.below(), level.getBlockState(pos.below())), DecoBlock.drop(level, pos));
     }
 
     @Override
-    protected List<BakedQuad> quads(BlockState state, @Nullable Direction side, RandomSource random, ModelData data, @Nullable RenderType layer) {
-        if (!inBase(state, random, data, layer)) {
-            return List.of();
+    protected void emit(QuadEmitter out, BlockAndTintGetter level, BlockPos pos, BlockState state, Base base, Predicate<@Nullable Direction> cull) {
+        Ground ground = look(level, pos, state);
+        if (ground.drop() == 0 && ground.face() == null) {
+            base.emit(cull);
+            return;
         }
-        Ground ground = data.get(GROUND);
-        if (ground == null || ground.drop() == 0 && ground.face() == null) {
-            return base.getQuads(state, side, random, data, layer);
-        }
-        List<BakedQuad> quads = new ArrayList<>();
-        if (side == null) { // lowered faces no longer touch the neighbour, so none is culled
-            base.getQuads(state, null, random, data, layer).forEach(q -> quads.add(adapt(q, ground.drop(), ground.face())));
-            for (Direction d : Direction.values()) {
-                base.getQuads(state, d, random, data, layer).forEach(q -> quads.add(adapt(q, ground.drop(), ground.face())));
-            }
-        }
-        return quads;
+        base.changed(q -> adapt(q, ground)); // lowered faces no longer touch the neighbour, so none is culled
     }
 
-    private static BakedQuad adapt(BakedQuad q, float drop, @Nullable BlockFace ground) {
-        TextureAtlasSprite from = q.getSprite();
-        boolean paved = ground != null && from.contents().name().equals(COLLAR);
-        int[] data = q.getVertices().clone();
-        for (int at = 0; at < data.length; at += Quads.STRIDE) {
-            float y = Float.intBitsToFloat(data[at + 1]);
-            data[at + 1] = Float.floatToRawIntBits(y - drop);
-            if (paved) {
-                TextureAtlasSprite to = ground.sprite();
+    private void adapt(MutableQuadView q, Ground ground) {
+        BlockFace to = ground.face() != null && uses(q, collar) ? ground.face() : null;
+        boolean up = q.nominalFace() == Direction.UP;
+        for (int v = 0; v < 4; v++) {
+            if (to != null) {
                 // The top continues the pattern of the ground whichever way the part faces.
-                boolean up = q.getDirection() == Direction.UP;
-                float u = up ? Float.intBitsToFloat(data[at]) : (Float.intBitsToFloat(data[at + Quads.U]) - from.getU0()) / (from.getU1() - from.getU0());
-                float w = up ? Float.intBitsToFloat(data[at + 2]) : (Float.intBitsToFloat(data[at + Quads.U + 1]) - from.getV0()) / (from.getV1() - from.getV0());
-                data[at + Quads.U] = Float.floatToRawIntBits(to.getU(u));
-                data[at + Quads.U + 1] = Float.floatToRawIntBits(to.getV(w));
-                data[at + Quads.COLOR] = Quads.abgr(ground.tint());
+                float u = up ? q.x(v) : (q.u(v) - collar.getU0()) / (collar.getU1() - collar.getU0());
+                float w = up ? q.z(v) : (q.v(v) - collar.getV0()) / (collar.getV1() - collar.getV0());
+                q.uv(v, to.sprite().getU(u), to.sprite().getV(w));
+                q.color(v, to.tint());
             }
+            q.pos(v, q.x(v), q.y(v) - ground.drop(), q.z(v));
         }
-        return new BakedQuad(data, paved ? -1 : q.getTintIndex(), q.getDirection(), paved ? ground.sprite() : from, q.isShade(), q.getLightEmission(), q.hasAmbientOcclusion());
+        q.cullFace(null);
+    }
+
+    /** Whether the quad shows that sprite: its texture centre lies inside. */
+    private static boolean uses(MutableQuadView q, TextureAtlasSprite sprite) {
+        float u = (q.u(0) + q.u(1) + q.u(2) + q.u(3)) / 4;
+        float v = (q.v(0) + q.v(1) + q.v(2) + q.v(3)) / 4;
+        return u > sprite.getU0() && u < sprite.getU1() && v > sprite.getV0() && v < sprite.getV1();
     }
 }

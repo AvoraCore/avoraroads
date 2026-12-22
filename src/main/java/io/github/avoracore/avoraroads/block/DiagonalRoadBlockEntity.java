@@ -14,13 +14,9 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
 
 /** Look and height of both halves of a {@link DiagonalRoadBlock}. */
 public class DiagonalRoadBlockEntity extends BlockEntity {
-    public static final ModelProperty<Halves> HALVES = new ModelProperty<>();
-
     /** The block whose look the half has, and its height in pixels. */
     public record Half(BlockState block, int height) {
         private static final Codec<Integer> HEIGHT = Codec.intRange(1, LayeredBlock.MAX_HEIGHT);
@@ -80,7 +76,6 @@ public class DiagonalRoadBlockEntity extends BlockEntity {
         left = Nbt.read(input, "left", Half.CODEC).orElse(Half.asphalt());
         right = Nbt.read(input, "right", Half.CODEC).orElse(Half.asphalt());
         if (level != null && level.isClientSide()) {
-            requestModelDataUpdate();
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_IMMEDIATE);
         }
     }
@@ -96,7 +91,7 @@ public class DiagonalRoadBlockEntity extends BlockEntity {
     }
 
     @Override
-    public ModelData getModelData() {
-        return ModelData.of(HALVES, new Halves(left, right));
+    public Object getRenderData() {
+        return new Halves(left, right);
     }
 }

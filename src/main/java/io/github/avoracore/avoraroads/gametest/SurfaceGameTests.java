@@ -29,12 +29,12 @@ import io.github.avoracore.avoraroads.marking.PaintRollerItem;
 import io.github.avoracore.avoraroads.marking.PaintRollerMenu;
 import java.util.List;
 import java.util.function.Consumer;
+import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.Direction;
-import net.minecraft.gametest.framework.GameTestGenerator;
+import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.gametest.framework.TestFunction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -42,37 +42,76 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 
-public final class SurfaceGameTests {
-    private SurfaceGameTests() {}
-
-    public static void register(IEventBus bus) {
-        bus.addListener((RegisterGameTestsEvent e) -> e.register(SurfaceGameTests.class));
+public final class SurfaceGameTests implements FabricGameTest {
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void surface_stacking(GameTestHelper helper) {
+        stacking(helper);
     }
 
-    @GameTestGenerator
-    public static List<TestFunction> tests() {
-        return List.of(
-                test("surface_stacking", 40, SurfaceGameTests::stacking),
-                test("marking_paint_rotate_erase", 40, SurfaceGameTests::painting),
-                test("sidewalk_connects_and_stacks", 40, SurfaceGameTests::sidewalk),
-                test("curb_corner_shapes", 40, SurfaceGameTests::curb),
-                test("diagonal_adopts_neighbours", 40, SurfaceGameTests::diagonal),
-                test("traffic_poles_signals_signs", 40, SurfaceGameTests::traffic),
-                test("tar_still_fills_bucket", 600, SurfaceGameTests::tarStill),
-                test("factory_and_compactor", 600, SurfaceGameTests::factoryCompactor),
-                test("decor_workbench_crafts", 40, SurfaceGameTests::workbench),
-                test("deco_rail_connects_lamp_lights", 40, SurfaceGameTests::deco),
-                test("marking_survives_stacking", 40, SurfaceGameTests::markedStacking),
-                test("road_sign_menu_place_drop", 40, SurfaceGameTests::roadSigns),
-                test("connecting_line_shapes", 40, SurfaceGameTests::connecting),
-                test("mast_lamp_lights_ground", 40, SurfaceGameTests::mastLamp));
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void marking_paint_rotate_erase(GameTestHelper helper) {
+        painting(helper);
     }
 
-    private static TestFunction test(String name, int maxTicks, Consumer<GameTestHelper> body) {
-        return new TestFunction("default", AvoraRoads.MODID + "." + name, AvoraRoads.MODID + ":empty", maxTicks, 0, true, body);
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void sidewalk_connects_and_stacks(GameTestHelper helper) {
+        sidewalk(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void curb_corner_shapes(GameTestHelper helper) {
+        curb(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void diagonal_adopts_neighbours(GameTestHelper helper) {
+        diagonal(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void traffic_poles_signals_signs(GameTestHelper helper) {
+        traffic(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 600)
+    public void tar_still_fills_bucket(GameTestHelper helper) {
+        tarStill(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 600)
+    public void factory_and_compactor(GameTestHelper helper) {
+        factoryCompactor(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void decor_workbench_crafts(GameTestHelper helper) {
+        workbench(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void deco_rail_connects_lamp_lights(GameTestHelper helper) {
+        deco(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void marking_survives_stacking(GameTestHelper helper) {
+        markedStacking(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void road_sign_menu_place_drop(GameTestHelper helper) {
+        roadSigns(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void connecting_line_shapes(GameTestHelper helper) {
+        connecting(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void mast_lamp_lights_ground(GameTestHelper helper) {
+        mastLamp(helper);
     }
 
     /** Poles join pole parts and solid blocks; a controller drives signals by axis and unlinks them when removed; sign numbers wrap. */

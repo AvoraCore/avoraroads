@@ -35,7 +35,7 @@ public class MastLampBlock extends DecoBlock.Directional {
     }
 
     @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         if (level instanceof ServerLevel server) {
             light(state, server, pos, true);
         }
@@ -43,12 +43,12 @@ public class MastLampBlock extends DecoBlock.Directional {
 
     /** The ground may have changed since. */
     @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         light(state, level, pos, true);
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         super.onRemove(state, level, pos, newState, movedByPiston);
         if (level instanceof ServerLevel server && !state.is(newState.getBlock())) {
             light(state, server, pos, false);
@@ -100,7 +100,7 @@ public class MastLampBlock extends DecoBlock.Directional {
         }
 
         @Override
-        protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
             for (int i = 0; i <= REACH && free(level.getBlockState(pos.above(i))); i++) {
                 for (Direction dir : Direction.Plane.HORIZONTAL) {
                     BlockState lamp = level.getBlockState(pos.above(i).relative(dir.getOpposite()));
@@ -113,22 +113,22 @@ public class MastLampBlock extends DecoBlock.Directional {
         }
 
         @Override
-        protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
             return Shapes.empty();
         }
 
         @Override
-        protected RenderShape getRenderShape(BlockState state) {
+        public RenderShape getRenderShape(BlockState state) {
             return RenderShape.INVISIBLE;
         }
 
         @Override
-        protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+        public boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
             return true;
         }
 
         @Override
-        protected float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
+        public float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
             return 1.0F;
         }
     }

@@ -1,33 +1,29 @@
 // Copyright (c) 2026 AvoraCore. All Rights Reserved.
 package io.github.avoracore.avoraroads.client;
 
-import net.minecraft.client.renderer.block.model.BakedQuad;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
+import net.fabricmc.fabric.api.renderer.v1.RendererAccess;
+import net.fabricmc.fabric.api.renderer.v1.material.BlendMode;
+import net.fabricmc.fabric.api.renderer.v1.material.RenderMaterial;
 import net.minecraft.core.Direction;
+import org.jetbrains.annotations.Nullable;
 
-/** Builds quads in the packed vertex format: x, y, z, colour (ABGR), u, v, light, normal per corner. */
+/** Draws single quads. */
 final class Quads {
-    static final int STRIDE = 8;
-    static final int COLOR = 3;
-    static final int U = 4;
+    private static final RenderMaterial CUTOUT = RendererAccess.INSTANCE.getRenderer().materialFinder().blendMode(BlendMode.CUTOUT).find();
 
     private Quads() {}
 
-    /** Untinted quad; the colour is baked in. Texture coordinates run from 0 to 1 over the sprite. */
-    static BakedQuad of(TextureAtlasSprite sprite, int argb, Direction side, float[][] corners, float[][] uv) {
-        int[] data = new int[4 * STRIDE];
+    /** The colour is baked in, nothing tints the quad later. Texture coordinates run from 0 to 1 over the sprite. */
+    static void emit(QuadEmitter out, BlockFace face, Direction side, @Nullable Direction cull, float[][] corners, float[][] uv) {
         for (int v = 0; v < 4; v++) {
-            for (int axis = 0; axis < 3; axis++) {
-                data[v * STRIDE + axis] = Float.floatToRawIntBits(corners[v][axis]);
-            }
-            data[v * STRIDE + COLOR] = abgr(argb);
-            data[v * STRIDE + U] = Float.floatToRawIntBits(sprite.getU(uv[v][0]));
-            data[v * STRIDE + U + 1] = Float.floatToRawIntBits(sprite.getV(uv[v][1]));
+            out.pos(v, corners[v][0], corners[v][1], corners[v][2]);
+            out.uv(v, face.sprite().getU(uv[v][0] * 16), face.sprite().getV(uv[v][1] * 16));
+            out.color(v, face.tint());
         }
-        return new BakedQuad(data, -1, side, sprite, true);
-    }
-
-    static int abgr(int argb) {
-        return argb & 0xFF00FF00 | (argb & 0xFF) << 16 | argb >> 16 & 0xFF;
+        out.nominalFace(side);
+        out.cullFace(cull);
+        out.material(CUTOUT);
+        out.emit();
     }
 }

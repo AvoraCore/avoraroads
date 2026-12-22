@@ -235,10 +235,7 @@
           "texture": "#keep_right"
         }
       },
-      "neoforge_data": {
-        "block_light": 12,
-        "sky_light": 12
-      }
+      "light_emission": 12
     },
     {
       "from": [
@@ -280,10 +277,7 @@
           "texture": "#reflector_white"
         }
       },
-      "neoforge_data": {
-        "block_light": 6,
-        "sky_light": 6
-      }
+      "light_emission": 6
     },
     {
       "from": [
@@ -325,10 +319,7 @@
           "texture": "#reflector_white"
         }
       },
-      "neoforge_data": {
-        "block_light": 6,
-        "sky_light": 6
-      }
+      "light_emission": 6
     }
   ]
 }

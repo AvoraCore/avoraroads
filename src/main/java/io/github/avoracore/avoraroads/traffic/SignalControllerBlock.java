@@ -1,6 +1,7 @@
 // Copyright (c) 2026 AvoraCore. All Rights Reserved.
 package io.github.avoracore.avoraroads.traffic;
 
+import net.minecraft.world.InteractionHand;
 import io.github.avoracore.avoraroads.ModRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
@@ -21,15 +22,15 @@ public class SignalControllerBlock extends PoleMountedBlock implements EntityBlo
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof SignalControllerBlockEntity be) {
-            player.openMenu(be, pos);
+            player.openMenu(be);
         }
         return InteractionResult.SUCCESS;
     }
 
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock()) && !level.isClientSide() && level.getBlockEntity(pos) instanceof SignalControllerBlockEntity be) {
             be.release();
         }

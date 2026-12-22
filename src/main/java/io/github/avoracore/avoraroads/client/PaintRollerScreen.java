@@ -1,6 +1,7 @@
 // Copyright (c) 2026 AvoraCore. All Rights Reserved.
 package io.github.avoracore.avoraroads.client;
 
+import io.github.avoracore.avoraroads.WideButton;
 import io.github.avoracore.avoraroads.AvoraRoads;
 import io.github.avoracore.avoraroads.marking.Marking;
 import io.github.avoracore.avoraroads.marking.PaintRollerMenu;
@@ -80,11 +81,12 @@ public class PaintRollerScreen extends AbstractContainerScreen<PaintRollerMenu> 
     }
 
     private static ResourceLocation texture(Marking.Pattern pattern) {
-        return ResourceLocation.fromNamespaceAndPath(AvoraRoads.MODID, "textures/block/marking/" + pattern.id + "_white.png");
+        return new ResourceLocation(AvoraRoads.MODID, "textures/block/marking/" + pattern.id + "_white.png");
     }
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
     }
@@ -112,7 +114,7 @@ public class PaintRollerScreen extends AbstractContainerScreen<PaintRollerMenu> 
         private final BooleanSupplier selected;
 
         Swatch(int x, int y, Component name, int id, Marking.Pattern pattern, Supplier<Marking.Color> color, BooleanSupplier selected) {
-            super(x, y, CELL - 2, CELL - 2, name, b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id), DEFAULT_NARRATION);
+            super(x, y, CELL - 2, CELL - 2, name, b -> WideButton.click(id, i -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, i)), DEFAULT_NARRATION);
             this.pattern = pattern;
             this.color = color;
             this.selected = selected;

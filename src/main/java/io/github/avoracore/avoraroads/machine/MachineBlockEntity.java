@@ -1,13 +1,14 @@
 // Copyright (c) 2026 AvoraCore. All Rights Reserved.
 package io.github.avoracore.avoraroads.machine;
 
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.Container;
 import io.github.avoracore.avoraroads.block.Nbt;
 import io.github.avoracore.avoraroads.ModRegistry;
 import io.github.avoracore.avoraroads.block.LayeredBlock;
 import io.github.avoracore.avoraroads.block.Surface;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.ItemTags;
@@ -156,7 +157,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
 
     private boolean tickCompactor() {
         ItemStack in = items.get(0);
-        Surface surface = in.get(ModRegistry.SURFACE.get());
+        Surface surface = ModRegistry.SURFACE.get(in);
         if (in.is(ModRegistry.ROAD_FRAGMENT.get()) && surface != null && in.getCount() >= value) {
             ItemStack out = surfaceItem(surface, value);
             if (fits(1, out)) {
@@ -204,7 +205,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
     private boolean fits(int slot, ItemStack stack) {
         ItemStack current = items.get(slot);
         return current.isEmpty()
-                || ItemStack.isSameItemSameComponents(current, stack) && current.getCount() + stack.getCount() <= current.getMaxStackSize();
+                || ItemStack.isSameItemSameTags(current, stack) && current.getCount() + stack.getCount() <= current.getMaxStackSize();
     }
 
     private void insert(int slot, ItemStack stack) {
@@ -217,15 +218,15 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
 
     public static ItemStack fragments(Surface surface, int count) {
         ItemStack stack = new ItemStack(ModRegistry.ROAD_FRAGMENT.get(), count);
-        stack.set(ModRegistry.SURFACE.get(), surface);
+        ModRegistry.SURFACE.set(stack, surface);
         return stack;
     }
 
-    /** A surface item; full height carries no component so it stacks with normal blocks. */
+    /** A surface item; full height carries no tag so it stacks with normal blocks. */
     public static ItemStack surfaceItem(Surface surface, int height) {
         ItemStack stack = new ItemStack(ModRegistry.SURFACE_ITEMS.get(surface).get());
         if (height < LayeredBlock.MAX_HEIGHT) {
-            stack.set(ModRegistry.HEIGHT.get(), height);
+            ModRegistry.HEIGHT.set(stack, height);
         }
         return stack;
     }
@@ -258,13 +259,46 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
     }
 
     @Override
-    protected NonNullList<ItemStack> getItems() {
-        return items;
+    public boolean isEmpty() {
+        return items.stream().allMatch(ItemStack::isEmpty);
     }
 
     @Override
-    protected void setItems(NonNullList<ItemStack> items) {
-        this.items = items;
+    public ItemStack getItem(int slot) {
+        return items.get(slot);
+    }
+
+    @Override
+    public ItemStack removeItem(int slot, int count) {
+        ItemStack taken = ContainerHelper.removeItem(items, slot, count);
+        if (!taken.isEmpty()) {
+            setChanged();
+        }
+        return taken;
+    }
+
+    @Override
+    public ItemStack removeItemNoUpdate(int slot) {
+        return ContainerHelper.takeItem(items, slot);
+    }
+
+    @Override
+    public void setItem(int slot, ItemStack stack) {
+        items.set(slot, stack);
+        if (stack.getCount() > getMaxStackSize()) {
+            stack.setCount(getMaxStackSize());
+        }
+        setChanged();
+    }
+
+    @Override
+    public boolean stillValid(Player player) {
+        return Container.stillValidBlockEntity(this, player);
+    }
+
+    @Override
+    public void clearContent() {
+        items.clear();
     }
 
     @Override
@@ -278,19 +312,19 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
-        ContainerHelper.saveAllItems(output, items, registries);
+    protected void saveAdditional(CompoundTag output) {
+        super.saveAdditional(output);
+        ContainerHelper.saveAllItems(output, items);
         output.putInt("progress", progress);
         output.putInt("tank", tank);
         output.putInt("value", value);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        super.load(input);
         items = NonNullList.withSize(kind.slots.length, ItemStack.EMPTY);
-        ContainerHelper.loadAllItems(input, items, registries);
+        ContainerHelper.loadAllItems(input, items);
         progress = Nbt.getIntOr(input, "progress", 0);
         tank = Nbt.getIntOr(input, "tank", 0);
         value = Nbt.getIntOr(input, "value", value);

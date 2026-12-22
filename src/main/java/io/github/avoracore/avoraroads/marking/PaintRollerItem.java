@@ -9,7 +9,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.SimpleMenuProvider;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -27,7 +26,7 @@ public class PaintRollerItem extends Item {
     }
 
     public static Marking.RollerSettings settings(ItemStack stack) {
-        return stack.getOrDefault(ModRegistry.ROLLER_SETTINGS.get(), Marking.RollerSettings.DEFAULT);
+        return ModRegistry.ROLLER_SETTINGS.getOrDefault(stack, Marking.RollerSettings.DEFAULT);
     }
 
     @Override
@@ -48,7 +47,7 @@ public class PaintRollerItem extends Item {
             done = RoadSurfaceBlock.paint(level, context.getClickedPos(), s.pattern(), s.color(),
                     RoadSurfaceBlock.rotationFor(context.getHorizontalDirection()));
             if (done && player != null) {
-                context.getItemInHand().hurtAndBreak(1, player, LivingEntity.getSlotForHand(context.getHand()));
+                context.getItemInHand().hurtAndBreak(1, player, p -> p.broadcastBreakEvent(context.getHand()));
             }
         }
         return done ? InteractionResult.SUCCESS : InteractionResult.PASS;
@@ -64,7 +63,7 @@ public class PaintRollerItem extends Item {
             }
             Marking.RollerSettings s = settings(stack);
             s = new Marking.RollerSettings(s.pattern(), s.color().next());
-            stack.set(ModRegistry.ROLLER_SETTINGS.get(), s);
+            ModRegistry.ROLLER_SETTINGS.set(stack, s);
             player.displayClientMessage(describe(s), true);
         }
         return InteractionResultHolder.success(player.getItemInHand(hand));

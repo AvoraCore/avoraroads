@@ -27,7 +27,7 @@ public class DecoBlock extends Block {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return onGround(shape, level, pos);
     }
 
@@ -83,7 +83,7 @@ public class DecoBlock extends Block {
         }
 
         @Override
-        protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
             return onGround(shapes.get(state.getValue(FACING)), level, pos);
         }
 
@@ -93,12 +93,12 @@ public class DecoBlock extends Block {
         }
 
         @Override
-        protected BlockState rotate(BlockState state, Rotation rotation) {
+        public BlockState rotate(BlockState state, Rotation rotation) {
             return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
         }
 
         @Override
-        protected BlockState mirror(BlockState state, Mirror mirror) {
+        public BlockState mirror(BlockState state, Mirror mirror) {
             return state.rotate(mirror.getRotation(state.getValue(FACING)));
         }
     }

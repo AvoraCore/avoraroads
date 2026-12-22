@@ -1,6 +1,7 @@
 // Copyright (c) 2026 AvoraCore. All Rights Reserved.
 package io.github.avoracore.avoraroads.marking;
 
+import io.github.avoracore.avoraroads.WideButton;
 import io.github.avoracore.avoraroads.ModRegistry;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -17,6 +18,7 @@ public class PaintRollerMenu extends AbstractContainerMenu {
     private final InteractionHand hand;
     /** 0 pattern, 1 colour (ordinals). */
     private final ContainerData data;
+    private final WideButton wide = new WideButton();
 
     /** Client side. */
     public PaintRollerMenu(int id) {
@@ -65,13 +67,14 @@ public class PaintRollerMenu extends AbstractContainerMenu {
     }
 
     @Override
-    public boolean clickMenuButton(Player player, int buttonId) {
+    public boolean clickMenuButton(Player player, int sentId) {
+        int buttonId = wide.receive(sentId);
         ItemStack roller = player.getItemInHand(hand);
         if (buttonId < 0 || buttonId >= PATTERNS + COLORS || !roller.is(ModRegistry.PAINT_ROLLER.get())) {
             return false;
         }
         Marking.RollerSettings s = PaintRollerItem.settings(roller);
-        roller.set(ModRegistry.ROLLER_SETTINGS.get(), buttonId < PATTERNS
+        ModRegistry.ROLLER_SETTINGS.set(roller, buttonId < PATTERNS
                 ? new Marking.RollerSettings(Marking.Pattern.values()[buttonId], s.color())
                 : new Marking.RollerSettings(s.pattern(), Marking.Color.values()[buttonId - PATTERNS]));
         return true;

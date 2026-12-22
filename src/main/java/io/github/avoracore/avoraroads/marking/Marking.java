@@ -3,9 +3,6 @@ package io.github.avoracore.avoraroads.marking;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import io.netty.buffer.ByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
 
 /** One painted marking: pattern, colour and rotation in quarter turns (0..3, clockwise from north). */
@@ -243,7 +240,6 @@ public record Marking(Pattern pattern, Color color, int rotation) {
         TEXT_SLASH(Category.LETTERS, "text_slash", "Slash", "Schrägstrich");
 
         public static final Codec<Pattern> CODEC = StringRepresentable.fromEnum(Pattern::values);
-        public static final StreamCodec<ByteBuf, Pattern> STREAM_CODEC = ByteBufCodecs.VAR_INT.map(i -> values()[i], Enum::ordinal);
 
         public final Category category;
         public final String id;
@@ -274,7 +270,6 @@ public record Marking(Pattern pattern, Color color, int rotation) {
         RED(0xFFD42B28, "red", "Red", "Rot");
 
         public static final Codec<Color> CODEC = StringRepresentable.fromEnum(Color::values);
-        public static final StreamCodec<ByteBuf, Color> STREAM_CODEC = ByteBufCodecs.VAR_INT.map(i -> values()[i], Enum::ordinal);
 
         /** Multiplied onto the white marking texture. */
         public final int argb;
@@ -305,7 +300,5 @@ public record Marking(Pattern pattern, Color color, int rotation) {
         public static final Codec<RollerSettings> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Pattern.CODEC.fieldOf("pattern").forGetter(RollerSettings::pattern),
                 Color.CODEC.fieldOf("color").forGetter(RollerSettings::color)).apply(i, RollerSettings::new));
-        public static final StreamCodec<ByteBuf, RollerSettings> STREAM_CODEC = StreamCodec.composite(
-                Pattern.STREAM_CODEC, RollerSettings::pattern, Color.STREAM_CODEC, RollerSettings::color, RollerSettings::new);
     }
 }

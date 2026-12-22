@@ -7,7 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -18,7 +17,8 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.vehicle.VehicleEntity;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.level.block.Block;
@@ -149,7 +149,7 @@ public class SignalControllerBlockEntity extends BlockEntity implements MenuProv
             if (state.getBlock() instanceof TrafficSignalBlock signal && !signal.pedestrian
                     && state.getValue(PoleMountedBlock.FACING).getAxis() == cross()
                     && !level.getEntities((Entity) null, new AABB(p).inflate(TRIGGER_RANGE),
-                            e -> e instanceof VehicleEntity || e instanceof Player player && !player.isSpectator()).isEmpty()) {
+                            e -> e instanceof AbstractMinecart || e instanceof Boat || e instanceof Player player && !player.isSpectator()).isEmpty()) {
                 return true;
             }
         }
@@ -232,8 +232,8 @@ public class SignalControllerBlockEntity extends BlockEntity implements MenuProv
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        super.saveAdditional(output);
         output.putInt("phase", phase);
         output.putInt("main_axis", mainAxis);
         output.putInt("mode", mode);
@@ -246,8 +246,8 @@ public class SignalControllerBlockEntity extends BlockEntity implements MenuProv
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        super.load(input);
         phase = Math.floorMod(Nbt.getIntOr(input, "phase", 0), 6);
         mainAxis = Nbt.getIntOr(input, "main_axis", 0) & 1;
         mode = Nbt.getIntOr(input, "mode", 0) & 1;

@@ -31,10 +31,7 @@
           "texture": "#sign_stop"
         }
       },
-      "neoforge_data": {
-        "block_light": 10,
-        "sky_light": 10
-      }
+      "light_emission": 10
     },
     {
       "from": [

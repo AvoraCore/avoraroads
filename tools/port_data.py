@@ -1,7 +1,7 @@
 # Copyright (c) 2026 AvoraCore. All Rights Reserved.
 """Rewrites the generated data of the main branch (Minecraft 26.3) for an older version, in place.
 
-Usage: python tools/port_data.py <minecraft version>
+Usage: python tools/port_data.py <minecraft version> [fabric]
 """
 import json
 import re
@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 GEN = ROOT / "src/generated/resources"
 VERSION = tuple(int(n) for n in sys.argv[1].split("."))
+FABRIC = "fabric" in sys.argv
 
 
 def edit(folder, change, base=GEN):
@@ -83,7 +84,7 @@ def add_render_types():
 
 
 def plain_variant(v):
-    """The surroundings-aware models are put on in code before 1.21.5, the files name only the plain one."""
+    """The surroundings-aware models are put on in code before 1.21.5 and on Fabric, the files name only the plain one."""
     if isinstance(v, list):
         return [plain_variant(x) for x in v]
     if v.get("type") == "avoraroads:diagonal_road":
@@ -97,7 +98,7 @@ def plain_blockstate(state):
     return state
 
 
-if VERSION < (1, 21, 5):
+if VERSION < (1, 21, 5) or FABRIC:
     edit("assets/avoraroads/blockstates", plain_blockstate)
     (GEN / "assets/avoraroads/models/block/diagonal_road.json").write_text(json.dumps(
         {"parent": "minecraft:block/block", "textures": {"particle": "avoraroads:block/asphalt"}}, indent=2) + "\n", encoding="utf-8", newline="\n")
@@ -150,11 +151,11 @@ def old_recipe(recipe):
 
 
 def old_light(model):
-    """light_emission is a NeoForge extra before 1.21.2."""
+    """light_emission is an extra of the loader before 1.21.2."""
     for e in model.get("elements", []):
         light = e.pop("light_emission", 0)
         if light:
-            e["neoforge_data"] = {"block_light": light, "sky_light": light}
+            e["forge_data" if VERSION < (1, 20, 5) else "neoforge_data"] = {"block_light": light, "sky_light": light}
     return model
 
 
@@ -163,9 +164,20 @@ if VERSION < (1, 21, 5):
         path.write_text(re.sub(r" strict$", "", path.read_text(encoding="utf-8"), flags=re.M), encoding="utf-8", newline="\n")
 if VERSION < (1, 21, 2):
     edit("data/avoraroads/recipe", old_recipe)
-    for part in ("block", "item"):
+    for part in ("block", "item") if not FABRIC else ():
         edit("assets/avoraroads/models/" + part, old_light)
         edit("assets/avoraroads/models/" + part, old_light, ROOT / "src/main/resources")
+def height_property(item):
+    """1.21.4 cannot select by component, the mod registers a number for it."""
+    m = item["model"]
+    if m.get("component") == "avoraroads:height":
+        item["model"] = {"type": "minecraft:range_dispatch", "property": "avoraroads:height", "fallback": m["fallback"],
+                         "entries": [{"threshold": c["when"], "model": c["model"]} for c in m["cases"]] + [{"threshold": 16, "model": m["fallback"]}]}
+    return item
+
+
+if VERSION == (1, 21, 4):
+    edit("assets/avoraroads/items", height_property)
 if VERSION < (1, 21, 4):
     old_items()
 if VERSION < (26, 1):
@@ -173,3 +185,38 @@ if VERSION < (26, 1):
 if VERSION < (26, 3):
     edit("data/avoraroads/advancement", old_unlock)
     edit("data/avoraroads/loot_table", old_loot)
+
+
+def nbt_recipe(recipe):
+    recipe["result"]["item"] = recipe["result"].pop("id")
+    return recipe
+
+
+def nbt_unlock(advancement):
+    for criterion in advancement["criteria"].values():
+        for item in criterion["conditions"].get("items", []):
+            name = item.pop("items")
+            item.update({"tag": name[1:]} if isinstance(name, str) and name.startswith("#") else {"items": as_list(name)})
+    return advancement
+
+
+def nbt_loot(table):
+    for pool in table["pools"]:
+        for entry in pool["entries"]:
+            for f in entry.get("functions", []):
+                if f["function"] == "minecraft:set_components":
+                    f["function"] = "minecraft:set_nbt"
+                    f["tag"] = "{" + ",".join(f"{k.split(':')[1]}:{json.dumps(v)}" for k, v in f.pop("components").items()) + "}"
+    return table
+
+
+if VERSION < (1, 20, 5):
+    edit("data/avoraroads/recipe", nbt_recipe)
+    edit("data/avoraroads/advancement", nbt_unlock)
+    edit("data/avoraroads/loot_table", nbt_loot)
+    for base in (GEN, ROOT / "src/main/resources"):
+        for space in sorted((base / "data").iterdir()):
+            for old, new in (("advancement", "advancements"), ("recipe", "recipes"), ("loot_table", "loot_tables"), ("function", "functions"),
+                             ("structure", "structures"), ("tags/block", "tags/blocks"), ("tags/item", "tags/items")):
+                if (space / old).is_dir():
+                    (space / old).rename(space / new)

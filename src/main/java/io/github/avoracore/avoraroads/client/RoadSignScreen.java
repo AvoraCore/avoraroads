@@ -1,6 +1,7 @@
 // Copyright (c) 2026 AvoraCore. All Rights Reserved.
 package io.github.avoracore.avoraroads.client;
 
+import io.github.avoracore.avoraroads.WideButton;
 import io.github.avoracore.avoraroads.AvoraRoads;
 import io.github.avoracore.avoraroads.traffic.RoadSign;
 import io.github.avoracore.avoraroads.traffic.RoadSignItem;
@@ -77,6 +78,7 @@ public class RoadSignScreen extends AbstractContainerScreen<RoadSignMenu> {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
     }
@@ -103,9 +105,9 @@ public class RoadSignScreen extends AbstractContainerScreen<RoadSignMenu> {
 
         Swatch(int x, int y, RoadSign sign) {
             super(x, y, CELL - 2, CELL - 2, RoadSignItem.name(sign),
-                    b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, sign.ordinal()), DEFAULT_NARRATION);
+                    b -> WideButton.click(sign.ordinal(), i -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, i)), DEFAULT_NARRATION);
             this.sign = sign;
-            this.texture = ResourceLocation.fromNamespaceAndPath(AvoraRoads.MODID, "textures/block/sign/" + sign.getSerializedName() + ".png");
+            this.texture = new ResourceLocation(AvoraRoads.MODID, "textures/block/sign/" + sign.getSerializedName() + ".png");
             setTooltip(Tooltip.create(getMessage()));
         }
 

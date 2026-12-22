@@ -1,6 +1,7 @@
 // Copyright (c) 2026 AvoraCore. All Rights Reserved.
 package io.github.avoracore.avoraroads.traffic;
 
+import io.github.avoracore.avoraroads.WideButton;
 import io.github.avoracore.avoraroads.ModRegistry;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -15,6 +16,7 @@ public class RoadSignMenu extends AbstractContainerMenu {
 
     private final InteractionHand hand;
     private final ContainerData data;
+    private final WideButton wide = new WideButton();
 
     /** Client side. */
     public RoadSignMenu(int id) {
@@ -50,7 +52,8 @@ public class RoadSignMenu extends AbstractContainerMenu {
     }
 
     @Override
-    public boolean clickMenuButton(Player player, int buttonId) {
+    public boolean clickMenuButton(Player player, int sentId) {
+        int buttonId = wide.receive(sentId);
         ItemStack stack = player.getItemInHand(hand);
         if (buttonId < 0 || buttonId >= SIGNS.length || !stack.is(ModRegistry.ROAD_SIGN_ITEM.get())) {
             return false;

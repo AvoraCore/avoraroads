@@ -1,18 +1,18 @@
 // Copyright (c) 2026 AvoraCore. All Rights Reserved.
 package io.github.avoracore.avoraroads.traffic;
 
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.BlockItem;
 import io.github.avoracore.avoraroads.ModRegistry;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.BlockItemStateProperties;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 
-/** Any German road sign; the item carries its choice in the vanilla {@code block_state} component. */
+/** Any German road sign; the item carries its choice in the vanilla {@code BlockStateTag}. */
 public class RoadSignBlock extends PoleMountedBlock {
     public static final EnumProperty<RoadSign> SIGN = EnumProperty.create("sign", RoadSign.class);
 
@@ -34,16 +34,16 @@ public class RoadSignBlock extends PoleMountedBlock {
     }
 
     public static void select(ItemStack stack, RoadSign sign) {
-        stack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(SIGN, sign));
+        stack.getOrCreateTagElement(BlockItem.BLOCK_STATE_TAG).putString("sign", sign.getSerializedName());
     }
 
     public static RoadSign selected(ItemStack stack) {
-        RoadSign sign = stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY).get(SIGN);
-        return sign == null ? RoadSign.Z206 : sign;
+        CompoundTag tag = stack.getTagElement(BlockItem.BLOCK_STATE_TAG);
+        return tag == null ? RoadSign.Z206 : SIGN.getValue(tag.getString("sign")).orElse(RoadSign.Z206);
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
         return stack(state.getValue(SIGN));
     }
 }

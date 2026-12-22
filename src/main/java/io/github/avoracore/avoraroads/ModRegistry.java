@@ -2,7 +2,6 @@
 package io.github.avoracore.avoraroads;
 
 import com.mojang.serialization.Codec;
-import net.minecraft.ChatFormatting;
 
 import io.github.avoracore.avoraroads.block.LayeredBlock;
 import io.github.avoracore.avoraroads.block.MastLampBlock;
@@ -25,7 +24,6 @@ import io.github.avoracore.avoraroads.machine.MachineBlock;
 import io.github.avoracore.avoraroads.machine.MachineBlockEntity;
 import io.github.avoracore.avoraroads.machine.MachineKind;
 import io.github.avoracore.avoraroads.machine.MachineMenu;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
@@ -35,12 +33,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.PushReaction;
-import net.neoforged.neoforge.common.SoundActions;
-import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
-import net.neoforged.neoforge.fluids.BaseFlowingFluid;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import io.github.avoracore.avoraroads.block.DecoBlock;
 import java.util.List;
 import java.util.function.Function;
@@ -57,49 +49,43 @@ import io.github.avoracore.avoraroads.marking.Marking;
 import io.github.avoracore.avoraroads.marking.MarkingBlockEntity;
 import io.github.avoracore.avoraroads.marking.PaintRollerItem;
 import io.github.avoracore.avoraroads.marking.PaintRollerMenu;
-import java.util.stream.Collectors;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import java.util.EnumMap;
 import java.util.Map;
-import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import io.github.avoracore.avoraroads.block.TarFluid;
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import io.github.avoracore.avoraroads.registry.DeferredBlock;
+import io.github.avoracore.avoraroads.registry.DeferredHolder;
+import io.github.avoracore.avoraroads.registry.DeferredItem;
+import io.github.avoracore.avoraroads.registry.DeferredRegister;
 
 public final class ModRegistry {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(AvoraRoads.MODID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(AvoraRoads.MODID);
-    public static final DeferredRegister.DataComponents COMPONENTS =
-            DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, AvoraRoads.MODID);
-    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, AvoraRoads.MODID);
-    public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, AvoraRoads.MODID);
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, AvoraRoads.MODID);
+    public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(BuiltInRegistries.CREATIVE_MODE_TAB, AvoraRoads.MODID);
 
     /** Applies the properties when the block is created. */
     private static <B extends Block> DeferredBlock<B> block(String name, Function<BlockBehaviour.Properties, ? extends B> factory,
             UnaryOperator<BlockBehaviour.Properties> properties) {
-        return BLOCKS.registerBlock(name, p -> factory.apply(properties.apply(p)), BlockBehaviour.Properties.of());
+        return BLOCKS.registerBlock(name, factory, properties);
     }
 
     private static <I extends Item> DeferredItem<I> item(String name, Function<Item.Properties, ? extends I> factory, UnaryOperator<Item.Properties> properties) {
-        return ITEMS.registerItem(name, p -> factory.apply(properties.apply(p)), new Item.Properties());
+        return ITEMS.registerItem(name, factory, properties);
     }
 
     /** Height in pixels a surface item places (1..16). Missing = 16. */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> HEIGHT = COMPONENTS.registerComponentType("height",
-            b -> b.persistent(Codec.intRange(1, LayeredBlock.MAX_HEIGHT)).networkSynchronized(ByteBufCodecs.VAR_INT));
+    public static final ItemData<Integer> HEIGHT = new ItemData<>("height", Codec.intRange(1, LayeredBlock.MAX_HEIGHT));
 
     /** Pattern and colour a paint roller paints. */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Marking.RollerSettings>> ROLLER_SETTINGS = COMPONENTS.registerComponentType(
-            "roller_settings", b -> b.persistent(Marking.RollerSettings.CODEC).networkSynchronized(Marking.RollerSettings.STREAM_CODEC));
+    public static final ItemData<Marking.RollerSettings> ROLLER_SETTINGS = new ItemData<>("roller_settings", Marking.RollerSettings.CODEC);
 
     public static final Map<Surface, DeferredBlock<RoadSurfaceBlock>> SURFACES = new EnumMap<>(Surface.class);
     public static final Map<Surface, DeferredItem<BlockItem>> SURFACE_ITEMS = new EnumMap<>(Surface.class);
@@ -186,29 +172,19 @@ public final class ModRegistry {
     }
 
     // Tar fluid
-    public static final DeferredRegister<FluidType> FLUID_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, AvoraRoads.MODID);
-    public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, AvoraRoads.MODID);
-    public static final DeferredHolder<FluidType, FluidType> TAR_TYPE = FLUID_TYPES.register("tar", () -> new FluidType(FluidType.Properties.create()
-            .descriptionId("block.avoraroads.tar").density(3000).viscosity(6000).canSwim(false)
-            .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL).sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> TAR = FLUIDS.register("tar", () -> new BaseFlowingFluid.Source(tarProperties()));
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> FLOWING_TAR = FLUIDS.register("flowing_tar", () -> new BaseFlowingFluid.Flowing(tarProperties()));
-    public static final DeferredBlock<LiquidBlock> TAR_BLOCK = block("tar", p -> new LiquidBlock(TAR.get(), p),
+    public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(BuiltInRegistries.FLUID, AvoraRoads.MODID);
+    public static final DeferredHolder<Fluid, TarFluid.Source> TAR = FLUIDS.register("tar", TarFluid.Source::new);
+    public static final DeferredHolder<Fluid, TarFluid.Flowing> FLOWING_TAR = FLUIDS.register("flowing_tar", TarFluid.Flowing::new);
+    public static final DeferredBlock<LiquidBlock> TAR_BLOCK = block("tar", p -> new TarFluid.TarBlock(TAR.get(), p),
             p -> p.mapColor(MapColor.COLOR_BLACK).replaceable().noCollission().strength(100.0F).pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(SoundType.EMPTY));
     public static final DeferredItem<BucketItem> TAR_BUCKET = item("tar_bucket", p -> new BucketItem(TAR.get(), p),
             p -> p.craftRemainder(Items.BUCKET).stacksTo(1));
 
-    private static BaseFlowingFluid.Properties tarProperties() {
-        return new BaseFlowingFluid.Properties(TAR_TYPE, TAR, FLOWING_TAR).bucket(TAR_BUCKET).block(TAR_BLOCK)
-                .slopeFindDistance(2).levelDecreasePerBlock(2).tickRate(30);
-    }
-
     // Machines
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Surface>> SURFACE = COMPONENTS.registerComponentType("surface",
-            b -> b.persistent(StringRepresentable.fromValues(Surface::values)).networkSynchronized(NeoForgeStreamCodecs.enumCodec(Surface.class)));
+    public static final ItemData<Surface> SURFACE = new ItemData<>("surface", StringRepresentable.fromEnum(Surface::values));
     public static final DeferredItem<Item> ROAD_FRAGMENT = ITEMS.registerSimpleItem("road_fragment");
     public static final Map<MachineKind, DeferredBlock<MachineBlock>> MACHINES = new EnumMap<>(MachineKind.class);
-    public static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(Registries.MENU, AvoraRoads.MODID);
+    public static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(BuiltInRegistries.MENU, AvoraRoads.MODID);
     public static final Map<MachineKind, DeferredHolder<MenuType<?>, MenuType<MachineMenu>>> MENUS = new EnumMap<>(MachineKind.class);
 
     static {
@@ -217,12 +193,12 @@ public final class ModRegistry {
                     p -> p.mapColor(MapColor.METAL).sound(SoundType.METAL).strength(3.5F, 6.0F).requiresCorrectToolForDrops().noOcclusion());
             MACHINES.put(k, b);
             ITEMS.registerSimpleBlockItem(b);
-            MENUS.put(k, MENU_TYPES.register(k.id, () -> IMenuTypeExtension.create((id, inv, buf) -> new MachineMenu(id, inv, k))));
+            MENUS.put(k, MENU_TYPES.register(k.id, () -> new MenuType<>((id, inv) -> new MachineMenu(id, inv, k), FeatureFlags.VANILLA_SET)));
         }
     }
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MachineBlockEntity>> MACHINE_BE = BLOCK_ENTITIES.register("machine",
-            () -> BlockEntityType.Builder.of(MachineBlockEntity::new, MACHINES.values().stream().map(b -> (Block) b.get()).toArray(Block[]::new)).build(null));
+            () -> FabricBlockEntityTypeBuilder.create(MachineBlockEntity::new, MACHINES.values().stream().map(b -> (Block) b.get()).toArray(Block[]::new)).build());
 
     // Traffic
     private static UnaryOperator<BlockBehaviour.Properties> traffic() {
@@ -252,17 +228,17 @@ public final class ModRegistry {
     }
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SignalControllerBlockEntity>> SIGNAL_CONTROLLER_BE = BLOCK_ENTITIES.register(
-            "signal_controller", () -> BlockEntityType.Builder.of(SignalControllerBlockEntity::new, SIGNAL_CONTROLLER.get()).build(null));
+            "signal_controller", () -> FabricBlockEntityTypeBuilder.create(SignalControllerBlockEntity::new, SIGNAL_CONTROLLER.get()).build());
     public static final DeferredHolder<MenuType<?>, MenuType<SignalControllerMenu>> SIGNAL_CONTROLLER_MENU = MENU_TYPES.register("signal_controller",
-            () -> IMenuTypeExtension.create((id, inv, buf) -> new SignalControllerMenu(id)));
+            () -> new MenuType<>((id, inv) -> new SignalControllerMenu(id), FeatureFlags.VANILLA_SET));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PoleSignBlockEntity>> POLE_SIGN_BE = BLOCK_ENTITIES.register("pole_sign",
-            () -> BlockEntityType.Builder.of(PoleSignBlockEntity::new, POLE_SIGNS.get(PoleSignBlock.Kind.SPEED_LIMIT).get(), POLE_SIGNS.get(PoleSignBlock.Kind.ROUTE).get()).build(null));
+            () -> FabricBlockEntityTypeBuilder.create(PoleSignBlockEntity::new, POLE_SIGNS.get(PoleSignBlock.Kind.SPEED_LIMIT).get(), POLE_SIGNS.get(PoleSignBlock.Kind.ROUTE).get()).build());
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DiagonalRoadBlockEntity>> DIAGONAL_BE = BLOCK_ENTITIES.register("diagonal_road",
-            () -> BlockEntityType.Builder.of(DiagonalRoadBlockEntity::new, DIAGONAL_ROAD.get()).build(null));
+            () -> FabricBlockEntityTypeBuilder.create(DiagonalRoadBlockEntity::new, DIAGONAL_ROAD.get()).build());
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MarkingBlockEntity>> MARKING_BE = BLOCK_ENTITIES.register("marking",
-            () -> BlockEntityType.Builder.of(MarkingBlockEntity::new, SURFACES.values().stream().map(b -> (Block) b.get()).toArray(Block[]::new)).build(null));
+            () -> FabricBlockEntityTypeBuilder.create(MarkingBlockEntity::new, SURFACES.values().stream().map(b -> (Block) b.get()).toArray(Block[]::new)).build());
 
     public static final DeferredBlock<RoadSignBlock> ROAD_SIGN = block("road_sign", RoadSignBlock::new, traffic());
     public static final DeferredItem<RoadSignItem> ROAD_SIGN_ITEM = item("road_sign", p -> new RoadSignItem(ROAD_SIGN.get(), p),
@@ -272,22 +248,22 @@ public final class ModRegistry {
     public static final DeferredHolder<MenuType<?>, MenuType<PaintRollerMenu>> PAINT_ROLLER_MENU = MENU_TYPES.register("paint_roller",
             () -> new MenuType<>((id, inv) -> new PaintRollerMenu(id), FeatureFlags.VANILLA_SET));
     public static final DeferredItem<PaintRollerItem> PAINT_ROLLER = item("paint_roller", PaintRollerItem::new,
-            p -> p.durability(512).component(ROLLER_SETTINGS.get(), Marking.RollerSettings.DEFAULT));
+            p -> p.durability(512));
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> SURFACES_TAB = TABS.register("surfaces", () -> CreativeModeTab.builder()
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> SURFACES_TAB = TABS.register("surfaces", () -> FabricItemGroup.builder()
             .title(Component.translatable("itemGroup.avoraroads.surfaces"))
             .icon(() -> SURFACE_ITEMS.get(Surface.ASPHALT).get().getDefaultInstance())
             .displayItems((params, out) -> {
                 SURFACE_ITEMS.values().forEach(i -> out.accept(i.get()));
                 for (DeferredItem<BlockItem> i : SURFACE_ITEMS.values()) {
                     ItemStack layer = new ItemStack(i.get());
-                    layer.set(HEIGHT.get(), 1);
+                    HEIGHT.set(layer, 1);
                     out.accept(layer);
                 }
                 SIDEWALKS.values().forEach(b -> {
                     out.accept(b.get());
                     ItemStack low = new ItemStack(b.get());
-                    low.set(HEIGHT.get(), 2);
+                    HEIGHT.set(low, 2);
                     out.accept(low);
                 });
                 CURBS.values().forEach(b -> out.accept(b.get()));
@@ -295,30 +271,27 @@ public final class ModRegistry {
             })
             .build());
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MARKINGS_TAB = TABS.register("markings", () -> CreativeModeTab.builder()
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MARKINGS_TAB = TABS.register("markings", () -> FabricItemGroup.builder()
             .title(Component.translatable("itemGroup.avoraroads.markings"))
             .icon(() -> PAINT_ROLLER.get().getDefaultInstance())
-            .withTabsBefore(ResourceKey.create(Registries.CREATIVE_MODE_TAB, SURFACES_TAB.getId()))
             .displayItems((params, out) -> {
                 for (Marking.Color c : Marking.Color.values()) {
                     ItemStack roller = new ItemStack(PAINT_ROLLER.get());
-                    roller.set(ROLLER_SETTINGS.get(), new Marking.RollerSettings(Marking.Pattern.CENTER_LINE, c));
+                    ROLLER_SETTINGS.set(roller, new Marking.RollerSettings(Marking.Pattern.CENTER_LINE, c));
                     out.accept(roller);
                 }
             })
             .build());
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> DECO_TAB = TABS.register("deco", () -> CreativeModeTab.builder()
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> DECO_TAB = TABS.register("deco", () -> FabricItemGroup.builder()
             .title(Component.translatable("itemGroup.avoraroads.deco"))
             .icon(() -> new ItemStack(STREET_LAMP.get()))
-            .withTabsBefore(ResourceKey.create(Registries.CREATIVE_MODE_TAB, MARKINGS_TAB.getId()))
             .displayItems((params, out) -> DECO.forEach(b -> out.accept(b.get())))
             .build());
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MACHINES_TAB = TABS.register("machines", () -> CreativeModeTab.builder()
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MACHINES_TAB = TABS.register("machines", () -> FabricItemGroup.builder()
             .title(Component.translatable("itemGroup.avoraroads.machines"))
             .icon(() -> new ItemStack(MACHINES.get(MachineKind.TAR_STILL).get()))
-            .withTabsBefore(ResourceKey.create(Registries.CREATIVE_MODE_TAB, DECO_TAB.getId()))
             .displayItems((params, out) -> {
                 MACHINES.values().forEach(b -> out.accept(b.get()));
                 out.accept(TAR_BUCKET.get());
@@ -328,17 +301,15 @@ public final class ModRegistry {
             })
             .build());
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TRAFFIC_TAB = TABS.register("traffic", () -> CreativeModeTab.builder()
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TRAFFIC_TAB = TABS.register("traffic", () -> FabricItemGroup.builder()
             .title(Component.translatable("itemGroup.avoraroads.traffic"))
             .icon(() -> new ItemStack(TRAFFIC_SIGNAL.get()))
-            .withTabsBefore(ResourceKey.create(Registries.CREATIVE_MODE_TAB, MACHINES_TAB.getId()))
             .displayItems((params, out) -> TRAFFIC.forEach(b -> out.accept(b.get())))
             .build());
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> SIGNS_TAB = TABS.register("signs", () -> CreativeModeTab.builder()
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> SIGNS_TAB = TABS.register("signs", () -> FabricItemGroup.builder()
             .title(Component.translatable("itemGroup.avoraroads.signs"))
             .icon(() -> new ItemStack(ROAD_SIGN.get()))
-            .withTabsBefore(ResourceKey.create(Registries.CREATIVE_MODE_TAB, TRAFFIC_TAB.getId()))
             .displayItems((params, out) -> {
                 for (RoadSign s : RoadSign.values()) {
                     out.accept(RoadSignBlock.stack(s));
@@ -348,14 +319,7 @@ public final class ModRegistry {
 
     private ModRegistry() {}
 
-    static void register(IEventBus bus) {
-        BLOCKS.register(bus);
-        ITEMS.register(bus);
-        COMPONENTS.register(bus);
-        BLOCK_ENTITIES.register(bus);
-        TABS.register(bus);
-        FLUID_TYPES.register(bus);
-        FLUIDS.register(bus);
-        MENU_TYPES.register(bus);
+    static void register() {
+        List.of(FLUIDS, BLOCKS, ITEMS, BLOCK_ENTITIES, MENU_TYPES, TABS).forEach(DeferredRegister::register);
     }
 }

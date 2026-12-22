@@ -1,0 +1,458 @@
+// Copyright (c) 2026 AvoraCore. All Rights Reserved.
+package io.github.avoracore.avoraroads.gametest;
+
+import io.github.avoracore.avoraroads.WideButton;
+import io.github.avoracore.avoraroads.AvoraRoads;
+import io.github.avoracore.avoraroads.ModRegistry;
+import io.github.avoracore.avoraroads.block.DecoBlock;
+import io.github.avoracore.avoraroads.block.RoadPart;
+import io.github.avoracore.avoraroads.block.LayeredBlock;
+import io.github.avoracore.avoraroads.block.RoadSurfaceBlock;
+import io.github.avoracore.avoraroads.block.Surface;
+import io.github.avoracore.avoraroads.block.CurbBlock;
+import io.github.avoracore.avoraroads.block.DiagonalRoadBlock;
+import io.github.avoracore.avoraroads.block.DiagonalRoadBlockEntity;
+import io.github.avoracore.avoraroads.block.SidewalkBlock;
+import io.github.avoracore.avoraroads.machine.MachineBlockEntity;
+import io.github.avoracore.avoraroads.traffic.PoleBlock;
+import io.github.avoracore.avoraroads.traffic.PoleMountedBlock;
+import io.github.avoracore.avoraroads.traffic.PoleSignBlock;
+import io.github.avoracore.avoraroads.traffic.RoadSign;
+import io.github.avoracore.avoraroads.traffic.RoadSignBlock;
+import io.github.avoracore.avoraroads.traffic.RoadSignMenu;
+import io.github.avoracore.avoraroads.traffic.SignalControllerBlockEntity;
+import io.github.avoracore.avoraroads.traffic.TrafficSignalBlock;
+import io.github.avoracore.avoraroads.machine.MachineKind;
+import io.github.avoracore.avoraroads.marking.Marking;
+import net.minecraft.world.level.block.state.BlockState;
+import io.github.avoracore.avoraroads.marking.MarkingBlockEntity;
+import io.github.avoracore.avoraroads.marking.PaintRollerItem;
+import io.github.avoracore.avoraroads.marking.PaintRollerMenu;
+import java.util.List;
+import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+
+public final class SurfaceGameTests implements FabricGameTest {
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void surface_stacking(GameTestHelper helper) {
+        stacking(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void marking_paint_rotate_erase(GameTestHelper helper) {
+        painting(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void sidewalk_connects_and_stacks(GameTestHelper helper) {
+        sidewalk(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void curb_corner_shapes(GameTestHelper helper) {
+        curb(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void diagonal_adopts_neighbours(GameTestHelper helper) {
+        diagonal(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void traffic_poles_signals_signs(GameTestHelper helper) {
+        traffic(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 600)
+    public void tar_still_fills_bucket(GameTestHelper helper) {
+        tarStill(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 600)
+    public void factory_and_compactor(GameTestHelper helper) {
+        factoryCompactor(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void decor_workbench_crafts(GameTestHelper helper) {
+        workbench(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void deco_rail_connects_lamp_lights(GameTestHelper helper) {
+        deco(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void marking_survives_stacking(GameTestHelper helper) {
+        markedStacking(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void road_sign_menu_place_drop(GameTestHelper helper) {
+        roadSigns(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void connecting_line_shapes(GameTestHelper helper) {
+        connecting(helper);
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 40)
+    public void mast_lamp_lights_ground(GameTestHelper helper) {
+        mastLamp(helper);
+    }
+
+    /** Poles join pole parts and solid blocks; a controller drives signals by axis and unlinks them when removed; sign numbers wrap. */
+    private static void connecting(GameTestHelper helper) {
+        // north 1, east 2, south 4, west 8; rotation in clockwise quarter turns
+        assertValueEqual(helper, Marking.Joint.of(0, 1), new Marking.Joint(Marking.Piece.STRAIGHT, 1), "alone: as painted");
+        assertValueEqual(helper, Marking.Joint.of(4, 1), new Marking.Joint(Marking.Piece.STRAIGHT, 0), "one neighbour: straight");
+        assertValueEqual(helper, Marking.Joint.of(10, 0), new Marking.Joint(Marking.Piece.STRAIGHT, 1), "east-west");
+        assertValueEqual(helper, Marking.Joint.of(6, 0), new Marking.Joint(Marking.Piece.CORNER, 1), "east-south corner");
+        assertValueEqual(helper, Marking.Joint.of(9, 0), new Marking.Joint(Marking.Piece.CORNER, 3), "west-north corner");
+        assertValueEqual(helper, Marking.Joint.of(13, 0), new Marking.Joint(Marking.Piece.TEE, 1), "all but east");
+        assertValueEqual(helper, Marking.Joint.of(15, 0).piece(), Marking.Piece.CROSS, "crossing");
+        for (int i = 0; i < 16; i++) {
+            Marking.Joint.of(i, 0); // every combination has a piece
+        }
+        helper.succeed();
+    }
+
+    private static void mastLamp(GameTestHelper helper) {
+        BlockPos lamp = new BlockPos(1, 5, 1);
+        BlockPos under = lamp.east();
+        Block pool = ModRegistry.LIGHT_POOL.get();
+        helper.setBlock(under.below(4), Blocks.STONE);
+        helper.setBlock(lamp, ModRegistry.MAST_LAMP.get().defaultBlockState().setValue(DecoBlock.Directional.FACING, Direction.EAST));
+        helper.assertBlockPresent(pool, under.below(3));
+
+        helper.setBlock(under.below(3), Blocks.STONE); // the ground rises: the light moves up
+        helper.getBlockState(lamp).randomTick(helper.getLevel(), helper.absolutePos(lamp), helper.getLevel().getRandom());
+        helper.assertBlockPresent(pool, under.below(2));
+
+        helper.setBlock(lamp, Blocks.AIR);
+        helper.assertBlockPresent(Blocks.AIR, under.below(2));
+
+        helper.setBlock(under.below(2), pool); // left behind without a lamp
+        helper.getBlockState(under.below(2)).randomTick(helper.getLevel(), helper.absolutePos(under.below(2)), helper.getLevel().getRandom());
+        helper.assertBlockPresent(Blocks.AIR, under.below(2));
+        helper.succeed();
+    }
+
+    private static void traffic(GameTestHelper helper) {
+        BlockPos pole = new BlockPos(2, 2, 2);
+        helper.setBlock(pole, ModRegistry.POLE.get());
+        helper.setBlock(pole.below(), net.minecraft.world.level.block.Blocks.STONE); // neighbour update links it
+        helper.assertBlockProperty(pole, PoleBlock.LINKS.get(Direction.DOWN), PoleBlock.Link.SOLID);
+        helper.setBlock(pole, net.minecraft.world.level.block.Blocks.AIR);
+        BlockState signal = ModRegistry.TRAFFIC_SIGNAL.get().defaultBlockState();
+        helper.setBlock(pole.south(), signal.setValue(PoleMountedBlock.FACING, Direction.SOUTH));
+        helper.setBlock(pole.east(), signal.setValue(PoleMountedBlock.FACING, Direction.EAST));
+        helper.setBlock(pole, ModRegistry.POLE.get()); // unchanged neighbours of a new pole move up to it
+        helper.assertBlockProperty(pole, PoleBlock.LINKS.get(Direction.SOUTH), PoleBlock.Link.NONE);
+        helper.assertBlockProperty(pole.south(), PoleMountedBlock.ON_POLE, true);
+        helper.assertBlockProperty(pole.south(), TrafficSignalBlock.LIGHT, TrafficSignalBlock.Light.UNLINKED);
+
+        BlockPos controller = new BlockPos(0, 1, 0);
+        helper.setBlock(controller, ModRegistry.SIGNAL_CONTROLLER.get());
+        SignalControllerBlockEntity be = ((SignalControllerBlockEntity) helper.getBlockEntity(controller));
+        be.serverTick(); // links both signals, phase 0: main axis (north-south) green
+        assertValueEqual(helper, be.linked().size(), 2, "linked signals");
+        helper.assertBlockProperty(pole.south(), TrafficSignalBlock.LIGHT, TrafficSignalBlock.Light.GO);
+        helper.assertBlockProperty(pole.east(), TrafficSignalBlock.LIGHT, TrafficSignalBlock.Light.STOP);
+
+        be.onButton(0); // main axis east-west: cycle restarts with east-west green
+        be.serverTick();
+        helper.assertBlockProperty(pole.east(), TrafficSignalBlock.LIGHT, TrafficSignalBlock.Light.GO);
+        helper.assertBlockProperty(pole.south(), TrafficSignalBlock.LIGHT, TrafficSignalBlock.Light.STOP);
+
+        be.onButton(1); // on demand: main stays green while nobody waits at the north-south signal
+        for (int i = 0; i < 20 * 15; i++) {
+            be.serverTick();
+        }
+        assertValueEqual(helper, be.phase(), 0, "main axis held without cross traffic");
+        be.onButton(1); // timed again
+        for (int i = 0; i < 20 * 11; i++) {
+            be.serverTick();
+        }
+        assertValueEqual(helper, be.phase(), 1, "timed mode moves to caution after 10 s green");
+
+        helper.setBlock(controller, net.minecraft.world.level.block.Blocks.AIR);
+        helper.assertBlockProperty(pole.south(), TrafficSignalBlock.LIGHT, TrafficSignalBlock.Light.UNLINKED);
+
+        PoleSignBlock.Kind speed = PoleSignBlock.Kind.SPEED_LIMIT;
+        assertValueEqual(helper, speed.next(130, false), 10, "speed wraps up");
+        assertValueEqual(helper, speed.next(10, true), 130, "speed wraps down");
+        assertValueEqual(helper, PoleSignBlock.Kind.ROUTE.next(1, true), 999, "route wraps down");
+        helper.succeed();
+    }
+
+    private static MachineBlockEntity machine(GameTestHelper helper, MachineKind kind, BlockPos pos) {
+        helper.setBlock(pos, ModRegistry.MACHINES.get(kind).get());
+        return ((MachineBlockEntity) helper.getBlockEntity(pos));
+    }
+
+    /** Four coal make 1000 mB tar, which fills the empty bucket. */
+    private static void tarStill(GameTestHelper helper) {
+        MachineBlockEntity still = machine(helper, MachineKind.TAR_STILL, new BlockPos(1, 1, 1));
+        still.setItem(0, new ItemStack(net.minecraft.world.item.Items.COAL, 4));
+        still.setItem(1, new ItemStack(net.minecraft.world.item.Items.BUCKET));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(still.getItem(2).is(ModRegistry.TAR_BUCKET.get()), "no tar bucket yet");
+            assertValueEqual(helper, still.tank(), 0, "tank after filling");
+        });
+    }
+
+    /** A 7 px asphalt layer becomes 7 fragments; the compactor set to 5 px presses 5 of them into a 5 px layer. */
+    private static void factoryCompactor(GameTestHelper helper) {
+        MachineBlockEntity factory = machine(helper, MachineKind.ROAD_FACTORY, new BlockPos(1, 1, 1));
+        MachineBlockEntity compactor = machine(helper, MachineKind.COMPACTOR, new BlockPos(3, 1, 1));
+        factory.setItem(1, MachineBlockEntity.surfaceItem(Surface.ASPHALT, 7));
+        helper.assertTrue(!compactor.canPlaceItem(0, new ItemStack(net.minecraft.world.item.Items.DIRT)), "compactor takes only fragments");
+        for (int i = 0; i < 20; i++) {
+            compactor.onButton(0);
+        }
+        assertValueEqual(helper, compactor.value(), 1, "target clamps at 1");
+        for (int i = 0; i < 4; i++) {
+            compactor.onButton(1);
+        }
+        assertValueEqual(helper, compactor.value(), 5, "target height");
+        helper.succeedWhen(() -> {
+            // Hand the factory's 7 fragments over once they exist.
+            if (factory.getItem(2).getCount() == 7 && compactor.getItem(0).isEmpty() && compactor.getItem(1).isEmpty()) {
+                compactor.setItem(0, factory.removeItemNoUpdate(2));
+            }
+            ItemStack out = compactor.getItem(1);
+            helper.assertTrue(out.is(ModRegistry.SURFACE_ITEMS.get(Surface.ASPHALT).get()), "no compacted layer yet");
+            assertValueEqual(helper, ModRegistry.HEIGHT.get(out), 5, "layer height");
+            assertValueEqual(helper, compactor.getItem(0).getCount(), 2, "fragments left");
+        });
+    }
+
+    /** Selecting the second decoration and pressing craft turns one iron ingot into two delineator posts. */
+    private static void workbench(GameTestHelper helper) {
+        MachineBlockEntity bench = machine(helper, MachineKind.DECOR_WORKBENCH, new BlockPos(1, 1, 1));
+        bench.setItem(0, new ItemStack(net.minecraft.world.item.Items.IRON_INGOT, 2));
+        bench.onButton(1);
+        bench.onButton(2);
+        helper.assertTrue(bench.getItem(1).is(ModRegistry.DELINEATOR.get().asItem()), "crafted item");
+        assertValueEqual(helper, bench.getItem(1).getCount(), MachineBlockEntity.WORKBENCH_YIELD, "crafted count");
+        bench.onButton(0);
+        bench.onButton(0);
+        assertValueEqual(helper, bench.value(), 4, "selection wraps to the last entry");
+        assertValueEqual(helper, bench.getItem(0).getCount(), 1, "iron left");
+        helper.succeed();
+    }
+
+    /** Neighbouring sidewalks connect; the open sides stay unconnected; stacking works like surfaces. */
+    private static void sidewalk(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer();
+        // Away from the mock player, who stands at the test origin and would block placement.
+        BlockPos a = new BlockPos(3, 1, 3);
+        BlockPos b = a.east();
+        ItemStack walk = new ItemStack(ModRegistry.SIDEWALKS.get(SidewalkBlock.Type.CONCRETE).get());
+        ModRegistry.HEIGHT.set(walk, 3);
+        helper.setBlock(a.below(), net.minecraft.world.level.block.Blocks.STONE);
+        helper.setBlock(b.below(), net.minecraft.world.level.block.Blocks.STONE);
+        placeOnTop(helper, player, walk.copy(), a.below());
+        placeOnTop(helper, player, walk.copy(), b.below());
+        helper.assertBlockProperty(a, LayeredBlock.HEIGHT, 3);
+        helper.assertBlockProperty(a, SidewalkBlock.SIDES.get(Direction.EAST), true);
+        helper.assertBlockProperty(a, SidewalkBlock.SIDES.get(Direction.NORTH), false);
+        helper.assertBlockProperty(b, SidewalkBlock.SIDES.get(Direction.WEST), true);
+        placeOnTop(helper, player, walk.copy(), a);
+        helper.assertBlockProperty(a, LayeredBlock.HEIGHT, 6);
+        helper.succeed();
+    }
+
+    /** A curb facing north with a west-facing curb behind it becomes an outer-left corner. */
+    private static void curb(GameTestHelper helper) {
+        BlockState curb = ModRegistry.CURBS.get(CurbBlock.Type.CONCRETE).get().defaultBlockState();
+        BlockPos p = new BlockPos(1, 1, 1);
+        helper.setBlock(p, curb.setValue(CurbBlock.FACING, Direction.NORTH));
+        helper.assertBlockProperty(p, CurbBlock.SHAPE, CurbBlock.Shape.STRAIGHT);
+        helper.setBlock(p.south(), curb.setValue(CurbBlock.FACING, Direction.WEST));
+        helper.assertBlockProperty(p, CurbBlock.SHAPE, CurbBlock.Shape.OUTER_LEFT);
+        helper.setBlock(p.south(), net.minecraft.world.level.block.Blocks.AIR);
+        helper.setBlock(p.north(), curb.setValue(CurbBlock.FACING, Direction.EAST));
+        helper.assertBlockProperty(p, CurbBlock.SHAPE, CurbBlock.Shape.INNER_RIGHT);
+        helper.succeed();
+    }
+
+    /** Placed facing north, the diagonal road copies its west and east neighbours. */
+    private static void diagonal(GameTestHelper helper) {
+        BlockPos p = new BlockPos(1, 1, 1);
+        helper.setBlock(p.west(), ModRegistry.SURFACES.get(Surface.CONCRETE_SLAB).get().defaultBlockState().setValue(LayeredBlock.HEIGHT, 5));
+        helper.setBlock(p.east(), ModRegistry.SURFACES.get(Surface.ASPHALT).get().defaultBlockState().setValue(LayeredBlock.HEIGHT, 9));
+        helper.setBlock(p, ModRegistry.DIAGONAL_ROAD.get().defaultBlockState().setValue(DiagonalRoadBlock.FACING, Direction.NORTH));
+        DiagonalRoadBlock.adopt(helper.getLevel(), helper.absolutePos(p));
+        DiagonalRoadBlockEntity be = ((DiagonalRoadBlockEntity) helper.getBlockEntity(p));
+        assertValueEqual(helper, be.left(), DiagonalRoadBlockEntity.Half.of(Surface.CONCRETE_SLAB, 5), "left half");
+        assertValueEqual(helper, be.right(), DiagonalRoadBlockEntity.Half.of(Surface.ASPHALT, 9), "right half");
+        helper.assertBlockProperty(p, LayeredBlock.HEIGHT, 9);
+
+        // Vanilla ground counts too; glass and torches do not, that side copies the other one.
+        helper.setBlock(p.west(), Blocks.GRASS_BLOCK);
+        helper.setBlock(p.east(), Blocks.SMOOTH_STONE_SLAB);
+        DiagonalRoadBlock.adopt(helper.getLevel(), helper.absolutePos(p));
+        assertValueEqual(helper, be.left(), new DiagonalRoadBlockEntity.Half(Blocks.GRASS_BLOCK.defaultBlockState(), 16), "grass half");
+        assertValueEqual(helper, be.right(), new DiagonalRoadBlockEntity.Half(Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), 8), "slab half");
+        helper.setBlock(p.east(), Blocks.GLASS);
+        DiagonalRoadBlock.adopt(helper.getLevel(), helper.absolutePos(p));
+        assertValueEqual(helper, be.right(), be.left(), "glass copies the other side");
+        helper.succeed();
+    }
+
+    /** Guard rails join each other (fence tag) and the street lamp emits full light. */
+    private static void deco(GameTestHelper helper) {
+        BlockPos drain = new BlockPos(5, 3, 5);
+        helper.setBlock(drain, ModRegistry.PARTS.get(RoadPart.STORM_DRAIN).get());
+        for (int height : new int[] {16, 6}) { // sits on a full road, sinks onto a thin one
+            helper.setBlock(drain.below(), ModRegistry.SURFACES.get(Surface.ASPHALT).get().defaultBlockState().setValue(LayeredBlock.HEIGHT, height));
+            assertValueEqual(helper, helper.getBlockState(drain).getShape(helper.getLevel(), helper.absolutePos(drain)).min(Direction.Axis.Y),
+                    height / 16.0 - 1, "drain on a road of height " + height);
+        }
+        BlockPos a = new BlockPos(1, 1, 1);
+        helper.setBlock(a, ModRegistry.GUARD_RAIL.get());
+        helper.setBlock(a.east(), ModRegistry.GUARD_RAIL.get());
+        helper.assertBlockProperty(a, net.minecraft.world.level.block.FenceBlock.EAST, true);
+        helper.assertBlockProperty(a.east(), net.minecraft.world.level.block.FenceBlock.WEST, true);
+        BlockPos lamp = new BlockPos(3, 1, 3);
+        helper.setBlock(lamp, ModRegistry.STREET_LAMP.get());
+        assertValueEqual(helper, helper.getBlockState(lamp).getLightEmission(), 15, "lamp light");
+        helper.succeed();
+    }
+
+    private static void roadSigns(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer();
+        ItemStack stack = new ItemStack(ModRegistry.ROAD_SIGN.get());
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        RoadSignMenu menu = new RoadSignMenu(0, player, InteractionHand.MAIN_HAND);
+        assertValueEqual(helper, menu.sign(), RoadSign.Z206, "default sign");
+        WideButton.click(RoadSign.Z274_30.ordinal(), i -> menu.clickMenuButton(player, i));
+        WideButton.click(RoadSign.values().length, i -> helper.assertFalse(menu.clickMenuButton(player, i), "unknown button must be refused"));
+        helper.assertFalse(menu.clickMenuButton(player, -1), "unknown button must be refused");
+        assertValueEqual(helper, menu.sign(), RoadSign.Z274_30, "picked sign");
+
+        BlockPos p = new BlockPos(0, 1, 0);
+        helper.setBlock(p, Blocks.STONE);
+        placeOnTop(helper, player, stack, p);
+        helper.assertBlockProperty(p.above(), RoadSignBlock.SIGN, RoadSign.Z274_30);
+        BlockPos placed = helper.absolutePos(p.above());
+        ItemStack clone = ModRegistry.ROAD_SIGN.get().getCloneItemStack(helper.getLevel(), placed, helper.getBlockState(p.above()));
+        assertValueEqual(helper, RoadSignBlock.selected(clone), RoadSign.Z274_30, "picked block");
+        for (ItemStack drop : Block.getDrops(helper.getBlockState(p.above()), helper.getLevel(), placed, null)) {
+            assertValueEqual(helper, RoadSignBlock.selected(drop), RoadSign.Z274_30, "dropped sign");
+        }
+        // A broken line would drop the whole function when the data pack loads.
+        for (String stand : List.of("teststand", "teststand_parts")) {
+            helper.assertTrue(helper.getLevel().getServer().getFunctions().get(new ResourceLocation(AvoraRoads.MODID, stand)).isPresent(),
+                    stand + " function must load");
+        }
+        helper.succeed();
+    }
+
+    private static void painting(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer();
+        BlockPos p = new BlockPos(0, 1, 0);
+        helper.setBlock(p, ModRegistry.SURFACES.get(Surface.ASPHALT).get().defaultBlockState().setValue(LayeredBlock.HEIGHT, 8));
+        ItemStack roller = new ItemStack(ModRegistry.PAINT_ROLLER.get());
+        ModRegistry.ROLLER_SETTINGS.set(roller, new Marking.RollerSettings(Marking.Pattern.ARROW_LEFT, Marking.Color.YELLOW));
+
+        placeOnTop(helper, player, roller, p);
+        helper.assertBlockProperty(p, RoadSurfaceBlock.MARKED, true);
+        Marking first = ((MarkingBlockEntity) helper.getBlockEntity(p)).getMarking();
+        assertValueEqual(helper, first.pattern(), Marking.Pattern.ARROW_LEFT, "pattern");
+        assertValueEqual(helper, first.color(), Marking.Color.YELLOW, "color");
+
+        // The menu changes the held roller and refuses ids outside its buttons.
+        player.setItemInHand(InteractionHand.MAIN_HAND, roller);
+        PaintRollerMenu menu = new PaintRollerMenu(0, player, InteractionHand.MAIN_HAND);
+        WideButton.click(PaintRollerMenu.button(Marking.Pattern.TEXT_100), i -> menu.clickMenuButton(player, i));
+        WideButton.click(PaintRollerMenu.button(Marking.Color.RED), i -> menu.clickMenuButton(player, i));
+        assertValueEqual(helper, PaintRollerItem.settings(roller), new Marking.RollerSettings(Marking.Pattern.TEXT_100, Marking.Color.RED), "picked settings");
+        int buttons = Marking.Pattern.values().length + Marking.Color.values().length;
+        WideButton.click(buttons, i -> helper.assertFalse(menu.clickMenuButton(player, i), "unknown button must be refused"));
+        helper.assertFalse(menu.clickMenuButton(player, -1), "unknown button must be refused");
+        ModRegistry.ROLLER_SETTINGS.set(roller, new Marking.RollerSettings(Marking.Pattern.ARROW_LEFT, Marking.Color.YELLOW));
+
+        // Same pattern again: a quarter turn.
+        placeOnTop(helper, player, roller, p);
+        assertValueEqual(helper, ((MarkingBlockEntity) helper.getBlockEntity(p)).getMarking().rotation(), (first.rotation() + 1) & 3, "rotation");
+
+        // Sneak: erase, block entity gone.
+        player.setShiftKeyDown(true);
+        placeOnTop(helper, player, roller, p);
+        helper.assertBlockProperty(p, RoadSurfaceBlock.MARKED, false);
+        helper.assertTrue(helper.getLevel().getBlockEntity(helper.absolutePos(p)) == null, "block entity must be removed");
+        helper.succeed();
+    }
+
+    private static void markedStacking(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer();
+        BlockPos p = new BlockPos(0, 1, 0);
+        helper.setBlock(p, ModRegistry.SURFACES.get(Surface.ASPHALT).get().defaultBlockState().setValue(LayeredBlock.HEIGHT, 8));
+        RoadSurfaceBlock.paint(helper.getLevel(), helper.absolutePos(p), Marking.Pattern.ZEBRA, Marking.Color.WHITE, 0);
+        placeOnTop(helper, player, surfaceStack(Surface.ASPHALT, 4), p);
+        helper.assertBlockProperty(p, LayeredBlock.HEIGHT, 12);
+        helper.assertBlockProperty(p, RoadSurfaceBlock.MARKED, true);
+        assertValueEqual(helper, ((MarkingBlockEntity) helper.getBlockEntity(p)).getMarking().pattern(), Marking.Pattern.ZEBRA, "pattern");
+        helper.succeed();
+    }
+
+    private static void stacking(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer();
+        Block asphalt = ModRegistry.SURFACES.get(Surface.ASPHALT).get();
+        BlockPos p = new BlockPos(0, 1, 0);
+        BlockPos q = new BlockPos(2, 1, 0);
+
+        // 4 + 5 = 9: same surface merges into one block.
+        helper.setBlock(p, asphalt.defaultBlockState().setValue(LayeredBlock.HEIGHT, 4));
+        placeOnTop(helper, player, surfaceStack(Surface.ASPHALT, 5), p);
+        helper.assertBlockProperty(p, LayeredBlock.HEIGHT, 9);
+
+        // 9 + 10 > 16: no merge, the layer goes into the block above.
+        placeOnTop(helper, player, surfaceStack(Surface.ASPHALT, 10), p);
+        helper.assertBlockProperty(p, LayeredBlock.HEIGHT, 9);
+        helper.assertBlockProperty(p.above(), LayeredBlock.HEIGHT, 10);
+
+        // A different surface never merges.
+        helper.setBlock(q, asphalt.defaultBlockState().setValue(LayeredBlock.HEIGHT, 4));
+        placeOnTop(helper, player, surfaceStack(Surface.CONCRETE_SLAB, 2), q);
+        helper.assertBlockProperty(q, LayeredBlock.HEIGHT, 4);
+        helper.assertBlockPresent(ModRegistry.SURFACES.get(Surface.CONCRETE_SLAB).get(), q.above());
+        helper.succeed();
+    }
+
+    private static ItemStack surfaceStack(Surface surface, int height) {
+        ItemStack stack = new ItemStack(ModRegistry.SURFACE_ITEMS.get(surface).get());
+        ModRegistry.HEIGHT.set(stack, height);
+        return stack;
+    }
+
+    /** Right-clicks the top face of {@code pos} with {@code stack}. */
+    private static void placeOnTop(GameTestHelper helper, Player player, ItemStack stack, BlockPos pos) {
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        helper.placeAt(player, stack, pos.below(), Direction.UP);
+    }
+
+    private static ResourceLocation id(String path) {
+        return new ResourceLocation(AvoraRoads.MODID, path);
+    }
+
+    private static <T> void assertValueEqual(GameTestHelper helper, T actual, T expected, String what) {
+        if (!actual.equals(expected)) {
+            helper.fail(what + ": expected " + expected + ", was " + actual);
+        }
+    }
+}

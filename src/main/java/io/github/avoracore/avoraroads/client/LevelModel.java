@@ -1,8 +1,10 @@
 // Copyright (c) 2026 AvoraCore. All Rights Reserved.
 package io.github.avoracore.avoraroads.client;
 
+import net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView;
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.Predicate;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
@@ -19,6 +21,9 @@ abstract class LevelModel implements BlockStateModel {
     /** Draws the plain model below. */
     interface Base {
         void emit(Predicate<@Nullable Direction> cull);
+
+        /** All quads, changed one by one. */
+        void changed(Consumer<MutableQuadView> change);
     }
 
     protected final BlockStateModel base;
@@ -42,7 +47,22 @@ abstract class LevelModel implements BlockStateModel {
 
     @Override
     public void emitQuads(QuadEmitter out, BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, Predicate<@Nullable Direction> cull) {
-        emit(out, level, pos, state, c -> base.emitQuads(out, level, pos, state, random, c), cull);
+        emit(out, level, pos, state, new Base() {
+            @Override
+            public void emit(Predicate<@Nullable Direction> c) {
+                base.emitQuads(out, level, pos, state, random, c);
+            }
+
+            @Override
+            public void changed(Consumer<MutableQuadView> change) {
+                out.pushTransform(q -> {
+                    change.accept(q);
+                    return true;
+                });
+                emit(d -> false);
+                out.popTransform();
+            }
+        }, cull);
     }
 
     @Override

@@ -40,12 +40,7 @@ class GroundedModel extends LevelModel {
             base.emit(cull);
             return;
         }
-        out.pushTransform(q -> {
-            adapt(q, ground);
-            return true;
-        });
-        base.emit(d -> false); // lowered faces no longer touch the neighbour, so none is culled
-        out.popTransform();
+        base.changed(q -> adapt(q, ground)); // lowered faces no longer touch the neighbour, so none is culled
     }
 
     private void adapt(MutableQuadView q, Ground ground) {

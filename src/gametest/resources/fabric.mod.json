@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "avoraroads_gametest",
+  "version": "1.0.0",
+  "name": "AvoraRoads Game Tests",
+  "license": "All Rights Reserved",
+  "entrypoints": {
+    "fabric-gametest": ["io.github.avoracore.avoraroads.gametest.SurfaceGameTests"]
+  },
+  "depends": {
+    "avoraroads": "*"
+  }
+}

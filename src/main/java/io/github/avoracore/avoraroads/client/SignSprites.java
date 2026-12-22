@@ -4,29 +4,27 @@ package io.github.avoracore.avoraroads.client;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.serialization.MapCodec;
 import io.github.avoracore.avoraroads.AvoraRoads;
-import java.util.List;
-import java.util.Optional;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.atlas.SpriteSource;
-import net.minecraft.client.resources.metadata.animation.AnimationMetadataSection;
+import net.minecraft.client.renderer.texture.atlas.SpriteSourceType;
 import net.minecraft.client.resources.metadata.animation.FrameSize;
-import net.minecraft.client.resources.metadata.texture.TextureMetadataSection;
 import net.minecraft.resources.FileToIdConverter;
-import net.minecraft.resources.Identifier;
-import net.minecraft.server.packs.metadata.MetadataSectionType;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceMetadata;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.util.ARGB;
+import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 
 /** Loads the sign textures with sharpened mipmaps, so signs stay readable from far away. */
 public record SignSprites() implements SpriteSource {
     public static final MapCodec<SignSprites> MAP_CODEC = MapCodec.unit(new SignSprites());
+    static final SpriteSourceType TYPE = new SpriteSourceType(MAP_CODEC);
     private static final FileToIdConverter FILES = new FileToIdConverter("textures/block", ".png");
 
     @Override
     public void run(ResourceManager resources, Output output) {
         FILES.listMatchingResources(resources).forEach((file, resource) -> {
-            Identifier id = FILES.fileToId(file).withPrefix("block/");
+            ResourceLocation id = FILES.fileToId(file).withPrefix("block/");
             if (id.getNamespace().equals(AvoraRoads.MODID) && (id.getPath().startsWith("block/sign/") || id.getPath().startsWith("block/sign_"))) {
                 output.add(id, loader -> loader.loadSprite(id, resource, Contents::new));
             }
@@ -34,17 +32,16 @@ public record SignSprites() implements SpriteSource {
     }
 
     @Override
-    public MapCodec<SignSprites> codec() {
-        return MAP_CODEC;
+    public SpriteSourceType type() {
+        return TYPE;
     }
 
     private static class Contents extends SpriteContents {
         /** How much of the difference to the neighbours is added on top. */
         private static final float SHARPEN = 0.9F;
 
-        Contents(Identifier id, FrameSize size, NativeImage image, Optional<AnimationMetadataSection> animation,
-                List<MetadataSectionType.WithValue<?>> additional, Optional<TextureMetadataSection> texture) {
-            super(id, size, image, animation, additional, texture);
+        Contents(ResourceLocation id, FrameSize size, NativeImage image, ResourceMetadata metadata) {
+            super(id, size, image, metadata);
         }
 
         @Override
@@ -63,10 +60,10 @@ public record SignSprites() implements SpriteSource {
         private static float[][] read(NativeImage image) {
             float[][] rgb = new float[3][image.getWidth() * image.getHeight()];
             for (int i = 0; i < rgb[0].length; i++) {
-                int argb = image.getPixel(i % image.getWidth(), i / image.getWidth());
-                rgb[0][i] = ARGB.red(argb);
-                rgb[1][i] = ARGB.green(argb);
-                rgb[2][i] = ARGB.blue(argb);
+                int argb = image.getPixelRGBA(i % image.getWidth(), i / image.getWidth());
+                rgb[0][i] = FastColor.ABGR32.red(argb);
+                rgb[1][i] = FastColor.ABGR32.green(argb);
+                rgb[2][i] = FastColor.ABGR32.blue(argb);
             }
             return rgb;
         }
@@ -96,7 +93,7 @@ public record SignSprites() implements SpriteSource {
                             + p[Math.max(y - 1, 0) * w + x] + p[Math.min(y + 1, h - 1) * w + x]) / 4;
                     out[c] = Mth.clamp(Math.round(p[i] + SHARPEN * (p[i] - around)), 0, 255);
                 }
-                image.setPixel(x, y, ARGB.color(ARGB.alpha(image.getPixel(x, y)), out[0], out[1], out[2]));
+                image.setPixelRGBA(x, y, FastColor.ABGR32.color(FastColor.ABGR32.alpha(image.getPixelRGBA(x, y)), out[2], out[1], out[0]));
             }
         }
     }

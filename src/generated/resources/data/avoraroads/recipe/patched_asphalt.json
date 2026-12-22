@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "M": "avoraroads:dark_asphalt",
-    "X": "avoraroads:asphalt"
+    "M": {
+      "item": "avoraroads:dark_asphalt"
+    },
+    "X": {
+      "item": "avoraroads:asphalt"
+    }
   },
   "pattern": [
     "XXX",

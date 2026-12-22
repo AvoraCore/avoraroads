@@ -1,11 +1,7 @@
 {
   "variants": {
     "": {
-      "type": "avoraroads:grounded",
-      "base": {
-        "model": "avoraroads:block/custom/cast_iron_bollard"
-      },
-      "collar": false
+      "model": "avoraroads:block/custom/cast_iron_bollard"
     }
   }
 }

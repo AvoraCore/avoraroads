@@ -1,9 +1,15 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "D": "minecraft:white_dye",
-    "I": "minecraft:iron_ingot",
-    "N": "minecraft:iron_nugget"
+    "D": {
+      "item": "minecraft:white_dye"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    }
   },
   "pattern": [
     "D",

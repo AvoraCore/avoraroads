@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "M": "minecraft:bone_meal",
-    "X": "avoraroads:asphalt"
+    "M": {
+      "item": "minecraft:bone_meal"
+    },
+    "X": {
+      "item": "avoraroads:asphalt"
+    }
   },
   "pattern": [
     "XXX",

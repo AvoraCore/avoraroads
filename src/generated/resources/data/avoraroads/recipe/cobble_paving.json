@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "M": "minecraft:gravel",
-    "X": "minecraft:cobblestone"
+    "M": {
+      "item": "minecraft:gravel"
+    },
+    "X": {
+      "item": "minecraft:cobblestone"
+    }
   },
   "pattern": [
     "XXX",

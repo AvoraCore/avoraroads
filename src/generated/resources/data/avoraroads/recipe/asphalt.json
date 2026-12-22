@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "M": "#minecraft:coals",
-    "X": "minecraft:gravel"
+    "M": {
+      "tag": "minecraft:coals"
+    },
+    "X": {
+      "item": "minecraft:gravel"
+    }
   },
   "pattern": [
     "XXX",

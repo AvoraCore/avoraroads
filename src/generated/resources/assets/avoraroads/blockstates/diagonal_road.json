@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "type": "avoraroads:diagonal_road"
+      "model": "avoraroads:block/diagonal_road"
     }
   }
 }

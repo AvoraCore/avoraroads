@@ -1,6 +1,6 @@
 # Copyright (c) 2026 AvoraCore. All Rights Reserved.
 # Road parts, connecting lines and mast lamps. Clears the area north of the player: 31 wide, 27 long.
-fill ~-15 ~0 ~-27 ~15 ~6 ~-1 air strict
+fill ~-15 ~0 ~-27 ~15 ~6 ~-1 air
 fill ~-15 ~-1 ~-27 ~15 ~-1 ~-1 avoraroads:asphalt
 fill ~-14 ~-1 ~-8 ~-10 ~-1 ~-8 avoraroads:asphalt[marked=true]{marking:{pattern:"connecting_line",color:"white",rotation:0}}
 fill ~-14 ~-1 ~-6 ~-10 ~-1 ~-6 avoraroads:asphalt[marked=true]{marking:{pattern:"connecting_line",color:"white",rotation:0}}

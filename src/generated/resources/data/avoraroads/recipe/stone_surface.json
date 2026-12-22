@@ -2,7 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "X": "minecraft:stone"
+    "X": {
+      "item": "minecraft:stone"
+    }
   },
   "pattern": [
     "XX"

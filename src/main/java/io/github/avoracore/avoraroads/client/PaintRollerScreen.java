@@ -14,11 +14,10 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** One tab per category, a pattern grid with previews in the chosen colour, colour buttons below. */
 public class PaintRollerScreen extends AbstractContainerScreen<PaintRollerMenu> {
@@ -80,8 +79,8 @@ public class PaintRollerScreen extends AbstractContainerScreen<PaintRollerMenu> 
         patterns.forEach(s -> s.visible = s.pattern.category == shown);
     }
 
-    private static Identifier texture(Marking.Pattern pattern) {
-        return Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "textures/block/marking/" + pattern.id + "_white.png");
+    private static ResourceLocation texture(Marking.Pattern pattern) {
+        return ResourceLocation.fromNamespaceAndPath(AvoraRoads.MODID, "textures/block/marking/" + pattern.id + "_white.png");
     }
 
     @Override
@@ -121,12 +120,15 @@ public class PaintRollerScreen extends AbstractContainerScreen<PaintRollerMenu> 
         }
 
         @Override
-        protected void renderContents(GuiGraphics graphics, int mouseX, int mouseY, float a) {
+        protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float a) {
             int x = getX();
             int y = getY();
             graphics.fill(x, y, x + width, y + height, selected.getAsBoolean() ? SELECTED : isHoveredOrFocused() ? HOVERED : ASPHALT);
             graphics.fill(x + 2, y + 2, x + width - 2, y + height - 2, ASPHALT);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, texture(pattern), x + 2, y + 2, 0, 0, width - 4, height - 4, 1, 1, 1, 1, color.get().argb);
+            int c = color.get().argb;
+            graphics.setColor((c >> 16 & 0xFF) / 255F, (c >> 8 & 0xFF) / 255F, (c & 0xFF) / 255F, 1);
+            graphics.blit(texture(pattern), x + 2, y + 2, width - 4, height - 4, 0, 0, 1, 1, 1, 1);
+            graphics.setColor(1, 1, 1, 1);
         }
     }
 }

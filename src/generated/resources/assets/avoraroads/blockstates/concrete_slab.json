@@ -4,161 +4,97 @@
       "model": "avoraroads:block/concrete_slab_h1"
     },
     "height=1,marked=true": {
-      "type": "avoraroads:marked_surface",
-      "base": {
-        "model": "avoraroads:block/concrete_slab_h1"
-      },
-      "height": 1
+      "model": "avoraroads:block/concrete_slab_h1"
     },
     "height=10,marked=false": {
       "model": "avoraroads:block/concrete_slab_h10"
     },
     "height=10,marked=true": {
-      "type": "avoraroads:marked_surface",
-      "base": {
-        "model": "avoraroads:block/concrete_slab_h10"
-      },
-      "height": 10
+      "model": "avoraroads:block/concrete_slab_h10"
     },
     "height=11,marked=false": {
       "model": "avoraroads:block/concrete_slab_h11"
     },
     "height=11,marked=true": {
-      "type": "avoraroads:marked_surface",
-      "base": {
-        "model": "avoraroads:block/concrete_slab_h11"
-      },
-      "height": 11
+      "model": "avoraroads:block/concrete_slab_h11"
     },
     "height=12,marked=false": {
       "model": "avoraroads:block/concrete_slab_h12"
     },
     "height=12,marked=true": {
-      "type": "avoraroads:marked_surface",
-      "base": {
-        "model": "avoraroads:block/concrete_slab_h12"
-      },
-      "height": 12
+      "model": "avoraroads:block/concrete_slab_h12"
     },
     "height=13,marked=false": {
       "model": "avoraroads:block/concrete_slab_h13"
     },
     "height=13,marked=true": {
-      "type": "avoraroads:marked_surface",
-      "base": {
-        "model": "avoraroads:block/concrete_slab_h13"
-      },
-      "height": 13
+      "model": "avoraroads:block/concrete_slab_h13"
     },
     "height=14,marked=false": {
       "model": "avoraroads:block/concrete_slab_h14"
     },
     "height=14,marked=true": {
-      "type": "avoraroads:marked_surface",
-      "base": {
-        "model": "avoraroads:block/concrete_slab_h14"
-      },
-      "height": 14
+      "model": "avoraroads:block/concrete_slab_h14"
     },
     "height=15,marked=false": {
       "model": "avoraroads:block/concrete_slab_h15"
     },
     "height=15,marked=true": {
-      "type": "avoraroads:marked_surface",
-      "base": {
-        "model": "avoraroads:block/concrete_slab_h15"
-      },
-      "height": 15
+      "model": "avoraroads:block/concrete_slab_h15"
     },
     "height=16,marked=false": {
       "model": "avoraroads:block/concrete_slab_h16"
     },
     "height=16,marked=true": {
-      "type": "avoraroads:marked_surface",
-      "base": {
-        "model": "avoraroads:block/concrete_slab_h16"
-      },
-      "height": 16
+      "model": "avoraroads:block/concrete_slab_h16"
     },
     "height=2,marked=false": {
       "model": "avoraroads:block/concrete_slab_h2"
     },
     "height=2,marked=true": {
-      "type": "avoraroads:marked_surface",
-      "base": {
-        "model": "avoraroads:block/concrete_slab_h2"
-      },
-      "height": 2
+      "model": "avoraroads:block/concrete_slab_h2"
     },
     "height=3,marked=false": {
       "model": "avoraroads:block/concrete_slab_h3"
     },
     "height=3,marked=true": {
-      "type": "avoraroads:marked_surface",
-      "base": {
-        "model": "avoraroads:block/concrete_slab_h3"
-      },
-      "height": 3
+      "model": "avoraroads:block/concrete_slab_h3"
     },
     "height=4,marked=false": {
       "model": "avoraroads:block/concrete_slab_h4"
     },
     "height=4,marked=true": {
-      "type": "avoraroads:marked_surface",
-      "base": {
-        "model": "avoraroads:block/concrete_slab_h4"
-      },
-      "height": 4
+      "model": "avoraroads:block/concrete_slab_h4"
     },
     "height=5,marked=false": {
       "model": "avoraroads:block/concrete_slab_h5"
     },
     "height=5,marked=true": {
-      "type": "avoraroads:marked_surface",
-      "base": {
-        "model": "avoraroads:block/concrete_slab_h5"
-      },
-      "height": 5
+      "model": "avoraroads:block/concrete_slab_h5"
     },
     "height=6,marked=false": {
       "model": "avoraroads:block/concrete_slab_h6"
     },
     "height=6,marked=true": {
-      "type": "avoraroads:marked_surface",
-      "base": {
-        "model": "avoraroads:block/concrete_slab_h6"
-      },
-      "height": 6
+      "model": "avoraroads:block/concrete_slab_h6"
     },
     "height=7,marked=false": {
       "model": "avoraroads:block/concrete_slab_h7"
     },
     "height=7,marked=true": {
-      "type": "avoraroads:marked_surface",
-      "base": {
-        "model": "avoraroads:block/concrete_slab_h7"
-      },
-      "height": 7
+      "model": "avoraroads:block/concrete_slab_h7"
     },
     "height=8,marked=false": {
       "model": "avoraroads:block/concrete_slab_h8"
     },
     "height=8,marked=true": {
-      "type": "avoraroads:marked_surface",
-      "base": {
-        "model": "avoraroads:block/concrete_slab_h8"
-      },
-      "height": 8
+      "model": "avoraroads:block/concrete_slab_h8"
     },
     "height=9,marked=false": {
       "model": "avoraroads:block/concrete_slab_h9"
     },
     "height=9,marked=true": {
-      "type": "avoraroads:marked_surface",
-      "base": {
-        "model": "avoraroads:block/concrete_slab_h9"
-      },
-      "height": 9
+      "model": "avoraroads:block/concrete_slab_h9"
     }
   }
 }

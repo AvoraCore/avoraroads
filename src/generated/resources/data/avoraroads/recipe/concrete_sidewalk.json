@@ -2,7 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "X": "avoraroads:concrete_slab"
+    "X": {
+      "item": "avoraroads:concrete_slab"
+    }
   },
   "pattern": [
     "XX"

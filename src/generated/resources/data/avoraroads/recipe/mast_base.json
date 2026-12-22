@@ -1,8 +1,12 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "P": "avoraroads:lamp_post",
-    "S": "minecraft:smooth_stone"
+    "P": {
+      "item": "avoraroads:lamp_post"
+    },
+    "S": {
+      "item": "minecraft:smooth_stone"
+    }
   },
   "pattern": [
     "P",

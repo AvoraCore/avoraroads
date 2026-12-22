@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "M": "minecraft:sand",
-    "X": "minecraft:bricks"
+    "M": {
+      "item": "minecraft:sand"
+    },
+    "X": {
+      "item": "minecraft:bricks"
+    }
   },
   "pattern": [
     "XXX",

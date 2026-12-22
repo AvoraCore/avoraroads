@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:compactor"
+        "recipe": "avoraroads:compactor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

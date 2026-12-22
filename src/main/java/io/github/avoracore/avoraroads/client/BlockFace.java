@@ -31,8 +31,7 @@ record BlockFace(BakedQuad.MaterialInfo material, int tint) {
                     if (q.direction() == side && m.layer() != ChunkSectionLayer.TRANSLUCENT && faces.stream().noneMatch(f -> f.sprite() == m.sprite())) {
                         BlockTintSource tint = m.tintIndex() < 0 ? null : Minecraft.getInstance().getBlockColors().getTintSource(state, m.tintIndex());
                         // The colour is baked in, so the quad itself is untinted and lit like its new owner.
-                        faces.add(new BlockFace(new BakedQuad.MaterialInfo(m.sprite(), m.layer(), m.itemRenderType(), m.itemGlintRenderType(),
-                                m.itemGlintSpecialRenderType(), -1, null, 0, true), tint == null ? -1 : tint.colorInWorld(state, level, pos) | 0xFF000000));
+                        faces.add(new BlockFace(new BakedQuad.MaterialInfo(m.sprite(), m.layer(), m.itemRenderType(), -1, true, 0, true), tint == null ? -1 : tint.colorInWorld(state, level, pos) | 0xFF000000));
                     }
                 }
             }

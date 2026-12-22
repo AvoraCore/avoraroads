@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:clinker_paving"
+        "recipe": "avoraroads:clinker_paving"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

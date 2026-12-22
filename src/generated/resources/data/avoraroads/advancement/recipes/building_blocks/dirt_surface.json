@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:dirt_surface"
+        "recipe": "avoraroads:dirt_surface"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

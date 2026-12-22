@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:sign_stop"
+        "recipe": "avoraroads:sign_stop"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

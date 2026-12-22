@@ -10,15 +10,8 @@ import net.neoforged.neoforge.client.fluid.FluidTintSource;
 import io.github.avoracore.avoraroads.AvoraRoads;
 import io.github.avoracore.avoraroads.ModRegistry;
 import io.github.avoracore.avoraroads.block.Surface;
-import io.github.avoracore.avoraroads.datagen.ModBlockLoot;
-import io.github.avoracore.avoraroads.datagen.ModBlockTags;
-import io.github.avoracore.avoraroads.datagen.ModLang;
-import io.github.avoracore.avoraroads.datagen.ModModels;
-import io.github.avoracore.avoraroads.datagen.ModRecipes;
 import java.util.List;
 import net.minecraft.client.color.block.BlockTintSources;
-import net.minecraft.data.loot.LootTableProvider;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -26,8 +19,6 @@ import net.neoforged.neoforge.client.event.RegisterBlockStateModels;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterSpriteSourcesEvent;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
-import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 
 @Mod(value = AvoraRoads.MODID, dist = Dist.CLIENT)
 public class AvoraRoadsClient {
@@ -50,24 +41,9 @@ public class AvoraRoadsClient {
                 new Material(Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "block/tar_flowing")),
                 null, (FluidTintSource) null), ModRegistry.TAR, ModRegistry.FLOWING_TAR));
         bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerBlockEntityRenderer(ModRegistry.POLE_SIGN_BE.get(), PoleSignRenderer::new));
-        bus.addListener(AvoraRoadsClient::gatherData);
-        bus.addListener(AvoraRoadsClient::gatherRegistryEntries);
     }
 
     private static void tints(RegisterColorHandlersEvent.BlockTintSources event) {
         event.register(List.of(BlockTintSources.grassBlock()), ModRegistry.SURFACES.get(Surface.GRASS).get());
-    }
-
-    // Client and server data run in one clientData pass, like NeoForge itself does.
-    private static void gatherData(GatherDataEvent.Client event) {
-        event.createProvider(ModModels::new);
-        event.createProvider(ModBlockTags::new);
-        event.createProvider(ModLang::english);
-        event.createProvider(ModLang::german);
-    }
-
-    private static void gatherRegistryEntries(GatherDataRegistryEntriesEvent event) {
-        event.lootTable(new LootTableProvider.SubProviderEntry(ModBlockLoot::new, LootContextParamSets.BLOCK))
-                .recipe(ModRecipes::new);
     }
 }

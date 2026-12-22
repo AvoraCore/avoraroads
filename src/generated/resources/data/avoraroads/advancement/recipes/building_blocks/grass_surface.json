@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:grass_surface"
+        "recipe": "avoraroads:grass_surface"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

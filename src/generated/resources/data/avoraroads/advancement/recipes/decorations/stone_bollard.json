@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:stone_bollard"
+        "recipe": "avoraroads:stone_bollard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

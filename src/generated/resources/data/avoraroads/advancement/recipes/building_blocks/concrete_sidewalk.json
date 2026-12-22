@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:concrete_sidewalk"
+        "recipe": "avoraroads:concrete_sidewalk"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

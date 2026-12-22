@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:road_fence"
+        "recipe": "avoraroads:road_fence"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

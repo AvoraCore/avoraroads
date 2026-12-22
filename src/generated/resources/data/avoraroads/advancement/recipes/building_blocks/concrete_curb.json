@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:concrete_curb"
+        "recipe": "avoraroads:concrete_curb"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:decor_workbench"
+        "recipe": "avoraroads:decor_workbench"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

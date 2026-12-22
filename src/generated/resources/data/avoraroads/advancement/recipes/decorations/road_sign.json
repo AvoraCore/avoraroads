@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:road_sign"
+        "recipe": "avoraroads:road_sign"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:worn_asphalt"
+        "recipe": "avoraroads:worn_asphalt"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

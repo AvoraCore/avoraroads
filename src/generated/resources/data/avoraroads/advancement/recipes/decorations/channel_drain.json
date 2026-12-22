@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:channel_drain"
+        "recipe": "avoraroads:channel_drain"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

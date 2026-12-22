@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:tar_still"
+        "recipe": "avoraroads:tar_still"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

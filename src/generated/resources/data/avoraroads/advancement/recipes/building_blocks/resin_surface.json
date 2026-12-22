@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:resin_surface"
+        "recipe": "avoraroads:resin_surface"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

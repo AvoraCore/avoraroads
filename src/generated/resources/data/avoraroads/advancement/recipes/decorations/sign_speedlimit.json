@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "avoraroads:sign_speedlimit"
+        "recipe": "avoraroads:sign_speedlimit"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

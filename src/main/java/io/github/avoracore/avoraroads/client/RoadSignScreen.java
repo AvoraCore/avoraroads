@@ -1,6 +1,7 @@
 // Copyright (c) 2026 AvoraCore. All Rights Reserved.
 package io.github.avoracore.avoraroads.client;
 
+import io.github.avoracore.avoraroads.WideButton;
 import io.github.avoracore.avoraroads.AvoraRoads;
 import io.github.avoracore.avoraroads.traffic.RoadSign;
 import io.github.avoracore.avoraroads.traffic.RoadSignItem;
@@ -13,11 +14,10 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** Two rows of group tabs above a grid of sign previews, like {@link PaintRollerScreen}. */
 public class RoadSignScreen extends AbstractContainerScreen<RoadSignMenu> {
@@ -78,6 +78,7 @@ public class RoadSignScreen extends AbstractContainerScreen<RoadSignMenu> {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
     }
@@ -100,23 +101,23 @@ public class RoadSignScreen extends AbstractContainerScreen<RoadSignMenu> {
         private static final int HOVERED = 0xFFFFFFFF;
 
         private final RoadSign sign;
-        private final Identifier texture;
+        private final ResourceLocation texture;
 
         Swatch(int x, int y, RoadSign sign) {
             super(x, y, CELL - 2, CELL - 2, RoadSignItem.name(sign),
-                    b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, sign.ordinal()), DEFAULT_NARRATION);
+                    b -> WideButton.click(sign.ordinal(), i -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, i)), DEFAULT_NARRATION);
             this.sign = sign;
-            this.texture = Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "textures/block/sign/" + sign.getSerializedName() + ".png");
+            this.texture = new ResourceLocation(AvoraRoads.MODID, "textures/block/sign/" + sign.getSerializedName() + ".png");
             setTooltip(Tooltip.create(getMessage()));
         }
 
         @Override
-        protected void renderContents(GuiGraphics graphics, int mouseX, int mouseY, float a) {
+        protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float a) {
             int x = getX();
             int y = getY();
             graphics.fill(x, y, x + width, y + height, menu.sign() == sign ? SELECTED : isHoveredOrFocused() ? HOVERED : BACK);
             graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, BACK);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x + 1, y + 1, 0, 0, width - 2, height - 2, 1, 1, 1, 1);
+            graphics.blit(texture, x + 1, y + 1, width - 2, height - 2, 0, 0, 1, 1, 1, 1);
         }
     }
 }

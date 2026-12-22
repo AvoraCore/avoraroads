@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "M": {
+      "item": "minecraft:sand"
+    },
+    "X": {
+      "item": "minecraft:smooth_stone"
+    }
+  },
+  "pattern": [
+    "XXX",
+    "XMX",
+    "XXX"
+  ],
+  "result": {
+    "count": 8,
+    "item": "avoraroads:concrete_slab"
+  }
+}

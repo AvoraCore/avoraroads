@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "G": {
+      "item": "minecraft:glowstone"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "avoraroads:lamp_post"
+    }
+  },
+  "pattern": [
+    "GIG",
+    " P "
+  ],
+  "result": {
+    "count": 2,
+    "item": "avoraroads:double_mast_lamp"
+  }
+}

@@ -1,35 +1,19 @@
 {
   "variants": {
     "facing=east": {
-      "type": "avoraroads:grounded",
-      "base": {
-        "model": "avoraroads:block/custom/manhole_cover",
-        "y": 90
-      },
-      "collar": true
+      "model": "avoraroads:block/custom/manhole_cover",
+      "y": 90
     },
     "facing=north": {
-      "type": "avoraroads:grounded",
-      "base": {
-        "model": "avoraroads:block/custom/manhole_cover"
-      },
-      "collar": true
+      "model": "avoraroads:block/custom/manhole_cover"
     },
     "facing=south": {
-      "type": "avoraroads:grounded",
-      "base": {
-        "model": "avoraroads:block/custom/manhole_cover",
-        "y": 180
-      },
-      "collar": true
+      "model": "avoraroads:block/custom/manhole_cover",
+      "y": 180
     },
     "facing=west": {
-      "type": "avoraroads:grounded",
-      "base": {
-        "model": "avoraroads:block/custom/manhole_cover",
-        "y": 270
-      },
-      "collar": true
+      "model": "avoraroads:block/custom/manhole_cover",
+      "y": 270
     }
   }
 }

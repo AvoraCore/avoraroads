@@ -40,7 +40,9 @@ public class MachineMenu extends AbstractContainerMenu {
                 }
             });
         }
-        addStandardInventorySlots(inventory, 8, 84);
+        for (int slot = 0; slot < 36; slot++) { // hotbar first, then the three rows above it
+            addSlot(new Slot(inventory, slot, 8 + slot % 9 * 18, slot < 9 ? 142 : 66 + slot / 9 * 18));
+        }
         addDataSlots(data);
     }
 

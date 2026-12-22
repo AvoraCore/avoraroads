@@ -1,10 +1,12 @@
 // Copyright (c) 2026 AvoraCore. All Rights Reserved.
 package io.github.avoracore.avoraroads.traffic;
 
+import io.github.avoracore.avoraroads.block.Nbt;
 import io.github.avoracore.avoraroads.ModRegistry;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -15,14 +17,13 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.vehicle.VehicleEntity;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 
 /**
@@ -148,7 +149,7 @@ public class SignalControllerBlockEntity extends BlockEntity implements MenuProv
             if (state.getBlock() instanceof TrafficSignalBlock signal && !signal.pedestrian
                     && state.getValue(PoleMountedBlock.FACING).getAxis() == cross()
                     && !level.getEntities((Entity) null, new AABB(p).inflate(TRIGGER_RANGE),
-                            e -> e instanceof VehicleEntity || e instanceof Player player && !player.isSpectator()).isEmpty()) {
+                            e -> e instanceof AbstractMinecart || e instanceof Boat || e instanceof Player player && !player.isSpectator()).isEmpty()) {
                 return true;
             }
         }
@@ -215,8 +216,8 @@ public class SignalControllerBlockEntity extends BlockEntity implements MenuProv
         setChanged();
     }
 
-    @Override
-    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+    /** Called just before the block goes away. */
+    void release() {
         apply(true);
     }
 
@@ -231,7 +232,7 @@ public class SignalControllerBlockEntity extends BlockEntity implements MenuProv
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
+    protected void saveAdditional(CompoundTag output) {
         super.saveAdditional(output);
         output.putInt("phase", phase);
         output.putInt("main_axis", mainAxis);
@@ -241,21 +242,21 @@ public class SignalControllerBlockEntity extends BlockEntity implements MenuProv
         output.putInt("stop", stopSeconds);
         output.putInt("radius", radius);
         output.putBoolean("scanned", scanned);
-        output.store("linked", BlockPos.CODEC.listOf(), List.copyOf(linked));
+        Nbt.store(output, "linked", BlockPos.CODEC.listOf(), List.copyOf(linked));
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
-        super.loadAdditional(input);
-        phase = Math.floorMod(input.getIntOr("phase", 0), 6);
-        mainAxis = input.getIntOr("main_axis", 0) & 1;
-        mode = input.getIntOr("mode", 0) & 1;
-        greenSeconds = Mth.clamp(input.getIntOr("green", 10), 1, 120);
-        cautionSeconds = Mth.clamp(input.getIntOr("caution", 3), 1, 30);
-        stopSeconds = Mth.clamp(input.getIntOr("stop", 1), 0, 30);
-        radius = Mth.clamp(input.getIntOr("radius", 16), 4, MAX_RADIUS);
-        scanned = input.getBooleanOr("scanned", false);
+    public void load(CompoundTag input) {
+        super.load(input);
+        phase = Math.floorMod(Nbt.getIntOr(input, "phase", 0), 6);
+        mainAxis = Nbt.getIntOr(input, "main_axis", 0) & 1;
+        mode = Nbt.getIntOr(input, "mode", 0) & 1;
+        greenSeconds = Mth.clamp(Nbt.getIntOr(input, "green", 10), 1, 120);
+        cautionSeconds = Mth.clamp(Nbt.getIntOr(input, "caution", 3), 1, 30);
+        stopSeconds = Mth.clamp(Nbt.getIntOr(input, "stop", 1), 0, 30);
+        radius = Mth.clamp(Nbt.getIntOr(input, "radius", 16), 4, MAX_RADIUS);
+        scanned = Nbt.getBooleanOr(input, "scanned", false);
         linked.clear();
-        input.read("linked", BlockPos.CODEC.listOf()).ifPresent(linked::addAll);
+        Nbt.read(input, "linked", BlockPos.CODEC.listOf()).ifPresent(linked::addAll);
     }
 }

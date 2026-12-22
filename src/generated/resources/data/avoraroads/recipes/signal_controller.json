@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "minecraft:comparator"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "T": {
+      "item": "minecraft:clock"
+    }
+  },
+  "pattern": [
+    "III",
+    "CTC",
+    "III"
+  ],
+  "result": {
+    "item": "avoraroads:signal_controller"
+  }
+}

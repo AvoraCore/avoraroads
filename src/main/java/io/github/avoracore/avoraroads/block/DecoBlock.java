@@ -27,7 +27,7 @@ public class DecoBlock extends Block {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return onGround(shape, level, pos);
     }
 
@@ -45,6 +45,21 @@ public class DecoBlock extends Block {
         return wide ? ground.max(Direction.Axis.Y) : 0;
     }
 
+    /** The shape for every horizontal direction, given the one for north. */
+    static Map<Direction, VoxelShape> rotateHorizontal(VoxelShape north) {
+        Map<Direction, VoxelShape> shapes = new java.util.EnumMap<>(Direction.class);
+        VoxelShape shape = north;
+        for (Direction d : new Direction[] {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST}) {
+            shapes.put(d, shape);
+            VoxelShape next = Shapes.empty();
+            for (net.minecraft.world.phys.AABB b : shape.toAabbs()) {
+                next = Shapes.or(next, Shapes.box(1 - b.maxZ, b.minY, b.minX, 1 - b.minZ, b.maxY, b.maxX));
+            }
+            shape = next;
+        }
+        return shapes;
+    }
+
     VoxelShape onGround(VoxelShape shape, BlockGetter level, BlockPos pos) {
         float drop = hasDynamicShape() ? drop(level, pos) : 0;
         return drop == 0 ? shape : shape.move(0, -drop, 0);
@@ -58,7 +73,7 @@ public class DecoBlock extends Block {
         /** {@code shape} is the one for facing north. */
         public Directional(Properties properties, VoxelShape shape) {
             super(properties, shape);
-            shapes = Shapes.rotateHorizontal(shape);
+            shapes = rotateHorizontal(shape);
             registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
         }
 
@@ -68,7 +83,7 @@ public class DecoBlock extends Block {
         }
 
         @Override
-        protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
             return onGround(shapes.get(state.getValue(FACING)), level, pos);
         }
 
@@ -78,12 +93,12 @@ public class DecoBlock extends Block {
         }
 
         @Override
-        protected BlockState rotate(BlockState state, Rotation rotation) {
+        public BlockState rotate(BlockState state, Rotation rotation) {
             return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
         }
 
         @Override
-        protected BlockState mirror(BlockState state, Mirror mirror) {
+        public BlockState mirror(BlockState state, Mirror mirror) {
             return state.rotate(mirror.getRotation(state.getValue(FACING)));
         }
     }

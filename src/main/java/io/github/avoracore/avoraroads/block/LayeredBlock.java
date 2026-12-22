@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * A block 1..16 pixels high (road surfaces, sidewalks). Placing the same block on its top face
@@ -37,7 +37,7 @@ public class LayeredBlock extends Block {
 
     /** Height an item stack places: its height component, or a full block. */
     public static int itemHeight(ItemStack stack) {
-        return stack.getOrDefault(ModRegistry.HEIGHT.get(), MAX_HEIGHT);
+        return ModRegistry.HEIGHT.getOrDefault(stack, MAX_HEIGHT);
     }
 
     @Override
@@ -46,17 +46,17 @@ public class LayeredBlock extends Block {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPES[state.getValue(HEIGHT)];
     }
 
     @Override
-    protected boolean useShapeForLightOcclusion(BlockState state) {
+    public boolean useShapeForLightOcclusion(BlockState state) {
         return true;
     }
 
     @Override
-    protected boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
+    public boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
         ItemStack stack = context.getItemInHand();
         if (!stack.is(asItem()) || state.getValue(HEIGHT) + itemHeight(stack) > MAX_HEIGHT) {
             return false;

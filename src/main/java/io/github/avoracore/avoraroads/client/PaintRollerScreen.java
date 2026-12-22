@@ -1,6 +1,7 @@
 // Copyright (c) 2026 AvoraCore. All Rights Reserved.
 package io.github.avoracore.avoraroads.client;
 
+import io.github.avoracore.avoraroads.WideButton;
 import io.github.avoracore.avoraroads.AvoraRoads;
 import io.github.avoracore.avoraroads.marking.Marking;
 import io.github.avoracore.avoraroads.marking.PaintRollerMenu;
@@ -14,11 +15,10 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /** One tab per category, a pattern grid with previews in the chosen colour, colour buttons below. */
 public class PaintRollerScreen extends AbstractContainerScreen<PaintRollerMenu> {
@@ -80,12 +80,13 @@ public class PaintRollerScreen extends AbstractContainerScreen<PaintRollerMenu> 
         patterns.forEach(s -> s.visible = s.pattern.category == shown);
     }
 
-    private static Identifier texture(Marking.Pattern pattern) {
-        return Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "textures/block/marking/" + pattern.id + "_white.png");
+    private static ResourceLocation texture(Marking.Pattern pattern) {
+        return new ResourceLocation(AvoraRoads.MODID, "textures/block/marking/" + pattern.id + "_white.png");
     }
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
     }
@@ -113,7 +114,7 @@ public class PaintRollerScreen extends AbstractContainerScreen<PaintRollerMenu> 
         private final BooleanSupplier selected;
 
         Swatch(int x, int y, Component name, int id, Marking.Pattern pattern, Supplier<Marking.Color> color, BooleanSupplier selected) {
-            super(x, y, CELL - 2, CELL - 2, name, b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id), DEFAULT_NARRATION);
+            super(x, y, CELL - 2, CELL - 2, name, b -> WideButton.click(id, i -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, i)), DEFAULT_NARRATION);
             this.pattern = pattern;
             this.color = color;
             this.selected = selected;
@@ -121,12 +122,15 @@ public class PaintRollerScreen extends AbstractContainerScreen<PaintRollerMenu> 
         }
 
         @Override
-        protected void renderContents(GuiGraphics graphics, int mouseX, int mouseY, float a) {
+        protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float a) {
             int x = getX();
             int y = getY();
             graphics.fill(x, y, x + width, y + height, selected.getAsBoolean() ? SELECTED : isHoveredOrFocused() ? HOVERED : ASPHALT);
             graphics.fill(x + 2, y + 2, x + width - 2, y + height - 2, ASPHALT);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, texture(pattern), x + 2, y + 2, 0, 0, width - 4, height - 4, 1, 1, 1, 1, color.get().argb);
+            int c = color.get().argb;
+            graphics.setColor((c >> 16 & 0xFF) / 255F, (c >> 8 & 0xFF) / 255F, (c & 0xFF) / 255F, 1);
+            graphics.blit(texture(pattern), x + 2, y + 2, width - 4, height - 4, 0, 0, 1, 1, 1, 1);
+            graphics.setColor(1, 1, 1, 1);
         }
     }
 }

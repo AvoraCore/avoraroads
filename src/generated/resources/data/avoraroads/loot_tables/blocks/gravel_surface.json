@@ -1,0 +1,215 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "avoraroads:gravel_surface",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "avoraroads:gravel_surface",
+                  "properties": {
+                    "height": "1"
+                  }
+                }
+              ],
+              "tag": "{height:1}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "avoraroads:gravel_surface",
+                  "properties": {
+                    "height": "2"
+                  }
+                }
+              ],
+              "tag": "{height:2}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "avoraroads:gravel_surface",
+                  "properties": {
+                    "height": "3"
+                  }
+                }
+              ],
+              "tag": "{height:3}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "avoraroads:gravel_surface",
+                  "properties": {
+                    "height": "4"
+                  }
+                }
+              ],
+              "tag": "{height:4}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "avoraroads:gravel_surface",
+                  "properties": {
+                    "height": "5"
+                  }
+                }
+              ],
+              "tag": "{height:5}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "avoraroads:gravel_surface",
+                  "properties": {
+                    "height": "6"
+                  }
+                }
+              ],
+              "tag": "{height:6}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "avoraroads:gravel_surface",
+                  "properties": {
+                    "height": "7"
+                  }
+                }
+              ],
+              "tag": "{height:7}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "avoraroads:gravel_surface",
+                  "properties": {
+                    "height": "8"
+                  }
+                }
+              ],
+              "tag": "{height:8}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "avoraroads:gravel_surface",
+                  "properties": {
+                    "height": "9"
+                  }
+                }
+              ],
+              "tag": "{height:9}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "avoraroads:gravel_surface",
+                  "properties": {
+                    "height": "10"
+                  }
+                }
+              ],
+              "tag": "{height:10}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "avoraroads:gravel_surface",
+                  "properties": {
+                    "height": "11"
+                  }
+                }
+              ],
+              "tag": "{height:11}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "avoraroads:gravel_surface",
+                  "properties": {
+                    "height": "12"
+                  }
+                }
+              ],
+              "tag": "{height:12}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "avoraroads:gravel_surface",
+                  "properties": {
+                    "height": "13"
+                  }
+                }
+              ],
+              "tag": "{height:13}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "avoraroads:gravel_surface",
+                  "properties": {
+                    "height": "14"
+                  }
+                }
+              ],
+              "tag": "{height:14}"
+            },
+            {
+              "function": "minecraft:set_nbt",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "avoraroads:gravel_surface",
+                  "properties": {
+                    "height": "15"
+                  }
+                }
+              ],
+              "tag": "{height:15}"
+            },
+            {
+              "function": "minecraft:explosion_decay"
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "avoraroads:blocks/gravel_surface"
+}

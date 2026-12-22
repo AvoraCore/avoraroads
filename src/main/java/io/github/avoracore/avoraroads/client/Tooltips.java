@@ -16,16 +16,16 @@ final class Tooltips {
 
     static void append(ItemStack stack, List<Component> lines) {
         int at = Math.min(1, lines.size());
-        Marking.RollerSettings roller = stack.get(ModRegistry.ROLLER_SETTINGS.get());
+        Marking.RollerSettings roller = stack.is(ModRegistry.PAINT_ROLLER.get()) ? PaintRollerItem.settings(stack) : null;
         if (roller != null) {
             lines.add(at, Component.translatable("tooltip.avoraroads.roller_help").withStyle(ChatFormatting.DARK_GRAY));
             lines.add(at, PaintRollerItem.describe(roller).withStyle(ChatFormatting.GRAY));
         }
-        Integer height = stack.get(ModRegistry.HEIGHT.get());
+        Integer height = ModRegistry.HEIGHT.get(stack);
         if (height != null) {
             lines.add(at, Component.translatable("tooltip.avoraroads.height", height).withStyle(ChatFormatting.GRAY));
         }
-        Surface surface = stack.get(ModRegistry.SURFACE.get());
+        Surface surface = ModRegistry.SURFACE.get(stack);
         if (surface != null) {
             lines.add(at, Component.translatable("block.avoraroads." + surface.id).withStyle(ChatFormatting.GRAY));
         }

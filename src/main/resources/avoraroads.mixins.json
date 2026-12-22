@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "io.github.avoracore.avoraroads.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "BlockElementMixin",
+    "SpriteContentsMixin",
+    "ElementLightMixin",
+    "BlockModelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

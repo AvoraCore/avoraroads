@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "M": "minecraft:flint",
-    "X": "minecraft:gravel"
+    "M": {
+      "item": "minecraft:flint"
+    },
+    "X": {
+      "item": "minecraft:gravel"
+    }
   },
   "pattern": [
     "XXX",

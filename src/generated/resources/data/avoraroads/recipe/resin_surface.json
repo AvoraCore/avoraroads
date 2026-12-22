@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "M": "minecraft:honeycomb",
-    "X": "minecraft:sand"
+    "M": {
+      "item": "minecraft:honeycomb"
+    },
+    "X": {
+      "item": "minecraft:sand"
+    }
   },
   "pattern": [
     "XXX",

@@ -2,7 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "X": "minecraft:grass_block"
+    "X": {
+      "item": "minecraft:grass_block"
+    }
   },
   "pattern": [
     "XX"

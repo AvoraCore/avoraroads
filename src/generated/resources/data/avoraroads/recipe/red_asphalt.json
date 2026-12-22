@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "M": "minecraft:red_dye",
-    "X": "avoraroads:asphalt"
+    "M": {
+      "item": "minecraft:red_dye"
+    },
+    "X": {
+      "item": "avoraroads:asphalt"
+    }
   },
   "pattern": [
     "XXX",

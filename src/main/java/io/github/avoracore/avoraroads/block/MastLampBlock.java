@@ -48,8 +48,11 @@ public class MastLampBlock extends DecoBlock.Directional {
     }
 
     @Override
-    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
-        light(state, level, pos, false);
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        super.onRemove(state, level, pos, newState, movedByPiston);
+        if (level instanceof ServerLevel server && !state.is(newState.getBlock())) {
+            light(state, server, pos, false);
+        }
     }
 
     private void light(BlockState state, ServerLevel level, BlockPos pos, boolean on) {
@@ -120,7 +123,7 @@ public class MastLampBlock extends DecoBlock.Directional {
         }
 
         @Override
-        protected boolean propagatesSkylightDown(BlockState state) {
+        protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
             return true;
         }
 

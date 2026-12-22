@@ -1,9 +1,15 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "C": "minecraft:cauldron",
-    "I": "minecraft:iron_ingot",
-    "P": "minecraft:piston"
+    "C": {
+      "item": "minecraft:cauldron"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    }
   },
   "pattern": [
     "III",

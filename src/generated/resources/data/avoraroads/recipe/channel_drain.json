@@ -1,9 +1,15 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "minecraft:iron_bars",
-    "minecraft:iron_bars",
-    "minecraft:stone"
+    {
+      "item": "minecraft:iron_bars"
+    },
+    {
+      "item": "minecraft:iron_bars"
+    },
+    {
+      "item": "minecraft:stone"
+    }
   ],
   "result": {
     "count": 4,

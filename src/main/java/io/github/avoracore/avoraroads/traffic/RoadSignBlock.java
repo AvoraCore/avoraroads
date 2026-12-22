@@ -43,7 +43,7 @@ public class RoadSignBlock extends PoleMountedBlock {
     }
 
     @Override
-    protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
         return stack(state.getValue(SIGN));
     }
 }

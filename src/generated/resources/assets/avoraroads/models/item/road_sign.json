@@ -1,0 +1,3113 @@
+{
+  "parent": "avoraroads:block/custom/sign/z206",
+  "overrides": [
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0
+      },
+      "model": "avoraroads:block/custom/sign/z101"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0009765625
+      },
+      "model": "avoraroads:block/custom/sign/z101_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.001953125
+      },
+      "model": "avoraroads:block/custom/sign/z101_11"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0029296875
+      },
+      "model": "avoraroads:block/custom/sign/z101_12"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.00390625
+      },
+      "model": "avoraroads:block/custom/sign/z101_13"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0048828125
+      },
+      "model": "avoraroads:block/custom/sign/z101_14"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.005859375
+      },
+      "model": "avoraroads:block/custom/sign/z101_15"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0068359375
+      },
+      "model": "avoraroads:block/custom/sign/z101_25"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0078125
+      },
+      "model": "avoraroads:block/custom/sign/z101_51"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0087890625
+      },
+      "model": "avoraroads:block/custom/sign/z101_52"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.009765625
+      },
+      "model": "avoraroads:block/custom/sign/z101_53"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0107421875
+      },
+      "model": "avoraroads:block/custom/sign/z101_54"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.01171875
+      },
+      "model": "avoraroads:block/custom/sign/z101_55"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0126953125
+      },
+      "model": "avoraroads:block/custom/sign/z102"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.013671875
+      },
+      "model": "avoraroads:block/custom/sign/z103_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0146484375
+      },
+      "model": "avoraroads:block/custom/sign/z103_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.015625
+      },
+      "model": "avoraroads:block/custom/sign/z105_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0166015625
+      },
+      "model": "avoraroads:block/custom/sign/z105_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.017578125
+      },
+      "model": "avoraroads:block/custom/sign/z108_5"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0185546875
+      },
+      "model": "avoraroads:block/custom/sign/z108_8"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.01953125
+      },
+      "model": "avoraroads:block/custom/sign/z108_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0205078125
+      },
+      "model": "avoraroads:block/custom/sign/z108_12"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.021484375
+      },
+      "model": "avoraroads:block/custom/sign/z108_15"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0224609375
+      },
+      "model": "avoraroads:block/custom/sign/z108_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0234375
+      },
+      "model": "avoraroads:block/custom/sign/z110_5"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0244140625
+      },
+      "model": "avoraroads:block/custom/sign/z110_8"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.025390625
+      },
+      "model": "avoraroads:block/custom/sign/z110_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0263671875
+      },
+      "model": "avoraroads:block/custom/sign/z110_12"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.02734375
+      },
+      "model": "avoraroads:block/custom/sign/z110_15"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0283203125
+      },
+      "model": "avoraroads:block/custom/sign/z110_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.029296875
+      },
+      "model": "avoraroads:block/custom/sign/z112"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0302734375
+      },
+      "model": "avoraroads:block/custom/sign/z114"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.03125
+      },
+      "model": "avoraroads:block/custom/sign/z117_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0322265625
+      },
+      "model": "avoraroads:block/custom/sign/z117_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.033203125
+      },
+      "model": "avoraroads:block/custom/sign/z120"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0341796875
+      },
+      "model": "avoraroads:block/custom/sign/z121_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.03515625
+      },
+      "model": "avoraroads:block/custom/sign/z121_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0361328125
+      },
+      "model": "avoraroads:block/custom/sign/z123"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.037109375
+      },
+      "model": "avoraroads:block/custom/sign/z124"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0380859375
+      },
+      "model": "avoraroads:block/custom/sign/z125"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0390625
+      },
+      "model": "avoraroads:block/custom/sign/z131"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0400390625
+      },
+      "model": "avoraroads:block/custom/sign/z133"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.041015625
+      },
+      "model": "avoraroads:block/custom/sign/z136"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0419921875
+      },
+      "model": "avoraroads:block/custom/sign/z138"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.04296875
+      },
+      "model": "avoraroads:block/custom/sign/z142_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0439453125
+      },
+      "model": "avoraroads:block/custom/sign/z142_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.044921875
+      },
+      "model": "avoraroads:block/custom/sign/z151"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0458984375
+      },
+      "model": "avoraroads:block/custom/sign/z157_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.046875
+      },
+      "model": "avoraroads:block/custom/sign/z157_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0478515625
+      },
+      "model": "avoraroads:block/custom/sign/z159_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.048828125
+      },
+      "model": "avoraroads:block/custom/sign/z159_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0498046875
+      },
+      "model": "avoraroads:block/custom/sign/z162_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.05078125
+      },
+      "model": "avoraroads:block/custom/sign/z162_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0517578125
+      },
+      "model": "avoraroads:block/custom/sign/z201_50"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.052734375
+      },
+      "model": "avoraroads:block/custom/sign/z201_51"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0537109375
+      },
+      "model": "avoraroads:block/custom/sign/z201_52"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0546875
+      },
+      "model": "avoraroads:block/custom/sign/z205"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0556640625
+      },
+      "model": "avoraroads:block/custom/sign/z206"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.056640625
+      },
+      "model": "avoraroads:block/custom/sign/z208"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0576171875
+      },
+      "model": "avoraroads:block/custom/sign/z301"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.05859375
+      },
+      "model": "avoraroads:block/custom/sign/z306"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0595703125
+      },
+      "model": "avoraroads:block/custom/sign/z307"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.060546875
+      },
+      "model": "avoraroads:block/custom/sign/z308"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0615234375
+      },
+      "model": "avoraroads:block/custom/sign/z209"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0625
+      },
+      "model": "avoraroads:block/custom/sign/z209_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0634765625
+      },
+      "model": "avoraroads:block/custom/sign/z209_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.064453125
+      },
+      "model": "avoraroads:block/custom/sign/z211"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0654296875
+      },
+      "model": "avoraroads:block/custom/sign/z211_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.06640625
+      },
+      "model": "avoraroads:block/custom/sign/z214"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0673828125
+      },
+      "model": "avoraroads:block/custom/sign/z214_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.068359375
+      },
+      "model": "avoraroads:block/custom/sign/z214_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0693359375
+      },
+      "model": "avoraroads:block/custom/sign/z215"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0703125
+      },
+      "model": "avoraroads:block/custom/sign/z220_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0712890625
+      },
+      "model": "avoraroads:block/custom/sign/z220_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.072265625
+      },
+      "model": "avoraroads:block/custom/sign/z222"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0732421875
+      },
+      "model": "avoraroads:block/custom/sign/z222_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.07421875
+      },
+      "model": "avoraroads:block/custom/sign/z223_1_50"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0751953125
+      },
+      "model": "avoraroads:block/custom/sign/z223_1_51"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.076171875
+      },
+      "model": "avoraroads:block/custom/sign/z223_2_50"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0771484375
+      },
+      "model": "avoraroads:block/custom/sign/z223_2_51"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.078125
+      },
+      "model": "avoraroads:block/custom/sign/z223_3_50"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0791015625
+      },
+      "model": "avoraroads:block/custom/sign/z223_3_51"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.080078125
+      },
+      "model": "avoraroads:block/custom/sign/z224"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0810546875
+      },
+      "model": "avoraroads:block/custom/sign/z229"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.08203125
+      },
+      "model": "avoraroads:block/custom/sign/z230"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0830078125
+      },
+      "model": "avoraroads:block/custom/sign/z237"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.083984375
+      },
+      "model": "avoraroads:block/custom/sign/z238"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0849609375
+      },
+      "model": "avoraroads:block/custom/sign/z239"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0859375
+      },
+      "model": "avoraroads:block/custom/sign/z240"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0869140625
+      },
+      "model": "avoraroads:block/custom/sign/z241_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.087890625
+      },
+      "model": "avoraroads:block/custom/sign/z241_31"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0888671875
+      },
+      "model": "avoraroads:block/custom/sign/z242_1"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.08984375
+      },
+      "model": "avoraroads:block/custom/sign/z242_2"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0908203125
+      },
+      "model": "avoraroads:block/custom/sign/z244_1"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.091796875
+      },
+      "model": "avoraroads:block/custom/sign/z244_2"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0927734375
+      },
+      "model": "avoraroads:block/custom/sign/z244_3"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.09375
+      },
+      "model": "avoraroads:block/custom/sign/z244_4"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0947265625
+      },
+      "model": "avoraroads:block/custom/sign/z245"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.095703125
+      },
+      "model": "avoraroads:block/custom/sign/z275_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0966796875
+      },
+      "model": "avoraroads:block/custom/sign/z279_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.09765625
+      },
+      "model": "avoraroads:block/custom/sign/z268"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.0986328125
+      },
+      "model": "avoraroads:block/custom/sign/z250"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.099609375
+      },
+      "model": "avoraroads:block/custom/sign/z251"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1005859375
+      },
+      "model": "avoraroads:block/custom/sign/z253"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1015625
+      },
+      "model": "avoraroads:block/custom/sign/z254"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1025390625
+      },
+      "model": "avoraroads:block/custom/sign/z255"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.103515625
+      },
+      "model": "avoraroads:block/custom/sign/z257_50"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1044921875
+      },
+      "model": "avoraroads:block/custom/sign/z257_51"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.10546875
+      },
+      "model": "avoraroads:block/custom/sign/z257_52"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1064453125
+      },
+      "model": "avoraroads:block/custom/sign/z257_53"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.107421875
+      },
+      "model": "avoraroads:block/custom/sign/z257_54"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1083984375
+      },
+      "model": "avoraroads:block/custom/sign/z257_55"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.109375
+      },
+      "model": "avoraroads:block/custom/sign/z257_56"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1103515625
+      },
+      "model": "avoraroads:block/custom/sign/z257_57"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.111328125
+      },
+      "model": "avoraroads:block/custom/sign/z257_58"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1123046875
+      },
+      "model": "avoraroads:block/custom/sign/z257_59"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.11328125
+      },
+      "model": "avoraroads:block/custom/sign/z259"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1142578125
+      },
+      "model": "avoraroads:block/custom/sign/z260"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.115234375
+      },
+      "model": "avoraroads:block/custom/sign/z261"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1162109375
+      },
+      "model": "avoraroads:block/custom/sign/z262_5_5"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1171875
+      },
+      "model": "avoraroads:block/custom/sign/z263_8"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1181640625
+      },
+      "model": "avoraroads:block/custom/sign/z264_2"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.119140625
+      },
+      "model": "avoraroads:block/custom/sign/z265_3_8"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1201171875
+      },
+      "model": "avoraroads:block/custom/sign/z266_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.12109375
+      },
+      "model": "avoraroads:block/custom/sign/z267"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1220703125
+      },
+      "model": "avoraroads:block/custom/sign/z269"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.123046875
+      },
+      "model": "avoraroads:block/custom/sign/z270_1"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1240234375
+      },
+      "model": "avoraroads:block/custom/sign/z270_2"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.125
+      },
+      "model": "avoraroads:block/custom/sign/z272"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1259765625
+      },
+      "model": "avoraroads:block/custom/sign/z273_70"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.126953125
+      },
+      "model": "avoraroads:block/custom/sign/z276"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1279296875
+      },
+      "model": "avoraroads:block/custom/sign/z277"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.12890625
+      },
+      "model": "avoraroads:block/custom/sign/z277_1"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1298828125
+      },
+      "model": "avoraroads:block/custom/sign/z280"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.130859375
+      },
+      "model": "avoraroads:block/custom/sign/z281"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1318359375
+      },
+      "model": "avoraroads:block/custom/sign/z281_1"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1328125
+      },
+      "model": "avoraroads:block/custom/sign/z282"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1337890625
+      },
+      "model": "avoraroads:block/custom/sign/z283"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.134765625
+      },
+      "model": "avoraroads:block/custom/sign/z283_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1357421875
+      },
+      "model": "avoraroads:block/custom/sign/z283_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.13671875
+      },
+      "model": "avoraroads:block/custom/sign/z283_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1376953125
+      },
+      "model": "avoraroads:block/custom/sign/z286"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.138671875
+      },
+      "model": "avoraroads:block/custom/sign/z286_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1396484375
+      },
+      "model": "avoraroads:block/custom/sign/z286_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.140625
+      },
+      "model": "avoraroads:block/custom/sign/z286_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1416015625
+      },
+      "model": "avoraroads:block/custom/sign/z290_1"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.142578125
+      },
+      "model": "avoraroads:block/custom/sign/z290_2"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1435546875
+      },
+      "model": "avoraroads:block/custom/sign/z274_5"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.14453125
+      },
+      "model": "avoraroads:block/custom/sign/z274_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1455078125
+      },
+      "model": "avoraroads:block/custom/sign/z274_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.146484375
+      },
+      "model": "avoraroads:block/custom/sign/z274_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1474609375
+      },
+      "model": "avoraroads:block/custom/sign/z274_40"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1484375
+      },
+      "model": "avoraroads:block/custom/sign/z274_50"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1494140625
+      },
+      "model": "avoraroads:block/custom/sign/z274_60"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.150390625
+      },
+      "model": "avoraroads:block/custom/sign/z274_70"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1513671875
+      },
+      "model": "avoraroads:block/custom/sign/z274_80"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.15234375
+      },
+      "model": "avoraroads:block/custom/sign/z274_90"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1533203125
+      },
+      "model": "avoraroads:block/custom/sign/z274_100"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.154296875
+      },
+      "model": "avoraroads:block/custom/sign/z274_110"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1552734375
+      },
+      "model": "avoraroads:block/custom/sign/z274_120"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.15625
+      },
+      "model": "avoraroads:block/custom/sign/z274_130"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1572265625
+      },
+      "model": "avoraroads:block/custom/sign/z278_5"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.158203125
+      },
+      "model": "avoraroads:block/custom/sign/z278_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1591796875
+      },
+      "model": "avoraroads:block/custom/sign/z278_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.16015625
+      },
+      "model": "avoraroads:block/custom/sign/z278_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1611328125
+      },
+      "model": "avoraroads:block/custom/sign/z278_40"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.162109375
+      },
+      "model": "avoraroads:block/custom/sign/z278_50"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1630859375
+      },
+      "model": "avoraroads:block/custom/sign/z278_60"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1640625
+      },
+      "model": "avoraroads:block/custom/sign/z278_70"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1650390625
+      },
+      "model": "avoraroads:block/custom/sign/z278_80"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.166015625
+      },
+      "model": "avoraroads:block/custom/sign/z278_90"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1669921875
+      },
+      "model": "avoraroads:block/custom/sign/z278_100"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.16796875
+      },
+      "model": "avoraroads:block/custom/sign/z278_110"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1689453125
+      },
+      "model": "avoraroads:block/custom/sign/z278_120"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.169921875
+      },
+      "model": "avoraroads:block/custom/sign/z278_130"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1708984375
+      },
+      "model": "avoraroads:block/custom/sign/z274_1"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.171875
+      },
+      "model": "avoraroads:block/custom/sign/z274_2"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1728515625
+      },
+      "model": "avoraroads:block/custom/sign/z274_1_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.173828125
+      },
+      "model": "avoraroads:block/custom/sign/z274_2_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1748046875
+      },
+      "model": "avoraroads:block/custom/sign/z380_80"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.17578125
+      },
+      "model": "avoraroads:block/custom/sign/z380_100"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1767578125
+      },
+      "model": "avoraroads:block/custom/sign/z380_130"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.177734375
+      },
+      "model": "avoraroads:block/custom/sign/z381_130"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1787109375
+      },
+      "model": "avoraroads:block/custom/sign/z314"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1796875
+      },
+      "model": "avoraroads:block/custom/sign/z314_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1806640625
+      },
+      "model": "avoraroads:block/custom/sign/z314_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.181640625
+      },
+      "model": "avoraroads:block/custom/sign/z314_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1826171875
+      },
+      "model": "avoraroads:block/custom/sign/z314_50"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.18359375
+      },
+      "model": "avoraroads:block/custom/sign/z314_1"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1845703125
+      },
+      "model": "avoraroads:block/custom/sign/z314_2"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.185546875
+      },
+      "model": "avoraroads:block/custom/sign/z315_50"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1865234375
+      },
+      "model": "avoraroads:block/custom/sign/z315_55"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1875
+      },
+      "model": "avoraroads:block/custom/sign/z315_60"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1884765625
+      },
+      "model": "avoraroads:block/custom/sign/z315_65"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.189453125
+      },
+      "model": "avoraroads:block/custom/sign/z315_70"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1904296875
+      },
+      "model": "avoraroads:block/custom/sign/z315_75"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.19140625
+      },
+      "model": "avoraroads:block/custom/sign/z315_80"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1923828125
+      },
+      "model": "avoraroads:block/custom/sign/z315_85"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.193359375
+      },
+      "model": "avoraroads:block/custom/sign/z316"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1943359375
+      },
+      "model": "avoraroads:block/custom/sign/z316_50"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1953125
+      },
+      "model": "avoraroads:block/custom/sign/z317"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1962890625
+      },
+      "model": "avoraroads:block/custom/sign/z318"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.197265625
+      },
+      "model": "avoraroads:block/custom/sign/z325_1"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.1982421875
+      },
+      "model": "avoraroads:block/custom/sign/z325_2"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.19921875
+      },
+      "model": "avoraroads:block/custom/sign/z224_51"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2001953125
+      },
+      "model": "avoraroads:block/custom/sign/z310"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.201171875
+      },
+      "model": "avoraroads:block/custom/sign/z311"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2021484375
+      },
+      "model": "avoraroads:block/custom/sign/z327"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.203125
+      },
+      "model": "avoraroads:block/custom/sign/z328"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2041015625
+      },
+      "model": "avoraroads:block/custom/sign/z350"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.205078125
+      },
+      "model": "avoraroads:block/custom/sign/z350_1"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2060546875
+      },
+      "model": "avoraroads:block/custom/sign/z350_2"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.20703125
+      },
+      "model": "avoraroads:block/custom/sign/z354"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2080078125
+      },
+      "model": "avoraroads:block/custom/sign/z356"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.208984375
+      },
+      "model": "avoraroads:block/custom/sign/z357"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2099609375
+      },
+      "model": "avoraroads:block/custom/sign/z357_50"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2109375
+      },
+      "model": "avoraroads:block/custom/sign/z357_51"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2119140625
+      },
+      "model": "avoraroads:block/custom/sign/z357_52"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.212890625
+      },
+      "model": "avoraroads:block/custom/sign/z358"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2138671875
+      },
+      "model": "avoraroads:block/custom/sign/z363"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.21484375
+      },
+      "model": "avoraroads:block/custom/sign/z365_50"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2158203125
+      },
+      "model": "avoraroads:block/custom/sign/z365_51"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.216796875
+      },
+      "model": "avoraroads:block/custom/sign/z365_52"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2177734375
+      },
+      "model": "avoraroads:block/custom/sign/z365_53"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.21875
+      },
+      "model": "avoraroads:block/custom/sign/z365_54"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2197265625
+      },
+      "model": "avoraroads:block/custom/sign/z365_55"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.220703125
+      },
+      "model": "avoraroads:block/custom/sign/z365_56"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2216796875
+      },
+      "model": "avoraroads:block/custom/sign/z365_57"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.22265625
+      },
+      "model": "avoraroads:block/custom/sign/z365_58"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2236328125
+      },
+      "model": "avoraroads:block/custom/sign/z365_59"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.224609375
+      },
+      "model": "avoraroads:block/custom/sign/z365_60"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2255859375
+      },
+      "model": "avoraroads:block/custom/sign/z365_61"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2265625
+      },
+      "model": "avoraroads:block/custom/sign/z365_62"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2275390625
+      },
+      "model": "avoraroads:block/custom/sign/z365_63"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.228515625
+      },
+      "model": "avoraroads:block/custom/sign/z365_64"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2294921875
+      },
+      "model": "avoraroads:block/custom/sign/z365_65"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.23046875
+      },
+      "model": "avoraroads:block/custom/sign/z365_66"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2314453125
+      },
+      "model": "avoraroads:block/custom/sign/z365_67"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.232421875
+      },
+      "model": "avoraroads:block/custom/sign/z365_68"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2333984375
+      },
+      "model": "avoraroads:block/custom/sign/z365_69"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.234375
+      },
+      "model": "avoraroads:block/custom/sign/z385"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2353515625
+      },
+      "model": "avoraroads:block/custom/sign/z386_1"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.236328125
+      },
+      "model": "avoraroads:block/custom/sign/z386_2"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2373046875
+      },
+      "model": "avoraroads:block/custom/sign/z386_3"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.23828125
+      },
+      "model": "avoraroads:block/custom/sign/z390"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2392578125
+      },
+      "model": "avoraroads:block/custom/sign/z390_2"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.240234375
+      },
+      "model": "avoraroads:block/custom/sign/z391"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2412109375
+      },
+      "model": "avoraroads:block/custom/sign/z392"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2421875
+      },
+      "model": "avoraroads:block/custom/sign/z394"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2431640625
+      },
+      "model": "avoraroads:block/custom/sign/z437"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.244140625
+      },
+      "model": "avoraroads:block/custom/sign/z330_1"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2451171875
+      },
+      "model": "avoraroads:block/custom/sign/z330_2"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.24609375
+      },
+      "model": "avoraroads:block/custom/sign/z331_1"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2470703125
+      },
+      "model": "avoraroads:block/custom/sign/z331_2"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.248046875
+      },
+      "model": "avoraroads:block/custom/sign/z332"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2490234375
+      },
+      "model": "avoraroads:block/custom/sign/z332_1"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.25
+      },
+      "model": "avoraroads:block/custom/sign/z333"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2509765625
+      },
+      "model": "avoraroads:block/custom/sign/z333_1"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.251953125
+      },
+      "model": "avoraroads:block/custom/sign/z401"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2529296875
+      },
+      "model": "avoraroads:block/custom/sign/z405"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.25390625
+      },
+      "model": "avoraroads:block/custom/sign/z406_50"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2548828125
+      },
+      "model": "avoraroads:block/custom/sign/z410"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.255859375
+      },
+      "model": "avoraroads:block/custom/sign/z415_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2568359375
+      },
+      "model": "avoraroads:block/custom/sign/z418_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2578125
+      },
+      "model": "avoraroads:block/custom/sign/z419_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2587890625
+      },
+      "model": "avoraroads:block/custom/sign/z430_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.259765625
+      },
+      "model": "avoraroads:block/custom/sign/z432_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2607421875
+      },
+      "model": "avoraroads:block/custom/sign/z415_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.26171875
+      },
+      "model": "avoraroads:block/custom/sign/z418_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2626953125
+      },
+      "model": "avoraroads:block/custom/sign/z419_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.263671875
+      },
+      "model": "avoraroads:block/custom/sign/z430_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2646484375
+      },
+      "model": "avoraroads:block/custom/sign/z432_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.265625
+      },
+      "model": "avoraroads:block/custom/sign/z422_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2666015625
+      },
+      "model": "avoraroads:block/custom/sign/z422_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.267578125
+      },
+      "model": "avoraroads:block/custom/sign/z422_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2685546875
+      },
+      "model": "avoraroads:block/custom/sign/z422_16"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.26953125
+      },
+      "model": "avoraroads:block/custom/sign/z422_26"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2705078125
+      },
+      "model": "avoraroads:block/custom/sign/z422_36"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.271484375
+      },
+      "model": "avoraroads:block/custom/sign/z434"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2724609375
+      },
+      "model": "avoraroads:block/custom/sign/z438"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2734375
+      },
+      "model": "avoraroads:block/custom/sign/z440"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2744140625
+      },
+      "model": "avoraroads:block/custom/sign/z448"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.275390625
+      },
+      "model": "avoraroads:block/custom/sign/z449"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2763671875
+      },
+      "model": "avoraroads:block/custom/sign/z450_50"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.27734375
+      },
+      "model": "avoraroads:block/custom/sign/z450_51"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2783203125
+      },
+      "model": "avoraroads:block/custom/sign/z450_52"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.279296875
+      },
+      "model": "avoraroads:block/custom/sign/z453"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2802734375
+      },
+      "model": "avoraroads:block/custom/sign/z454_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.28125
+      },
+      "model": "avoraroads:block/custom/sign/z454_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2822265625
+      },
+      "model": "avoraroads:block/custom/sign/z455_1_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.283203125
+      },
+      "model": "avoraroads:block/custom/sign/z455_1_11"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2841796875
+      },
+      "model": "avoraroads:block/custom/sign/z455_1_12"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.28515625
+      },
+      "model": "avoraroads:block/custom/sign/z455_1_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2861328125
+      },
+      "model": "avoraroads:block/custom/sign/z455_1_21"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.287109375
+      },
+      "model": "avoraroads:block/custom/sign/z455_1_22"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2880859375
+      },
+      "model": "avoraroads:block/custom/sign/z455_1_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2890625
+      },
+      "model": "avoraroads:block/custom/sign/z455_1_50"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2900390625
+      },
+      "model": "avoraroads:block/custom/sign/z457_1"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.291015625
+      },
+      "model": "avoraroads:block/custom/sign/z457_2"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2919921875
+      },
+      "model": "avoraroads:block/custom/sign/z460_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.29296875
+      },
+      "model": "avoraroads:block/custom/sign/z460_11"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2939453125
+      },
+      "model": "avoraroads:block/custom/sign/z460_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.294921875
+      },
+      "model": "avoraroads:block/custom/sign/z460_21"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2958984375
+      },
+      "model": "avoraroads:block/custom/sign/z460_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.296875
+      },
+      "model": "avoraroads:block/custom/sign/z467_1_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2978515625
+      },
+      "model": "avoraroads:block/custom/sign/z467_1_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.298828125
+      },
+      "model": "avoraroads:block/custom/sign/z467_1_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.2998046875
+      },
+      "model": "avoraroads:block/custom/sign/z467_2"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.30078125
+      },
+      "model": "avoraroads:block/custom/sign/z600_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3017578125
+      },
+      "model": "avoraroads:block/custom/sign/z605_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.302734375
+      },
+      "model": "avoraroads:block/custom/sign/z605_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3037109375
+      },
+      "model": "avoraroads:block/custom/sign/z605_11"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3046875
+      },
+      "model": "avoraroads:block/custom/sign/z605_21"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3056640625
+      },
+      "model": "avoraroads:block/custom/sign/z610"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.306640625
+      },
+      "model": "avoraroads:block/custom/sign/z615"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3076171875
+      },
+      "model": "avoraroads:block/custom/sign/z616"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.30859375
+      },
+      "model": "avoraroads:block/custom/sign/z625_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3095703125
+      },
+      "model": "avoraroads:block/custom/sign/z625_11"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.310546875
+      },
+      "model": "avoraroads:block/custom/sign/z625_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3115234375
+      },
+      "model": "avoraroads:block/custom/sign/z625_21"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3125
+      },
+      "model": "avoraroads:block/custom/sign/z626_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3134765625
+      },
+      "model": "avoraroads:block/custom/sign/z626_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.314453125
+      },
+      "model": "avoraroads:block/custom/sign/z626_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3154296875
+      },
+      "model": "avoraroads:block/custom/sign/z627_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.31640625
+      },
+      "model": "avoraroads:block/custom/sign/z630_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3173828125
+      },
+      "model": "avoraroads:block/custom/sign/z630_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.318359375
+      },
+      "model": "avoraroads:block/custom/sign/z501_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3193359375
+      },
+      "model": "avoraroads:block/custom/sign/z501_11"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3203125
+      },
+      "model": "avoraroads:block/custom/sign/z501_12"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3212890625
+      },
+      "model": "avoraroads:block/custom/sign/z501_13"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.322265625
+      },
+      "model": "avoraroads:block/custom/sign/z501_14"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3232421875
+      },
+      "model": "avoraroads:block/custom/sign/z501_15"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.32421875
+      },
+      "model": "avoraroads:block/custom/sign/z1000_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3251953125
+      },
+      "model": "avoraroads:block/custom/sign/z1000_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.326171875
+      },
+      "model": "avoraroads:block/custom/sign/z1000_11"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3271484375
+      },
+      "model": "avoraroads:block/custom/sign/z1000_21"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.328125
+      },
+      "model": "avoraroads:block/custom/sign/z1000_12"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3291015625
+      },
+      "model": "avoraroads:block/custom/sign/z1000_22"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.330078125
+      },
+      "model": "avoraroads:block/custom/sign/z1000_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3310546875
+      },
+      "model": "avoraroads:block/custom/sign/z1000_31"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.33203125
+      },
+      "model": "avoraroads:block/custom/sign/z1000_32"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3330078125
+      },
+      "model": "avoraroads:block/custom/sign/z1001_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.333984375
+      },
+      "model": "avoraroads:block/custom/sign/z1001_31"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3349609375
+      },
+      "model": "avoraroads:block/custom/sign/z1001_32"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3359375
+      },
+      "model": "avoraroads:block/custom/sign/z1001_33"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3369140625
+      },
+      "model": "avoraroads:block/custom/sign/z1002_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.337890625
+      },
+      "model": "avoraroads:block/custom/sign/z1002_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3388671875
+      },
+      "model": "avoraroads:block/custom/sign/z1002_11"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.33984375
+      },
+      "model": "avoraroads:block/custom/sign/z1002_21"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3408203125
+      },
+      "model": "avoraroads:block/custom/sign/z1002_12"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.341796875
+      },
+      "model": "avoraroads:block/custom/sign/z1002_13"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3427734375
+      },
+      "model": "avoraroads:block/custom/sign/z1002_22"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.34375
+      },
+      "model": "avoraroads:block/custom/sign/z1002_23"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3447265625
+      },
+      "model": "avoraroads:block/custom/sign/z1002_14"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.345703125
+      },
+      "model": "avoraroads:block/custom/sign/z1002_24"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3466796875
+      },
+      "model": "avoraroads:block/custom/sign/z1004_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.34765625
+      },
+      "model": "avoraroads:block/custom/sign/z1004_31"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3486328125
+      },
+      "model": "avoraroads:block/custom/sign/z1004_32"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.349609375
+      },
+      "model": "avoraroads:block/custom/sign/z1005_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3505859375
+      },
+      "model": "avoraroads:block/custom/sign/z1006_31"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3515625
+      },
+      "model": "avoraroads:block/custom/sign/z1007_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3525390625
+      },
+      "model": "avoraroads:block/custom/sign/z1007_31"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.353515625
+      },
+      "model": "avoraroads:block/custom/sign/z1007_32"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3544921875
+      },
+      "model": "avoraroads:block/custom/sign/z1007_33"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.35546875
+      },
+      "model": "avoraroads:block/custom/sign/z1007_34"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3564453125
+      },
+      "model": "avoraroads:block/custom/sign/z1007_35"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.357421875
+      },
+      "model": "avoraroads:block/custom/sign/z1007_36"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3583984375
+      },
+      "model": "avoraroads:block/custom/sign/z1007_37"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.359375
+      },
+      "model": "avoraroads:block/custom/sign/z1007_38"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3603515625
+      },
+      "model": "avoraroads:block/custom/sign/z1007_39"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.361328125
+      },
+      "model": "avoraroads:block/custom/sign/z1007_50"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3623046875
+      },
+      "model": "avoraroads:block/custom/sign/z1007_51"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.36328125
+      },
+      "model": "avoraroads:block/custom/sign/z1007_52"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3642578125
+      },
+      "model": "avoraroads:block/custom/sign/z1007_53"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.365234375
+      },
+      "model": "avoraroads:block/custom/sign/z1007_54"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3662109375
+      },
+      "model": "avoraroads:block/custom/sign/z1007_55"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3671875
+      },
+      "model": "avoraroads:block/custom/sign/z1007_56"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3681640625
+      },
+      "model": "avoraroads:block/custom/sign/z1007_57"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.369140625
+      },
+      "model": "avoraroads:block/custom/sign/z1007_58"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3701171875
+      },
+      "model": "avoraroads:block/custom/sign/z1007_59"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.37109375
+      },
+      "model": "avoraroads:block/custom/sign/z1007_60"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3720703125
+      },
+      "model": "avoraroads:block/custom/sign/z1007_61"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.373046875
+      },
+      "model": "avoraroads:block/custom/sign/z1007_62"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3740234375
+      },
+      "model": "avoraroads:block/custom/sign/z1008_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.375
+      },
+      "model": "avoraroads:block/custom/sign/z1008_31"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3759765625
+      },
+      "model": "avoraroads:block/custom/sign/z1008_32"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.376953125
+      },
+      "model": "avoraroads:block/custom/sign/z1008_33"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3779296875
+      },
+      "model": "avoraroads:block/custom/sign/z1008_34"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.37890625
+      },
+      "model": "avoraroads:block/custom/sign/z1006_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3798828125
+      },
+      "model": "avoraroads:block/custom/sign/z1012_31"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.380859375
+      },
+      "model": "avoraroads:block/custom/sign/z1012_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3818359375
+      },
+      "model": "avoraroads:block/custom/sign/z1012_32"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3828125
+      },
+      "model": "avoraroads:block/custom/sign/z1012_33"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3837890625
+      },
+      "model": "avoraroads:block/custom/sign/z1012_34"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.384765625
+      },
+      "model": "avoraroads:block/custom/sign/z1012_35"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3857421875
+      },
+      "model": "avoraroads:block/custom/sign/z1012_36"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.38671875
+      },
+      "model": "avoraroads:block/custom/sign/z1012_37"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3876953125
+      },
+      "model": "avoraroads:block/custom/sign/z1012_38"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.388671875
+      },
+      "model": "avoraroads:block/custom/sign/z1012_50"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3896484375
+      },
+      "model": "avoraroads:block/custom/sign/z1012_51"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.390625
+      },
+      "model": "avoraroads:block/custom/sign/z1012_52"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3916015625
+      },
+      "model": "avoraroads:block/custom/sign/z1012_53"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.392578125
+      },
+      "model": "avoraroads:block/custom/sign/z1012_54"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3935546875
+      },
+      "model": "avoraroads:block/custom/sign/z1013_50"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.39453125
+      },
+      "model": "avoraroads:block/custom/sign/z1013_51"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3955078125
+      },
+      "model": "avoraroads:block/custom/sign/z1013_52"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.396484375
+      },
+      "model": "avoraroads:block/custom/sign/z1014_50"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3974609375
+      },
+      "model": "avoraroads:block/custom/sign/z1014_51"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3984375
+      },
+      "model": "avoraroads:block/custom/sign/z1014_52"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.3994140625
+      },
+      "model": "avoraroads:block/custom/sign/z1014_53"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.400390625
+      },
+      "model": "avoraroads:block/custom/sign/z1010_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4013671875
+      },
+      "model": "avoraroads:block/custom/sign/z1010_11"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.40234375
+      },
+      "model": "avoraroads:block/custom/sign/z1010_50"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4033203125
+      },
+      "model": "avoraroads:block/custom/sign/z1010_51"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.404296875
+      },
+      "model": "avoraroads:block/custom/sign/z1010_52"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4052734375
+      },
+      "model": "avoraroads:block/custom/sign/z1010_53"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.40625
+      },
+      "model": "avoraroads:block/custom/sign/z1010_54"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4072265625
+      },
+      "model": "avoraroads:block/custom/sign/z1010_55"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.408203125
+      },
+      "model": "avoraroads:block/custom/sign/z1010_56"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4091796875
+      },
+      "model": "avoraroads:block/custom/sign/z1010_57"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.41015625
+      },
+      "model": "avoraroads:block/custom/sign/z1010_58"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4111328125
+      },
+      "model": "avoraroads:block/custom/sign/z1010_59"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.412109375
+      },
+      "model": "avoraroads:block/custom/sign/z1010_60"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4130859375
+      },
+      "model": "avoraroads:block/custom/sign/z1010_61"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4140625
+      },
+      "model": "avoraroads:block/custom/sign/z1010_62"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4150390625
+      },
+      "model": "avoraroads:block/custom/sign/z1010_63"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.416015625
+      },
+      "model": "avoraroads:block/custom/sign/z1010_64"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4169921875
+      },
+      "model": "avoraroads:block/custom/sign/z1010_65"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.41796875
+      },
+      "model": "avoraroads:block/custom/sign/z1010_66"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4189453125
+      },
+      "model": "avoraroads:block/custom/sign/z1010_67"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.419921875
+      },
+      "model": "avoraroads:block/custom/sign/z1020_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4208984375
+      },
+      "model": "avoraroads:block/custom/sign/z1020_31"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.421875
+      },
+      "model": "avoraroads:block/custom/sign/z1020_32"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4228515625
+      },
+      "model": "avoraroads:block/custom/sign/z1026_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.423828125
+      },
+      "model": "avoraroads:block/custom/sign/z1026_31"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4248046875
+      },
+      "model": "avoraroads:block/custom/sign/z1026_32"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.42578125
+      },
+      "model": "avoraroads:block/custom/sign/z1026_33"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4267578125
+      },
+      "model": "avoraroads:block/custom/sign/z1026_34"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.427734375
+      },
+      "model": "avoraroads:block/custom/sign/z1026_35"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4287109375
+      },
+      "model": "avoraroads:block/custom/sign/z1026_36"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4296875
+      },
+      "model": "avoraroads:block/custom/sign/z1026_37"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4306640625
+      },
+      "model": "avoraroads:block/custom/sign/z1026_38"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.431640625
+      },
+      "model": "avoraroads:block/custom/sign/z1026_39"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4326171875
+      },
+      "model": "avoraroads:block/custom/sign/z1026_60"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.43359375
+      },
+      "model": "avoraroads:block/custom/sign/z1026_61"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4345703125
+      },
+      "model": "avoraroads:block/custom/sign/z1026_62"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.435546875
+      },
+      "model": "avoraroads:block/custom/sign/z1026_63"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4365234375
+      },
+      "model": "avoraroads:block/custom/sign/z1028_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4375
+      },
+      "model": "avoraroads:block/custom/sign/z1028_31"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4384765625
+      },
+      "model": "avoraroads:block/custom/sign/z1028_32"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.439453125
+      },
+      "model": "avoraroads:block/custom/sign/z1028_33"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4404296875
+      },
+      "model": "avoraroads:block/custom/sign/z1028_34"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.44140625
+      },
+      "model": "avoraroads:block/custom/sign/z1020_12"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4423828125
+      },
+      "model": "avoraroads:block/custom/sign/z1020_11"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.443359375
+      },
+      "model": "avoraroads:block/custom/sign/z1020_13"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4443359375
+      },
+      "model": "avoraroads:block/custom/sign/z1020_14"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4453125
+      },
+      "model": "avoraroads:block/custom/sign/z1022_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4462890625
+      },
+      "model": "avoraroads:block/custom/sign/z1022_11"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.447265625
+      },
+      "model": "avoraroads:block/custom/sign/z1022_12"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4482421875
+      },
+      "model": "avoraroads:block/custom/sign/z1022_13"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.44921875
+      },
+      "model": "avoraroads:block/custom/sign/z1022_14"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4501953125
+      },
+      "model": "avoraroads:block/custom/sign/z1024_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.451171875
+      },
+      "model": "avoraroads:block/custom/sign/z1024_11"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4521484375
+      },
+      "model": "avoraroads:block/custom/sign/z1024_12"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.453125
+      },
+      "model": "avoraroads:block/custom/sign/z1024_13"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4541015625
+      },
+      "model": "avoraroads:block/custom/sign/z1024_14"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.455078125
+      },
+      "model": "avoraroads:block/custom/sign/z1024_15"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4560546875
+      },
+      "model": "avoraroads:block/custom/sign/z1024_16"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.45703125
+      },
+      "model": "avoraroads:block/custom/sign/z1024_17"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4580078125
+      },
+      "model": "avoraroads:block/custom/sign/z1024_18"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.458984375
+      },
+      "model": "avoraroads:block/custom/sign/z1024_19"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4599609375
+      },
+      "model": "avoraroads:block/custom/sign/z1024_20"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4609375
+      },
+      "model": "avoraroads:block/custom/sign/z1031_50"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4619140625
+      },
+      "model": "avoraroads:block/custom/sign/z1031_51"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.462890625
+      },
+      "model": "avoraroads:block/custom/sign/z1031_52"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4638671875
+      },
+      "model": "avoraroads:block/custom/sign/z1040_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.46484375
+      },
+      "model": "avoraroads:block/custom/sign/z1040_31"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4658203125
+      },
+      "model": "avoraroads:block/custom/sign/z1040_34"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.466796875
+      },
+      "model": "avoraroads:block/custom/sign/z1040_35"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4677734375
+      },
+      "model": "avoraroads:block/custom/sign/z1040_36"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.46875
+      },
+      "model": "avoraroads:block/custom/sign/z1042_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4697265625
+      },
+      "model": "avoraroads:block/custom/sign/z1042_31"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.470703125
+      },
+      "model": "avoraroads:block/custom/sign/z1042_33"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4716796875
+      },
+      "model": "avoraroads:block/custom/sign/z1042_34"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.47265625
+      },
+      "model": "avoraroads:block/custom/sign/z1042_36"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4736328125
+      },
+      "model": "avoraroads:block/custom/sign/z1042_37"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.474609375
+      },
+      "model": "avoraroads:block/custom/sign/z1042_38"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4755859375
+      },
+      "model": "avoraroads:block/custom/sign/z1042_50"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4765625
+      },
+      "model": "avoraroads:block/custom/sign/z1042_51"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4775390625
+      },
+      "model": "avoraroads:block/custom/sign/z1042_52"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.478515625
+      },
+      "model": "avoraroads:block/custom/sign/z1042_53"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4794921875
+      },
+      "model": "avoraroads:block/custom/sign/z1044_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.48046875
+      },
+      "model": "avoraroads:block/custom/sign/z1040_32"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4814453125
+      },
+      "model": "avoraroads:block/custom/sign/z1042_35"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.482421875
+      },
+      "model": "avoraroads:block/custom/sign/z1044_10"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4833984375
+      },
+      "model": "avoraroads:block/custom/sign/z1044_11"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.484375
+      },
+      "model": "avoraroads:block/custom/sign/z1048_14"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4853515625
+      },
+      "model": "avoraroads:block/custom/sign/z1048_18"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.486328125
+      },
+      "model": "avoraroads:block/custom/sign/z1049_13"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4873046875
+      },
+      "model": "avoraroads:block/custom/sign/z1050_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.48828125
+      },
+      "model": "avoraroads:block/custom/sign/z1050_31"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4892578125
+      },
+      "model": "avoraroads:block/custom/sign/z1050_32"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.490234375
+      },
+      "model": "avoraroads:block/custom/sign/z1050_33"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4912109375
+      },
+      "model": "avoraroads:block/custom/sign/z1053_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4921875
+      },
+      "model": "avoraroads:block/custom/sign/z1053_31"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4931640625
+      },
+      "model": "avoraroads:block/custom/sign/z1053_32"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.494140625
+      },
+      "model": "avoraroads:block/custom/sign/z1053_33"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4951171875
+      },
+      "model": "avoraroads:block/custom/sign/z1053_37"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.49609375
+      },
+      "model": "avoraroads:block/custom/sign/z1053_34"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4970703125
+      },
+      "model": "avoraroads:block/custom/sign/z1053_36"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.498046875
+      },
+      "model": "avoraroads:block/custom/sign/z1060_31"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.4990234375
+      },
+      "model": "avoraroads:block/custom/sign/z1060_33"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.5
+      },
+      "model": "avoraroads:block/custom/sign/z1052_30"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.5009765625
+      },
+      "model": "avoraroads:block/custom/sign/z1052_31"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.501953125
+      },
+      "model": "avoraroads:block/custom/sign/z1053_35"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.5029296875
+      },
+      "model": "avoraroads:block/custom/sign/z1053_38"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.50390625
+      },
+      "model": "avoraroads:block/custom/sign/z1053_39"
+    },
+    {
+      "predicate": {
+        "avoraroads:sign": 0.5048828125
+      },
+      "model": "avoraroads:block/custom/sign/z1060_32"
+    }
+  ]
+}

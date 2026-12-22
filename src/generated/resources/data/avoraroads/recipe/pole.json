@@ -1,8 +1,12 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "N": "minecraft:iron_nugget",
-    "P": "avoraroads:lamp_post"
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "P": {
+      "item": "avoraroads:lamp_post"
+    }
   },
   "pattern": [
     "N",

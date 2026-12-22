@@ -2,7 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "X": "avoraroads:interlock_paving"
+    "X": {
+      "item": "avoraroads:interlock_paving"
+    }
   },
   "pattern": [
     "XX"

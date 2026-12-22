@@ -1,7 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "I": "minecraft:iron_bars"
+    "I": {
+      "item": "minecraft:iron_bars"
+    }
   },
   "pattern": [
     "III",

@@ -102,6 +102,7 @@ public class ModModels extends net.minecraft.client.data.models.ModelProvider {
             layeredItem(blockModels, block, models);
         }
         itemModels.generateFlatItem(ModRegistry.PAINT_ROLLER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModRegistry.ROAD_PLANNER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         ModRegistry.SIDEWALKS.forEach((t, b) -> sidewalk(blockModels, b.get(), t.texture));
         ModRegistry.CURBS.forEach((t, b) -> curb(blockModels, b.get(), t.texture));
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModRegistry.DIAGONAL_ROAD.get(),
@@ -185,16 +186,22 @@ public class ModModels extends net.minecraft.client.data.models.ModelProvider {
         for (Block b : deco(RoadPart.Kind.FENCE, ModRegistry.GUARD_RAIL.get(), ModRegistry.ROAD_FENCE.get())) {
             MultiVariant post = BlockModelGenerators.plainVariant(custom(name(b) + "_post"));
             MultiVariant side = BlockModelGenerators.plainVariant(custom(name(b) + "_side"));
-            gen.blockStateOutput.accept(b == ModRegistry.PARTS.get(RoadPart.GLASS_NOISE_BARRIER).get() ? pane(b, post, side) : BlockModelGenerators.createFence(b, post, side));
+            gen.blockStateOutput.accept(b == ModRegistry.PARTS.get(RoadPart.GLASS_NOISE_BARRIER).get() ? pane(b, post, side) : BlockModelGenerators.createFence(b, standing(post), side));
             gen.registerSimpleItemModel(b, custom(name(b) + "_inventory"));
         }
+    }
+
+    /** Posts that other blocks join at their usual height: only the foot reaches down to thin ground. */
+    private static MultiVariant standing(MultiVariant plain) {
+        return MultiVariant.of(new CustomBlockStateModelBuilder.Simple(new GroundedModel.Unbaked(plain.toUnbaked(), false, true)));
     }
 
     /** Blocks that sink onto thin ground get the model that follows them there. */
     private static MultiVariant grounded(Block block, Variant variant) {
         MultiVariant plain = BlockModelGenerators.variant(variant);
         boolean collar = List.of(RoadPart.MANHOLE, RoadPart.STORM_DRAIN, RoadPart.CHANNEL_DRAIN).stream().anyMatch(p -> ModRegistry.PARTS.get(p).get() == block);
-        return block.hasDynamicShape() ? MultiVariant.of(new CustomBlockStateModelBuilder.Simple(new GroundedModel.Unbaked(plain.toUnbaked(), collar))) : plain;
+        return block.hasDynamicShape() ? MultiVariant.of(new CustomBlockStateModelBuilder.Simple(new GroundedModel.Unbaked(plain.toUnbaked(), collar, false)))
+                : block instanceof DecoBlock ? standing(plain) : plain;
     }
 
     /** A fence with posts only at ends, corners and junctions, so a straight wall is one long pane. */

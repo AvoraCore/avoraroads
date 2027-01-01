@@ -63,11 +63,13 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemLore;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -262,11 +264,16 @@ public final class ModRegistry {
             () -> new MenuType<>((id, inv) -> new PaintRollerMenu(id), FeatureFlags.VANILLA_SET));
     public static final DeferredItem<PaintRollerItem> PAINT_ROLLER = ITEMS.registerItem("paint_roller", PaintRollerItem::new,
             p -> p.durability(512).component(ROLLER_SETTINGS.get(), Marking.RollerSettings.DEFAULT));
+    /** Creative tool without a recipe: it builds from nothing. */
+    public static final DeferredItem<Item> ROAD_PLANNER = ITEMS.registerItem("road_planner", Item::new, p -> p.stacksTo(1)
+            .component(DataComponents.LORE, new ItemLore(List.of(Component.translatable("tooltip.avoraroads.planner.use"),
+                    Component.translatable("tooltip.avoraroads.planner.menu"), Component.translatable("tooltip.avoraroads.planner.remove")))));
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> SURFACES_TAB = TABS.register("surfaces", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.avoraroads.surfaces"))
             .icon(() -> SURFACE_ITEMS.get(Surface.ASPHALT).get().getDefaultInstance())
             .displayItems((params, out) -> {
+                out.accept(ROAD_PLANNER.get());
                 SURFACE_ITEMS.values().forEach(i -> out.accept(i.get()));
                 for (DeferredItem<BlockItem> i : SURFACE_ITEMS.values()) {
                     ItemStack layer = new ItemStack(i.get());
@@ -304,23 +311,10 @@ public final class ModRegistry {
             .displayItems((params, out) -> DECO.forEach(b -> out.accept(b.get())))
             .build());
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MACHINES_TAB = TABS.register("machines", () -> CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.avoraroads.machines"))
-            .icon(() -> new ItemStack(MACHINES.get(MachineKind.TAR_STILL).get()))
-            .withTabsBefore(ResourceKey.create(Registries.CREATIVE_MODE_TAB, DECO_TAB.getId()))
-            .displayItems((params, out) -> {
-                MACHINES.values().forEach(b -> out.accept(b.get()));
-                out.accept(TAR_BUCKET.get());
-                for (Surface s : Surface.values()) {
-                    out.accept(MachineBlockEntity.fragments(s, 1));
-                }
-            })
-            .build());
-
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TRAFFIC_TAB = TABS.register("traffic", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.avoraroads.traffic"))
             .icon(() -> new ItemStack(TRAFFIC_SIGNAL.get()))
-            .withTabsBefore(ResourceKey.create(Registries.CREATIVE_MODE_TAB, MACHINES_TAB.getId()))
+            .withTabsBefore(ResourceKey.create(Registries.CREATIVE_MODE_TAB, DECO_TAB.getId()))
             .displayItems((params, out) -> TRAFFIC.forEach(b -> out.accept(b.get())))
             .build());
 

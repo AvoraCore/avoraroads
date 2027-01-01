@@ -30,17 +30,22 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Adapts a road part to the block below: lowers it onto thin surfaces and, with {@code collar}, gives its
- * concrete collar the top texture of that block. Part of the chunk mesh, nothing is drawn per frame.
+ * concrete collar the top texture of that block. With {@code stretch} only its foot goes down, because more may stand on top of it (masts, rails). Part of the chunk mesh, nothing is drawn per frame.
  */
 public class GroundedModel implements DynamicBlockStateModel {
     private static final Identifier COLLAR = Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "block/rough_concrete");
 
+    /** Overlapping parts of a post start at slightly different heights. */
+    private static final float FOOT = 0.01F;
+
     private final BlockStateModel base;
     private final boolean collar;
+    private final boolean stretch;
 
-    private GroundedModel(BlockStateModel base, boolean collar) {
+    private GroundedModel(BlockStateModel base, boolean collar, boolean stretch) {
         this.base = base;
         this.collar = collar;
+        this.stretch = stretch;
     }
 
     private @Nullable BlockFace ground(BlockAndTintGetter level, BlockPos pos) {
@@ -75,14 +80,14 @@ public class GroundedModel implements DynamicBlockStateModel {
         }
     }
 
-    private static BakedQuad adapt(BakedQuad q, float drop, @Nullable BlockFace ground) {
+    private BakedQuad adapt(BakedQuad q, float drop, @Nullable BlockFace ground) {
         TextureAtlasSprite from = q.materialInfo().sprite();
         boolean paved = ground != null && from.contents().name().equals(COLLAR);
         Vector3f[] p = new Vector3f[4];
         long[] uv = new long[4];
         for (int v = 0; v < 4; v++) {
             Vector3fc at = q.position(v);
-            p[v] = new Vector3f(at.x(), at.y() - drop, at.z());
+            p[v] = new Vector3f(at.x(), stretch && at.y() > FOOT ? at.y() : at.y() - drop, at.z());
             uv[v] = q.packedUV(v);
             if (paved) {
                 TextureAtlasSprite to = ground.sprite();
@@ -132,14 +137,15 @@ public class GroundedModel implements DynamicBlockStateModel {
         }
     }
 
-    public record Unbaked(BlockStateModel.Unbaked base, boolean collar) implements CustomUnbakedBlockStateModel {
+    public record Unbaked(BlockStateModel.Unbaked base, boolean collar, boolean stretch) implements CustomUnbakedBlockStateModel {
         public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
                 BlockStateModel.Unbaked.CODEC.fieldOf("base").forGetter(Unbaked::base),
-                Codec.BOOL.fieldOf("collar").forGetter(Unbaked::collar)).apply(i, Unbaked::new));
+                Codec.BOOL.fieldOf("collar").forGetter(Unbaked::collar),
+                Codec.BOOL.optionalFieldOf("stretch", false).forGetter(Unbaked::stretch)).apply(i, Unbaked::new));
 
         @Override
         public BlockStateModel bake(ModelBaker baker) {
-            return new GroundedModel(base.bake(baker), collar);
+            return new GroundedModel(base.bake(baker), collar, stretch);
         }
 
         @Override

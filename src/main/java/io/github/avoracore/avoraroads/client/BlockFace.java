@@ -20,9 +20,19 @@ import org.jspecify.annotations.Nullable;
 record BlockFace(BakedQuad.MaterialInfo material, int tint) {
     /** All layers of that side, lowest first (grass blocks have two); empty for see-through or sideless blocks. */
     static List<BlockFace> of(BlockAndTintGetter level, BlockPos pos, BlockState state, Direction side) {
+        return of(level, level, pos, state, side);
+    }
+
+    /** The plain look of {@code state}, whatever stands at {@code pos}; only biome colours come from there. */
+    static @Nullable BlockFace plainTop(BlockAndTintGetter level, BlockPos pos, BlockState state) {
+        List<BlockFace> faces = of(BlockAndTintGetter.EMPTY, level, pos, state, Direction.UP);
+        return faces.isEmpty() ? null : faces.getFirst();
+    }
+
+    private static List<BlockFace> of(BlockAndTintGetter around, BlockAndTintGetter level, BlockPos pos, BlockState state, Direction side) {
         List<BlockStateModelPart> parts = new ArrayList<>();
         // Fixed seed: the same block always gives the same face, as the geometry keys of the callers promise.
-        Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(state).collectParts(level, pos, state, RandomSource.create(42), parts);
+        Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(state).collectParts(around, pos, state, RandomSource.create(42), parts);
         List<BlockFace> faces = new ArrayList<>();
         for (BlockStateModelPart part : parts) {
             for (Direction cull : new Direction[] {side, null}) {

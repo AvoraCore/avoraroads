@@ -16,6 +16,8 @@
     "avoraroads:gravel_surface",
     "avoraroads:dirt_surface",
     "avoraroads:sand_surface",
+    "avoraroads:curb_surface",
+    "avoraroads:granite_surface",
     "avoraroads:grass_surface"
   ]
 }

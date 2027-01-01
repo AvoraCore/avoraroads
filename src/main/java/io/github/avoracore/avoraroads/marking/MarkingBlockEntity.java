@@ -2,6 +2,7 @@
 package io.github.avoracore.avoraroads.marking;
 
 import io.github.avoracore.avoraroads.ModRegistry;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -24,7 +25,17 @@ import org.jspecify.annotations.Nullable;
 public class MarkingBlockEntity extends BlockEntity {
     public static final ModelProperty<Marking> MARKING = new ModelProperty<>();
 
+    public static final ModelProperty<List<Patch>> PATCHES = new ModelProperty<>();
+
+    public static final ModelProperty<List<Cover>> COVERS = new ModelProperty<>();
+
     private @Nullable Marking marking;
+    /** Lines of a planned road; painting by hand replaces them. */
+    private List<Patch> patches = List.of();
+    /** Look of the top where the edge of a road runs through the block. */
+    private List<Cover> covers = List.of();
+    /** What was here before the road; a new plan over this one needs it again. */
+    private @Nullable BlockState ground;
 
     public MarkingBlockEntity(BlockPos pos, BlockState state) {
         super(ModRegistry.MARKING_BE.get(), pos, state);
@@ -34,8 +45,37 @@ public class MarkingBlockEntity extends BlockEntity {
         return marking;
     }
 
+    public List<Patch> getPatches() {
+        return patches;
+    }
+
     public void setMarking(Marking marking) {
+        set(marking, List.of());
+    }
+
+    public List<Cover> getCovers() {
+        return covers;
+    }
+
+    public @Nullable BlockState getGround() {
+        return ground;
+    }
+
+    /** Removes lines and markings. @return false if nothing else is left to keep */
+    public boolean clearMarking() {
+        set(null, List.of());
+        return !covers.isEmpty();
+    }
+
+    public void setRoad(List<Patch> patches, List<Cover> covers, @Nullable BlockState ground) {
+        this.covers = List.copyOf(covers);
+        this.ground = ground;
+        set(null, List.copyOf(patches));
+    }
+
+    private void set(@Nullable Marking marking, List<Patch> patches) {
         this.marking = marking;
+        this.patches = patches;
         setChanged();
         if (level != null) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
@@ -48,12 +88,24 @@ public class MarkingBlockEntity extends BlockEntity {
         if (marking != null) {
             output.store("marking", Marking.CODEC, marking);
         }
+        if (!patches.isEmpty()) {
+            output.store("patches", Patch.CODEC.listOf(), patches);
+        }
+        if (!covers.isEmpty()) {
+            output.store("covers", Cover.CODEC.listOf(), covers);
+        }
+        if (ground != null) {
+            output.store("ground", BlockState.CODEC, ground);
+        }
     }
 
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         marking = input.read("marking", Marking.CODEC).orElse(null);
+        patches = input.read("patches", Patch.CODEC.listOf()).orElse(List.of());
+        covers = input.read("covers", Cover.CODEC.listOf()).orElse(List.of());
+        ground = input.read("ground", BlockState.CODEC).orElse(null);
         if (level != null && level.isClientSide()) {
             requestModelDataUpdate();
             // Re-mesh just this section so the new marking shows up.
@@ -73,6 +125,21 @@ public class MarkingBlockEntity extends BlockEntity {
 
     @Override
     public ModelData getModelData() {
-        return marking == null ? ModelData.EMPTY : ModelData.of(MARKING, marking);
+        return modelData(marking, patches, covers);
+    }
+
+    /** Empty parts stay out, as if they had never been there. */
+    public static ModelData modelData(@Nullable Marking marking, List<Patch> patches, List<Cover> covers) {
+        ModelData.Builder data = ModelData.builder();
+        if (marking != null) {
+            data.with(MARKING, marking);
+        }
+        if (!patches.isEmpty()) {
+            data.with(PATCHES, patches);
+        }
+        if (!covers.isEmpty()) {
+            data.with(COVERS, covers);
+        }
+        return data.build();
     }
 }

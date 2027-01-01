@@ -24,7 +24,7 @@ import org.jspecify.annotations.Nullable;
 public class PaintRollerScreen extends AbstractContainerScreen<PaintRollerMenu> {
     private static final int PANEL = 0xFFC6C6C6;
     private static final int TEXT = 0xFF404040;
-    private static final int COLUMNS = 10;
+    private static final int COLUMNS = 12;
     private static final int CELL = 22;
     private static final int TABS_Y = 16;
     private static final int TOP = 36;

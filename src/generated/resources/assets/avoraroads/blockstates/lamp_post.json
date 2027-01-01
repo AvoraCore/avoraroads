@@ -1,7 +1,12 @@
 {
   "variants": {
     "": {
-      "model": "avoraroads:block/custom/lamp_post"
+      "type": "avoraroads:grounded",
+      "base": {
+        "model": "avoraroads:block/custom/lamp_post"
+      },
+      "collar": false,
+      "stretch": true
     }
   }
 }

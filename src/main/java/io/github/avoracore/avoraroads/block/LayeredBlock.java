@@ -55,6 +55,12 @@ public class LayeredBlock extends Block {
         return true;
     }
 
+    /** A full block beside one of 15 pixels is a step of one pixel, not a wall: without this it would cast a dark corner shadow on it. */
+    @Override
+    protected float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
+        return 1.0F;
+    }
+
     @Override
     protected boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
         ItemStack stack = context.getItemInHand();

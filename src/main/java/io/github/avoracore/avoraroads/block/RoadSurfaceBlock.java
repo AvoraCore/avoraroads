@@ -68,6 +68,9 @@ public class RoadSurfaceBlock extends LayeredBlock implements EntityBlock {
         if (!(state.getBlock() instanceof RoadSurfaceBlock) || !state.getValue(MARKED)) {
             return false;
         }
+        if (level.getBlockEntity(pos) instanceof MarkingBlockEntity be && be.clearMarking()) {
+            return true; // the edge of a road stays
+        }
         level.setBlock(pos, state.setValue(MARKED, false), Block.UPDATE_ALL);
         level.removeBlockEntity(pos);
         return true;

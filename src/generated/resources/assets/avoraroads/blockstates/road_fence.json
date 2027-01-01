@@ -2,7 +2,12 @@
   "multipart": [
     {
       "apply": {
-        "model": "avoraroads:block/custom/road_fence_post"
+        "type": "avoraroads:grounded",
+        "base": {
+          "model": "avoraroads:block/custom/road_fence_post"
+        },
+        "collar": false,
+        "stretch": true
       }
     },
     {

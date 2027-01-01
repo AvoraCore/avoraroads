@@ -12,6 +12,8 @@
     "avoraroads:interlock_paving",
     "avoraroads:resin_surface",
     "avoraroads:stone_surface",
+    "avoraroads:curb_surface",
+    "avoraroads:granite_surface",
     "avoraroads:concrete_sidewalk",
     "avoraroads:paved_sidewalk",
     "avoraroads:concrete_curb",

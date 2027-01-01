@@ -1,7 +1,12 @@
 {
   "variants": {
     "": {
-      "model": "avoraroads:block/custom/mast_base"
+      "type": "avoraroads:grounded",
+      "base": {
+        "model": "avoraroads:block/custom/mast_base"
+      },
+      "collar": false,
+      "stretch": true
     }
   }
 }

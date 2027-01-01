@@ -26,6 +26,7 @@ import net.neoforged.neoforge.client.event.RegisterBlockStateModels;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterSpriteSourcesEvent;
 import net.minecraft.resources.Identifier;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 
@@ -50,6 +51,10 @@ public class AvoraRoadsClient {
                 new Material(Identifier.fromNamespaceAndPath(AvoraRoads.MODID, "block/tar_flowing")),
                 null, (FluidTintSource) null), ModRegistry.TAR, ModRegistry.FLOWING_TAR));
         bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerBlockEntityRenderer(ModRegistry.POLE_SIGN_BE.get(), PoleSignRenderer::new));
+        NeoForge.EVENT_BUS.addListener(RoadPlannerClient::click);
+        NeoForge.EVENT_BUS.addListener(RoadPlannerClient::tick);
+        NeoForge.EVENT_BUS.addListener(RoadPreview::render);
+        NeoForge.EVENT_BUS.addListener(RoadPlannerScreen::hideHud);
         bus.addListener(AvoraRoadsClient::gatherData);
         bus.addListener(AvoraRoadsClient::gatherRegistryEntries);
     }

@@ -910,7 +910,24 @@ def icon_diagonal_road(x, y):
     return shade(base, soft_noise("diagonal", 64)[int(y * 8)][int(x * 8)] * 16 + (24 if min(x, y) < 1.5 else -24 if max(x, y) > 14.5 else 0))
 
 
+def icon_road_planner(x, y):
+    """Plan sheet with a curved road between two points."""
+    for cx, cy in ((4.2, 12), (11.8, 4)):
+        if math.hypot(x - cx, y - cy) < 1.3:
+            return (76, 175, 80)
+    road = [(4.2, 12), (4.6, 9.4), (6.4, 8.2), (9.6, 7.8), (11.4, 6.6), (11.8, 4)]
+    if stroke(x, y, road, 0.5):
+        return WHITE
+    if stroke(x, y, road, 3):
+        return (54, 54, 57)
+    if not (1.5 <= x < 14.5 and 1.5 <= y < 14.5):
+        return None
+    edge = min(x - 1.5, y - 1.5, 14.5 - x, 14.5 - y) < 0.5
+    return (30, 66, 122) if edge else (92, 138, 198) if x % 2 < 0.25 or y % 2 < 0.25 else (52, 98, 164)
+
+
 ICONS = {"paint_roller": icon_paint_roller, "tar_bucket": icon_tar_bucket,
+         "road_planner": icon_road_planner,
          "road_fragment": icon_road_fragment, "diagonal_road": icon_diagonal_road}
 
 

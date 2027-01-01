@@ -1,19 +1,39 @@
 {
   "variants": {
     "facing=east": {
-      "model": "avoraroads:block/custom/double_mast_lamp",
-      "y": 90
+      "type": "avoraroads:grounded",
+      "base": {
+        "model": "avoraroads:block/custom/double_mast_lamp",
+        "y": 90
+      },
+      "collar": false,
+      "stretch": true
     },
     "facing=north": {
-      "model": "avoraroads:block/custom/double_mast_lamp"
+      "type": "avoraroads:grounded",
+      "base": {
+        "model": "avoraroads:block/custom/double_mast_lamp"
+      },
+      "collar": false,
+      "stretch": true
     },
     "facing=south": {
-      "model": "avoraroads:block/custom/double_mast_lamp",
-      "y": 180
+      "type": "avoraroads:grounded",
+      "base": {
+        "model": "avoraroads:block/custom/double_mast_lamp",
+        "y": 180
+      },
+      "collar": false,
+      "stretch": true
     },
     "facing=west": {
-      "model": "avoraroads:block/custom/double_mast_lamp",
-      "y": 270
+      "type": "avoraroads:grounded",
+      "base": {
+        "model": "avoraroads:block/custom/double_mast_lamp",
+        "y": 270
+      },
+      "collar": false,
+      "stretch": true
     }
   }
 }

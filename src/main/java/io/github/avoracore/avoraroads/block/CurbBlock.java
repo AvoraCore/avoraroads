@@ -36,19 +36,22 @@ public class CurbBlock extends Block {
     }
 
     public enum Type {
-        CONCRETE("concrete_curb", "Concrete Curb", "Betonbordstein", "avoraroads:block/curb_stone"),
-        GRANITE("granite_curb", "Granite Curb", "Granitbordstein", "minecraft:block/polished_granite");
+        CONCRETE("concrete_curb", "Concrete Curb", "Betonbordstein", "avoraroads:block/curb_stone", Surface.CURB_STONE),
+        GRANITE("granite_curb", "Granite Curb", "Granitbordstein", "minecraft:block/polished_granite", Surface.GRANITE);
 
         public final String id;
         public final String nameEn;
         public final String nameDe;
         public final String texture;
+        /** The same stone as a flat layer; planned roads use it, because it is level with the road on every slope. */
+        public final Surface flat;
 
-        Type(String id, String nameEn, String nameDe, String texture) {
+        Type(String id, String nameEn, String nameDe, String texture, Surface flat) {
             this.id = id;
             this.nameEn = nameEn;
             this.nameDe = nameDe;
             this.texture = texture;
+            this.flat = flat;
         }
     }
 

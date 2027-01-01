@@ -595,6 +595,116 @@ MARKINGS = {
     "spearhead_filled": spearhead(4, 6),
     "spearhead_filled_thin": spearhead(2.5, 6),
 }
+
+
+# --- more line weights: every family thin, normal, thick and double
+def spans(*at):
+    """Upright lines at the given places."""
+    return lambda x, y: band(x, *at)
+
+
+def dashes(shape):
+    return lambda x, y: dash(y) and shape(x, y)
+
+
+def upper(shape):
+    """Only the half towards north."""
+    return lambda x, y: y < 16 and shape(x, y)
+
+
+def end(shape):
+    return lambda x, y: y >= 14 and shape(x, y)
+
+
+def tee(half):
+    """A line across with a branch to south."""
+    return lambda x, y: abs(y - 16) < half or (abs(x - 16) < half and y >= 16)
+
+
+def cross(half):
+    return lambda x, y: abs(y - 16) < half or abs(x - 16) < half
+
+
+def hollow(outer, inner):
+    """Two parallel lines: the outline without its core."""
+    return lambda x, y: outer(x, y) and not inner(x, y)
+
+
+def slant(width, at=0):
+    return lambda x, y: abs(x - y - at) <= width / 2 * math.sqrt(2)
+
+
+def funnel(x, y):
+    """Thin in the north, thick in the south, with a slanted change."""
+    return abs(x - 16) < 1 + 4 * max(0, min(1, (y - 10) / 12))
+
+
+def filter_lane(half):
+    """The middle line goes on while a thick line leaves it towards the left edge."""
+    def shape(x, y):
+        bend = 16 - 12 * (1 + math.cos(math.pi * max(0, min(1, y / 26)))) / 2
+        return abs(x - 16) < half or abs(x - bend) < 3.5
+    return shape
+
+
+def fork(x, y):
+    return any(abs(x - 16 - side * 6 * (1 + math.cos(math.pi * y / 32))) <= 2 for side in (-1, 1))
+
+
+def fork_chevron(width):
+    def shape(x, y):
+        inside = 6 * (1 + math.cos(math.pi * y / 32)) - 3.5
+        return fork(x, y) or (abs(x - 16) < inside and (y - abs(x - 16)) % 10 < width)
+    return shape
+
+
+def edge_branch(x, y):
+    return line(x, 2) or (abs(y - 16) < 2 and 2 <= x < 18)
+
+
+SINGLE, THIN = spans((14, 18)), spans((15, 17))
+MARKINGS.update({
+    "line_half": upper(SINGLE),
+    "thin_half": upper(THIN),
+    "thick_half": upper(spans(THICK)),
+    "double_half": upper(spans(*DOUBLE)),
+    "double_thin_dashed": dashes(spans(*DOUBLE_THIN)),
+    "double_thick_dashed": dashes(spans(*DOUBLE_THICK)),
+    "solid_dashed_thick": lambda x, y: band(x, DOUBLE_THICK[0]) or (dash(y) and band(x, DOUBLE_THICK[1])),
+    "dashed_solid": lambda x, y: band(x, DOUBLE[1]) or (dash(y) and band(x, DOUBLE[0])),
+    "dashed_solid_thin": lambda x, y: band(x, DOUBLE_THIN[1]) or (dash(y) and band(x, DOUBLE_THIN[0])),
+    "border_thin_dashed": dashes(spans((0, 2))),
+    "border_thick_dashed": dashes(spans((0, 6))),
+    "line_blocks": lambda x, y: band(x, THICK) and y % 8 < 4,
+    "triple_line": spans((6, 10), (14, 18), (22, 26)),
+    "border_both_thick": spans((0, 6), (26, 32)),
+    "thin_t_junction": tee(1),
+    "thin_crossing": cross(1),
+    "thick_t_junction": tee(5),
+    "thick_crossing": cross(5),
+    "double_t_junction": hollow(tee(6), tee(2)),
+    "double_crossing": hollow(cross(6), cross(2)),
+    "thin_curve": lambda x, y: ring(x, y, 32, 0, 16, 2),
+    "thick_curve": lambda x, y: ring(x, y, 32, 0, 16, 10),
+    "double_curve": lambda x, y: ring(x, y, 32, 0, 12, 4) or ring(x, y, 32, 0, 20, 4),
+    "thin_end": end(THIN),
+    "thick_end": end(spans(THICK)),
+    "double_end": end(spans(*DOUBLE)),
+    "thin_to_thick": funnel,
+    "filter_left": filter_lane(1),
+    "filter_right": mirror(filter_lane(1)),
+    "filter_thick_left": filter_lane(3.5),
+    "filter_thick_right": mirror(filter_lane(3.5)),
+    "fork_both": fork,
+    "fork_chevron": fork_chevron(5),
+    "fork_chevron_thin": fork_chevron(2.5),
+    "diagonal_thin": slant(2),
+    "diagonal_thick": slant(8),
+    "diagonal_dashed": lambda x, y: dash(y) and slant(3)(x, y),
+    "diagonal_double": lambda x, y: slant(3, -6)(x, y) or slant(3, 6)(x, y),
+    "edge_branch_left": edge_branch,
+    "edge_branch_right": mirror(edge_branch),
+})
 WORDS = "SLOW STOP BIKE BUS TAXI LANE KEEP CLEAR TURN LEFT RIGHT ONLY NO ENTRY TOWN CITY C'TRE 30 50 70 100".split()
 SIGNS = {"?": "question", "!": "exclamation", "#": "hash", "/": "slash"}
 MARKINGS.update({f"text_{SIGNS.get(w, w.lower().replace(chr(39), ''))}": text(w)
@@ -641,11 +751,15 @@ def arms(piece, half):
 def connecting(piece):
     single, wide, narrow = arms(piece, 2), arms(piece, 6), arms(piece, 2)
 
-    def dashed(x, y):
-        far = max(abs(x - 16), abs(y - 16))
-        return single(x, y) and (far < 5 or far >= 12)
-    return {"line": single, "thin": arms(piece, 1), "thick": arms(piece, 5), "dashed": dashed,
-            "double": lambda x, y: wide(x, y) and not narrow(x, y)}
+    def dashed(shape):
+        def at(x, y):
+            far = max(abs(x - 16), abs(y - 16))
+            return shape(x, y) and (far < 5 or far >= 12)
+        return at
+    thin, thick, double = arms(piece, 1), arms(piece, 5), hollow(wide, narrow)
+    return {"line": single, "thin": thin, "thick": thick, "dashed": dashed(single), "double": double,
+            "thin_dashed": dashed(thin), "thick_dashed": dashed(thick), "double_dashed": dashed(double),
+            "double_thin": hollow(arms(piece, 4), narrow)}
 
 
 for _suffix, _piece in PIECES.items():

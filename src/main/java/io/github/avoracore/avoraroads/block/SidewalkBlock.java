@@ -1,6 +1,7 @@
 // Copyright (c) 2026 AvoraCore. All Rights Reserved.
 package io.github.avoracore.avoraroads.block;
 
+import io.github.avoracore.avoraroads.ModRegistry;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -55,7 +56,8 @@ public class SidewalkBlock extends LayeredBlock {
     }
 
     public static boolean connectsTo(BlockState neighbour) {
-        return neighbour.getBlock() instanceof SidewalkBlock || neighbour.getBlock() instanceof CurbBlock;
+        return neighbour.getBlock() instanceof SidewalkBlock || neighbour.getBlock() instanceof CurbBlock
+                || neighbour.is(ModRegistry.SURFACES.get(Surface.CURB_STONE).get()) || neighbour.is(ModRegistry.SURFACES.get(Surface.GRANITE).get());
     }
 
     @Override

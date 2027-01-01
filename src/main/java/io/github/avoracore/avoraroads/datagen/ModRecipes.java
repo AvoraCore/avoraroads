@@ -49,6 +49,8 @@ public class ModRecipes extends RecipeProvider {
         pair(Surface.DIRT, Items.DIRT);
         pair(Surface.SAND, Items.SAND);
         pair(Surface.GRASS, Items.GRASS_BLOCK);
+        pair(Surface.GRANITE, Items.POLISHED_GRANITE);
+        pair(Surface.CURB_STONE, ModRegistry.CURBS.get(CurbBlock.Type.CONCRETE).get());
         // Sidewalks from surfaces, curbs from stone, diagonal roads from two asphalt blocks
         pair(ModRegistry.SIDEWALKS.get(SidewalkBlock.Type.CONCRETE).get(), item(Surface.CONCRETE_SLAB));
         pair(ModRegistry.SIDEWALKS.get(SidewalkBlock.Type.PAVED).get(), item(Surface.INTERLOCK_PAVING));

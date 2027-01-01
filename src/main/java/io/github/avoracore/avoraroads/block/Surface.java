@@ -23,6 +23,9 @@ public enum Surface implements net.minecraft.util.StringRepresentable {
     GRAVEL("gravel_surface", "Gravel Surface", "Kiesbelag", MapColor.STONE, false, "minecraft:block/gravel", "minecraft:block/gravel"),
     DIRT("dirt_surface", "Dirt Surface", "Erdbelag", MapColor.DIRT, false, "minecraft:block/dirt", "minecraft:block/dirt"),
     SAND("sand_surface", "Sand Surface", "Sandbelag", MapColor.SAND, false, "minecraft:block/sand", "minecraft:block/sand"),
+    // Flat curbs in every height, for roads without a kerb step.
+    CURB_STONE("curb_surface", "Curb Stone Surface", "Bordsteinbelag", MapColor.STONE, true, "avoraroads:block/curb_stone", null),
+    GRANITE("granite_surface", "Granite Surface", "Granitbelag", MapColor.DIRT, true, "minecraft:block/polished_granite", null),
     GRASS("grass_surface", "Grass Surface", "Grasbelag", MapColor.GRASS, false, "minecraft:block/grass_block_top", "minecraft:block/grass_block_side");
 
     public final String id;

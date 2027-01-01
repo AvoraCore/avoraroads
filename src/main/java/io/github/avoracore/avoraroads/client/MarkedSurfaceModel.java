@@ -8,8 +8,10 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.avoracore.avoraroads.AvoraRoads;
 import io.github.avoracore.avoraroads.block.LayeredBlock;
 import io.github.avoracore.avoraroads.block.RoadSurfaceBlock;
+import io.github.avoracore.avoraroads.marking.Cover;
 import io.github.avoracore.avoraroads.marking.Marking;
 import io.github.avoracore.avoraroads.marking.MarkingBlockEntity;
+import io.github.avoracore.avoraroads.marking.Patch;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -42,19 +44,80 @@ public class MarkedSurfaceModel implements DynamicBlockStateModel {
     /** Texture corners (u, v) for the vertices NW, SW, SE, NE of an UP face. */
     private static final float[][] CORNERS = {{0, 0}, {0, 1}, {1, 1}, {1, 0}};
 
+    /** A hair above the top face so the lines never z-fight with it. */
+    private static final float LIFT = 0.0005F;
+
     private final BlockStateModel base;
     private final float y;
     private final Map<Marking.Pattern, Material.Baked[]> sprites; // by Marking.Piece, one entry for plain patterns
 
     private MarkedSurfaceModel(BlockStateModel base, int height, Map<Marking.Pattern, Material.Baked[]> sprites) {
         this.base = base;
-        // A hair above the top face so the overlay never z-fights with it.
-        this.y = height / 16F + 0.0005F;
+        this.y = height / 16F + LIFT;
         this.sprites = sprites;
     }
 
     private static @Nullable Marking marking(BlockAndTintGetter level, BlockPos pos) {
         return level.getModelData(pos).get(MarkingBlockEntity.MARKING);
+    }
+
+    private static List<Patch> patches(BlockAndTintGetter level, BlockPos pos) {
+        List<Patch> patches = level.getModelData(pos).get(MarkingBlockEntity.PATCHES);
+        return patches == null ? List.of() : patches;
+    }
+
+    private static List<Cover> covers(BlockAndTintGetter level, BlockPos pos) {
+        List<Cover> covers = level.getModelData(pos).get(MarkingBlockEntity.COVERS);
+        return covers == null ? List.of() : covers;
+    }
+
+    /** Covers take the place of the top, they do not lie on it: two faces at the same height would flicker. */
+    private void cover(BlockAndTintGetter level, BlockPos pos, List<Cover> covers, int from, List<BlockStateModelPart> parts) {
+        for (int i = from; i < parts.size(); i++) {
+            parts.set(i, new TopLess(parts.get(i)));
+        }
+        for (Cover c : covers) {
+            BlockFace face = BlockFace.plainTop(level, pos, c.state());
+            if (face == null) {
+                continue;
+            }
+            int last = c.corners().size() - 1;
+            for (int i = 1; i < last; i += 2) {
+                int[] corners = {0, i, i + 1, Math.min(i + 2, last)};
+                Vector3f[] at = new Vector3f[4];
+                long[] uv = new long[4];
+                for (int v = 0; v < 4; v++) {
+                    at[v] = new Vector3f(c.x(corners[v]), y - LIFT, c.z(corners[v]));
+                    uv[v] = UVPair.pack(face.sprite().getU(c.x(corners[v])), face.sprite().getV(c.z(corners[v])));
+                }
+                parts.add(new MarkingPart(new BakedQuad(at[0], at[1], at[2], at[3], uv[0], uv[1], uv[2], uv[3], Direction.UP,
+                        face.material(), BakedNormals.UNSPECIFIED, BakedColors.of(face.tint())), base.particleMaterial()));
+            }
+        }
+    }
+
+    private record TopLess(BlockStateModelPart part) implements BlockStateModelPart {
+        @Override
+        public List<BakedQuad> getQuads(@Nullable Direction direction) {
+            return direction == Direction.UP ? List.of() : part.getQuads(direction).stream().filter(q -> q.direction() != Direction.UP).toList();
+        }
+
+        @Override
+        @Deprecated
+        public boolean useAmbientOcclusion() {
+            return part.useAmbientOcclusion();
+        }
+
+        @Override
+        public Material.Baked particleMaterial() {
+            return part.particleMaterial();
+        }
+
+        @Override
+        @BakedQuad.MaterialFlags
+        public int materialFlags() {
+            return part.materialFlags();
+        }
     }
 
     /** Neighbour bits (see {@link Marking.Piece}) of a connecting line, 0 for every other pattern. */
@@ -75,19 +138,43 @@ public class MarkedSurfaceModel implements DynamicBlockStateModel {
     public @Nullable Object createGeometryKey(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random) {
         Object baseKey = base.createGeometryKey(level, pos, state, random);
         Marking m = marking(level, pos);
-        return baseKey == null ? null : new GeometryKey(baseKey, m, neighbours(level, pos, m), this);
+        return baseKey == null ? null : new GeometryKey(baseKey, m, neighbours(level, pos, m), patches(level, pos), covers(level, pos),
+                covers(level, pos).isEmpty() ? null : pos.immutable(), this);
     }
 
-    private record GeometryKey(Object base, @Nullable Marking marking, int neighbours, MarkedSurfaceModel model) {}
+    private record GeometryKey(Object base, @Nullable Marking marking, int neighbours, List<Patch> patches, List<Cover> covers, @Nullable BlockPos tint, MarkedSurfaceModel model) {}
 
     @Override
     public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockStateModelPart> parts) {
+        int from = parts.size();
         base.collectParts(level, pos, state, random, parts);
+        List<Cover> covers = covers(level, pos);
+        if (!covers.isEmpty()) {
+            cover(level, pos, covers, from, parts);
+        }
+        for (Patch p : patches(level, pos)) {
+            Material.Baked material = sprites.get(p.pattern())[p.pattern().connects() ? Marking.Piece.STRAIGHT.ordinal() : 0];
+            // A fan of quads; the last one is a triangle if the number of corners is odd.
+            for (int i = 1; i + 1 < p.size(); i += 2) {
+                parts.add(new MarkingPart(quad(material, p, new int[] {0, i, i + 1, Math.min(i + 2, p.size() - 1)}), base.particleMaterial()));
+            }
+        }
         Marking m = marking(level, pos);
         if (m != null) {
             Marking.Joint joint = m.pattern().connects() ? Marking.Joint.of(neighbours(level, pos, m), m.rotation()) : new Marking.Joint(Marking.Piece.CROSS, m.rotation());
             parts.add(new MarkingPart(quad(sprites.get(m.pattern())[joint.piece().ordinal()], joint.rotation(), m.color().argb), base.particleMaterial()));
         }
+    }
+
+    private BakedQuad quad(Material.Baked material, Patch p, int[] corners) {
+        Vector3f[] at = new Vector3f[4];
+        long[] uv = new long[4];
+        for (int v = 0; v < 4; v++) {
+            at[v] = new Vector3f(p.get(corners[v], 0), y, p.get(corners[v], 1));
+            uv[v] = UVPair.pack(material.sprite().getU(p.get(corners[v], 2)), material.sprite().getV(p.get(corners[v], 3)));
+        }
+        return new BakedQuad(at[0], at[1], at[2], at[3], uv[0], uv[1], uv[2], uv[3], Direction.UP,
+                BakedQuad.MaterialInfo.of(material, Transparency.TRANSPARENT, -1, null, 0, true), BakedNormals.UNSPECIFIED, BakedColors.of(p.color().argb));
     }
 
     /** One UP quad; rotation shifts which texture corner sits on which vertex (clockwise). */

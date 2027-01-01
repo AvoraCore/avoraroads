@@ -78,7 +78,7 @@ Chosen: **BlockEntity data + dynamic block-state model, baked into the chunk mes
 - Stacking a surface onto a painted block keeps the marking (the merged state keeps `marked`).
 - Connecting lines (`connecting_*`): the model looks at its four neighbours while the chunk is meshed and picks one of four
   pieces and a rotation (`Marking.Joint`). Nothing is stored or ticked; the same pattern and colour at the same block level connect.
-- Patterns (171, `Marking.Pattern`) in five menu tabs (`Marking.Category`): lines, areas, symbols, words,
+- Patterns (215, `Marking.Pattern`) in six menu tabs (`Marking.Category`): lines, joints (junctions, curves, ends, changes), areas, symbols, words,
   letters. Saved by id, so the enum order is free. Colours: white, yellow, red.
 
 ## Sidewalks, curbs, diagonal roads
@@ -174,6 +174,38 @@ live in the block classes. Machines no longer fill their cube visually, so they 
 - Sign faces have `light_emission` 10 in place of reflective sheeting; they light nothing up.
 - `SignSprites` replaces the mipmaps of the sign textures with sharpened ones for reading from far away.
 - The controller looks for waiting cross traffic twice a second and its scan skips unloaded chunks.
+
+## Road planner
+
+- `planner/RoadPlan`: points + preset -> block columns, without a level. Client preview and server build use the same class.
+  Centripetal Catmull-Rom curve; every column takes its part of the cross-section from the nearest place on the curve.
+  Rails run over blocks that share a side, so they never break in curves.
+- `planner/RoadPaint` lays line textures along the true curve and cuts them into one `marking/Patch` per block, stored in the
+  `MarkingBlockEntity` and meshed with the chunk. Edge lines move inwards on slanted stretches, where the edge consists of whole blocks.
+- `planner/RoadPiece` + `RoadJunction`: crossings and circles from one distance function (distance from the edge of the roadway); curb,
+  cycle path and sidewalk are rings around it. Curves are ordinary roads through computed points. Junctions are level and carry signs, but no lamps.
+- `planner/RoadBands` cuts the tops of blocks where an edge runs through them. The pieces are stored as `marking/Cover` in the
+  `MarkingBlockEntity` and replace the top face of the surface model. The ground beside the road keeps its look, `RoadBuilder#ground`
+  remembers it. Without ground at the same height (bridges, water) the edge stays stepped.
+- `planner/RoadPreset`: the cross-section. Its codec limits every value and accepts only our own decoration, for files and packets.
+- `RoadPreset#section()` is the only description of the cross-section, one `Strip` per block; plan, map and editor preview all read it.
+  `RoadPreset#catalog()` holds the German road types.
+- Following the ground: `planner/RoadHeights` samples the terrain every 8 blocks, on the client for the preview and on the server for the build. It spreads the
+  slope evenly with a smoothing spline, limits it and replaces it by few ramps whose steps are equally high and far apart
+  (dynamic programming over height and slope). Level stretches prefer whole blocks. Roads from point to point (slope 0) may need steps of 2, 4 or 8 pixels.
+- Road, curb and sidewalk are level. Curbs of planned roads are flat layers (`CurbBlock.Type#flat`), so they look the same on slopes.
+- `planner/RoadLength`: exact length for the whole road or one section.
+- `client/RoadMap`: two dynamic textures, ground (chunks read in turns) and planned road, both 1 pixel per block.
+- `planner/RoadBuilder` (server): checks creative mode/operator and length, builds 256 columns per tick, one job at a time.
+  A job first loads all its chunks with tickets that expire by themselves (jobs that wait do not hold up others), then measures the ground.
+  `build_road` names the points whose height the client only guessed. On shutdown the jobs are finished at once.
+  Blocks are set without neighbour reactions or drops, so undo (5 per player, in memory) is exact; blocks changed since stay.
+  It respects spawn protection and the world border, but fires no place events: claim mods are not asked.
+- `client/RoadPlannerClient`: points and input live on the client, points and edges are vanilla gizmos. Packets: `build_road`, `undo_road`.
+- `client/RoadPreview`: meshes the planned blocks with their real models against a view of the world that contains them, only when the
+  plan changes, and draws them at half the distance and size, so the ground to be cut away does not hide them. Places nothing.
+- `client/RoadPlannerScreen`: editor drawn in code (no GUI texture): presets left, tabs right, live top view and actions below.
+- Known limits: curve edges are cut only in looks, the hitbox stays a whole block; a road cannot cross over itself (build the bridge as a second road).
 
 ## Not in scope
 
